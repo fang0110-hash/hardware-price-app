@@ -1,0 +1,17 @@
+{
+  "name": "五金材料查價系統",
+  "short_name": "五金查價",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#15171a",
+  "theme_color": "#1e2126",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/1077/1077198.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

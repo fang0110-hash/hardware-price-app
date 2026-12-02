@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1e2126">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>五金材料查價系統</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    (function() {
+      try {
+        const theme = localStorage.getItem('price_calc_theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', theme === 'light' ? 'light' : 'dark');
+      } catch(e) {}
+    })();
+  </script>
+
+  <style>
+    :root {
+      --font-base: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --bg-page: #f4f6f8;
+      --bg-surface: #ffffff;
+      --bg-surface-subtle: #edf1f5;
+      --bg-input: #ffffff;
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #1e293b;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+
+      --accent-bracket: #A2767F;   /* 煙粉 */
+      --accent-trunking: #5E7D8A;  /* 霧藍 */
+      --accent-plate: #AE7A53;     /* 焦糖 */
+      --accent-hardware: #73767B;  /* 礦灰 */
+      --accent-shipping: #74876B;  /* 艾草 */
+      --active-accent: var(--accent-bracket);
+
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #15171a;
+      --bg-surface: #1e2126;
+      --bg-surface-subtle: #272a31;
+      --bg-input: #191b1f;
+      --border-subtle: #343842;
+      --border-strong: #454a55;
+      --text-main: #f1f3f5;
+      --text-secondary: #a0a6b1;
+      --text-muted: #6b7280;
+
+      --accent-bracket: #C299A1;   /* 煙粉玫瑰 */
+      --accent-trunking: #85A0AD;  /* 霧灰藍 */
+      --accent-plate: #CFA07E;     /* 奶茶焦糖 */
+      --accent-hardware: #9FA2A6;  /* 礦石灰 */
+      --accent-shipping: #9FB098;  /* 鼠尾草綠 */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: var(--font-base);
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: calc(82px + var(--safe-bottom));
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 頂部標題與固定即時報價區 */
+    .top-sticky-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+    }
+
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px 6px;
+    }
+    .brand-group { display: flex; align-items: center; gap: 8px; }
+    .brand-name { font-size: 15px; font-weight: 700; }
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #eab308; display: inline-block;
+    }
+    .status-dot.online { background: #22c55e; }
+    .status-dot.offline { background: #ef4444; }
+    .status-text { font-size: 11px; color: var(--text-muted); }
+
+    .header-icons { display: flex; gap: 6px; }
+    .icon-btn {
+      background: var(--bg-surface-subtle);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex; align-items: center; gap: 4px;
+      cursor: pointer;
+    }
+    .icon-btn:active { transform: scale(0.95); }
+    .badge-count {
+      background: var(--active-accent);
+      color: #fff;
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 99px;
+    }
+
+    /* 緊湊型即時報價條 */
+    .live-price-bar {
+      padding: 8px 14px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .live-price-left { min-width: 0; flex: 1; }
+    .live-item-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .live-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin-top: 2px;
+    }
+    .live-currency { font-size: 16px; color: var(--text-muted); font-family: var(--font-mono); }
+    .live-number {
+      font-size: 30px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      color: var(--active-accent);
+      line-height: 1.1;
+    }
+    .live-detail {
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .live-actions { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
+    .mini-btn-primary {
+      background: var(--active-accent);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-btn-secondary {
+      background: var(--bg-surface-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mini-btn-primary:active, .mini-btn-secondary:active { transform: scale(0.95); }
+
+    /* 主內容區 */
+    .main-content {
+      padding: 14px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .section-title { font-size: 14px; font-weight: 700; color: var(--active-accent); }
+
+    .form-group { margin-bottom: 14px; position: relative; }
+    .form-group:last-child { margin-bottom: 0; }
+    .form-group label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    /* 16px 防止手機點擊輸入框時自動縮放，46px 高度方便單指觸控 */
+    .input-field {
+      width: 100%;
+      height: 46px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0 12px;
+      color: var(--text-main);
+      font-size: 16px;
+      font-family: var(--font-base);
+      outline: none;
+    }
+    .input-field:focus { border-color: var(--active-accent); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+    .quick-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .chip-btn {
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .chip-btn:active { background: var(--active-accent); color: #fff; border-color: var(--active-accent); }
+
+    /* 進階參數摺疊區 */
+    details.param-accordion {
+      background: var(--bg-surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-top: 12px;
+    }
+    details.param-accordion summary {
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    details.param-accordion summary::-webkit-details-marker { display: none; }
+    .param-body { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border-subtle); }
+    .sub-label { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+
+    /* 搜尋下拉清單 */
+    .suggestions-list {
+      position: absolute;
+      top: 100%;
+      left: 0; right: 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 0 0 12px 12px;
+      max-height: 260px;
+      overflow-y: auto;
+      z-index: 80;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.35);
+      display: none;
+    }
+    .suggestions-list div {
+      padding: 13px 14px;
+      font-size: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .suggestions-list div:active { background: var(--bg-surface-subtle); }
+    .suggestions-list strong { color: var(--active-accent); }
+
+    /* 圖面預覽卡片 */
+    .product-img-card {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .product-img-card img {
+      width: 60px; height: 60px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 8px;
+      padding: 3px;
+    }
+
+    .full-action-btn {
+      width: 100%;
+      height: 46px;
+      border-radius: 11px;
+      background: var(--active-accent);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+    .full-action-btn:active { filter: brightness(0.95); transform: scale(0.99); }
+
+    /* 底部 5 分頁導覽列 */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 60;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(6px + var(--safe-bottom));
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.2);
+    }
+    .nav-item {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 2px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: var(--font-base);
+    }
+    .nav-item .nav-icon { font-size: 19px; line-height: 1; }
+    .nav-item .nav-label { font-size: 11px; font-weight: 600; }
+    .nav-item.active {
+      color: var(--active-accent);
+      background: var(--bg-surface-subtle);
+    }
+
+    /* 底部滑出 Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0,0,0,0.72);
+      backdrop-filter: blur(3px);
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-sheet {
+      background: var(--bg-surface);
+      width: 100%;
+      max-width: 600px;
+      max-height: 88vh;
+      border-radius: 18px 18px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding-bottom: var(--safe-bottom);
+    }
+    .modal-header {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .modal-close {
+      background: none; border: none; color: var(--text-muted);
+      font-size: 26px; line-height: 1; padding: 0 4px;
+    }
+    .modal-body { padding: 16px 18px; overflow-y: auto; flex: 1; }
+    .modal-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-surface-subtle);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+
+    .cart-item {
+      padding: 12px;
+      background: var(--bg-surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      margin-bottom: 10px;
+    }
+    .cart-item-top { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .cart-item-bottom { display: flex; justify-content: space-between; align-items: center; }
+
+    .toast-msg {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: var(--active-accent);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+    .toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- 頂部固定區：標題 + 即時報價條 -->
+<div class="top-sticky-wrapper">
+  <header class="app-header">
+    <div class="brand-group">
+      <span class="brand-name">🛠️ 五金查價</span>
+      <span class="status-dot" id="status-dot"></span>
+      <span class="status-text" id="cloud-status-badge">連線中...</span>
+    </div>
+    <div class="header-icons">
+      <button class="icon-btn" onclick="openCartModal()">
+        📋 <span class="badge-count" id="cart-count-badge">0</span>
+      </button>
+      <button class="icon-btn" onclick="openSettingsModal()">⚙️</button>
+      <button class="icon-btn" onclick="toggleTheme()" id="theme-icon">🌙</button>
+    </div>
+  </header>
+
+  <div class="live-price-bar">
+    <div class="live-price-left">
+      <div class="live-item-name" id="result-display-name">尚未選擇品名</div>
+      <div class="live-price-row">
+        <span class="live-currency">$</span>
+        <span class="live-number" id="price-number">0</span>
+      </div>
+      <div class="live-detail" id="price-detail-desc">(材料: 0 + 加工: 0)</div>
+    </div>
+    <div class="live-actions">
+      <button class="mini-btn-primary" onclick="copyCurrentPrice()">📋 複製報價</button>
+      <button class="mini-btn-secondary" onclick="addItemToCart()">＋ 加入清單</button>
+    </div>
+  </div>
+</div>
+
+<!-- 主操作表單區 -->
+<main class="main-content">
+
+  <!-- 1. 鋁支架 -->
+  <section id="bracket-form" class="category-form card">
+    <div class="section-head">
+      <span class="section-title">1. 鋁支架計算</span>
+      <button class="chip-btn" id="bracket-mode-btn" onclick="toggleInputMode('bracket')">切換手動</button>
+    </div>
+
+    <div class="form-group" id="bracket-list-mode">
+      <label>品名搜尋</label>
+      <input type="text" id="bracket-name" class="input-field" placeholder="點擊選取或輸入關鍵字..." autocomplete="off"
+             oninput="filterBracketList(false)" onfocus="this.select(); filterBracketList(true)" onclick="filterBracketList(true)">
+      <div id="bracket-suggestions" class="suggestions-list"></div>
+    </div>
+    <div class="form-group" id="bracket-manual-mode" style="display:none;">
+      <label>自訂品名</label>
+      <input type="text" id="bracket-manual-name" class="input-field" placeholder="輸入自訂品名..." oninput="calculateBracket()">
+    </div>
+
+    <div class="form-group grid-2">
+      <div>
+        <label>米重 (kg/m)</label>
+        <input type="number" id="bracket-weight" step="0.001" inputmode="decimal" class="input-field" placeholder="自動帶入" oninput="calculateBracket()">
+      </div>
+      <div>
+        <label>長度 (mm)</label>
+        <input type="number" id="bracket-length" value="3000" inputmode="numeric" class="input-field" oninput="calculateBracket()">
+      </div>
+    </div>
+    <div class="quick-chips" style="margin-bottom:14px;">
+      <button type="button" class="chip-btn" onclick="setQuickLength('bracket', 1000)">1000</button>
+      <button type="button" class="chip-btn" onclick="setQuickLength('bracket', 2000)">2000</button>
+      <button type="button" class="chip-btn" onclick="setQuickLength('bracket', 3000)">3000</button>
+      <button type="button" class="chip-btn" onclick="setQuickLength('bracket', 3120)">3120</button>
+    </div>
+
+    <div class="form-group grid-2">
+      <div><label>切工 ($)</label><input type="number" id="bracket-cutting" value="0" inputmode="decimal" class="input-field" oninput="calculateBracket()"></div>
+      <div><label>打孔 ($)</label><input type="number" id="bracket-drilling" value="0" inputmode="decimal" class="input-field" oninput="calculateBracket()"></div>
+    </div>
+
+    <details class="param-accordion">
+      <summary>
+        <span>⚙️ 原料單價參數 (展開微調)</span>
+        <span id="bracket-raw-price" style="font-family:var(--font-mono); color:var(--active-accent);">$0 /kg</span>
+      </summary>
+      <div class="param-body grid-2">
+        <div><span class="sub-label">毛料</span><input type="number" id="bracket_raw_material" inputmode="decimal" class="input-field" oninput="calculateBracket()"></div>
+        <div><span class="sub-label">加工</span><input type="number" id="bracket_processing" inputmode="decimal" class="input-field" oninput="calculateBracket()"></div>
+        <div><span class="sub-label">陽極</span><input type="number" id="bracket_anodizing" inputmode="decimal" class="input-field" oninput="calculateBracket()"></div>
+        <div><span class="sub-label">係數</span><input type="number" id="bracket_coefficient" step="0.01" inputmode="decimal" class="input-field" oninput="calculateBracket()"></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 2. 鋁線槽 -->
+  <section id="trunking-form" class="category-form card" style="display:none;">
+    <div class="section-head">
+      <span class="section-title">2. 鋁線槽計算</span>
+      <button class="chip-btn" id="trunking-mode-btn" onclick="toggleInputMode('trunking')">切換手動</button>
+    </div>
+
+    <div class="form-group" id="trunking-list-mode">
+      <label>品名搜尋</label>
+      <input type="text" id="trunking-name" class="input-field" placeholder="點擊選取或輸入線槽品名..." autocomplete="off"
+             oninput="filterTrunkingList(false)" onfocus="this.select(); filterTrunkingList(true)" onclick="filterTrunkingList(true)">
+      <div id="trunking-suggestions" class="suggestions-list"></div>
+    </div>
+    <div class="form-group" id="trunking-manual-mode" style="display:none;">
+      <label>自訂品名</label>
+      <input type="text" id="trunking-manual-name" class="input-field" placeholder="輸入品名..." oninput="calculateTrunking()">
+    </div>
+
+    <div class="form-group grid-2">
+      <div>
+        <label>米重 (kg/m)</label>
+        <input type="number" id="trunking-weight" step="0.001" inputmode="decimal" class="input-field" placeholder="自動帶入" oninput="calculateTrunking()">
+      </div>
+      <div>
+        <label>長度 (mm)</label>
+        <input type="number" id="trunking-length" value="3000" inputmode="numeric" class="input-field" oninput="calculateTrunking()">
+      </div>
+    </div>
+    <div class="quick-chips" style="margin-bottom:14px;">
+      <button type="button" class="chip-btn" onclick="setQuickLength('trunking', 1000)">1000</button>
+      <button type="button" class="chip-btn" onclick="setQuickLength('trunking', 2000)">2000</button>
+      <button type="button" class="chip-btn" onclick="setQuickLength('trunking', 3000)">3000</button>
+    </div>
+
+    <div class="form-group grid-2">
+      <div><label>切工 ($)</label><input type="number" id="trunking-cutting" value="0" inputmode="decimal" class="input-field" oninput="calculateTrunking()"></div>
+      <div><label>打孔 ($)</label><input type="number" id="trunking-drilling" value="0" inputmode="decimal" class="input-field" oninput="calculateTrunking()"></div>
+    </div>
+
+    <details class="param-accordion">
+      <summary>
+        <span>⚙️ 原料單價參數 (展開微調)</span>
+        <span id="trunking-raw-price" style="font-family:var(--font-mono); color:var(--active-accent);">$0 /kg</span>
+      </summary>
+      <div class="param-body grid-2">
+        <div><span class="sub-label">毛料</span><input type="number" id="trunking_raw_material" inputmode="decimal" class="input-field" oninput="calculateTrunking()"></div>
+        <div><span class="sub-label">加工</span><input type="number" id="trunking_processing" inputmode="decimal" class="input-field" oninput="calculateTrunking()"></div>
+        <div><span class="sub-label">陽極</span><input type="number" id="trunking_anodizing" inputmode="decimal" class="input-field" oninput="calculateTrunking()"></div>
+        <div><span class="sub-label">係數</span><input type="number" id="trunking_coefficient" step="0.0001" inputmode="decimal" class="input-field" oninput="calculateTrunking()"></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 3. 鋁板 -->
+  <section id="plate-form" class="category-form card" style="display:none;">
+    <div class="section-head">
+      <span class="section-title">3. 鋁板用料計算</span>
+      <button class="chip-btn" id="plate-mode-btn" onclick="toggleInputMode('plate')">切換手動</button>
+    </div>
+
+    <div class="form-group" id="plate-list-mode">
+      <label>品名選擇</label>
+      <input type="text" id="plate-name" class="input-field" placeholder="選取鋁板規格..." autocomplete="off"
+             oninput="filterPlateList(false)" onfocus="this.select(); filterPlateList(true)" onclick="filterPlateList(true)">
+      <div id="plate-suggestions" class="suggestions-list"></div>
+    </div>
+    <div class="form-group" id="plate-manual-mode" style="display:none;">
+      <label>自訂品名</label>
+      <input type="text" id="plate-manual-name" class="input-field" placeholder="自訂品名..." oninput="calculatePlateCostPerMM()">
+    </div>
+
+    <div class="form-group grid-2">
+      <div><label>合計用料 (mm)</label><input type="number" id="plate-length" value="170" inputmode="decimal" class="input-field" oninput="calculatePlateTrunking()"></div>
+      <div><label>切工 ($)</label><input type="number" id="plate-cutting" value="0" inputmode="decimal" class="input-field" oninput="calculatePlateTrunking()"></div>
+    </div>
+
+    <details class="param-accordion">
+      <summary>
+        <span>⚙️ 鋁板成本參數</span>
+        <span style="font-family:var(--font-mono); color:var(--active-accent);">$<span id="plate-cost-mm-disp">0</span> /mm</span>
+      </summary>
+      <div class="param-body">
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div><span class="sub-label">厚度 (T)</span><input type="number" id="plate_thickness" step="0.1" inputmode="decimal" class="input-field" oninput="calculatePlateCostPerMM()"></div>
+          <div><span class="sub-label">係數</span><input type="number" id="plate_coefficient_new" step="0.01" inputmode="decimal" class="input-field" oninput="calculatePlateTrunking()"></div>
+          <div><span class="sub-label">板單價 ($/kg)</span><input type="number" id="plate_raw_price" inputmode="decimal" class="input-field" oninput="calculatePlateCostPerMM()"></div>
+          <div><span class="sub-label">電鍍 ($/才)</span><input type="number" id="plate_anodizing_price" inputmode="decimal" class="input-field" oninput="calculatePlateCostPerMM()"></div>
+        </div>
+        <div style="font-size:12px; color:var(--text-muted); text-align:right;">
+          板材: $<span id="plate-raw-cost-calc">0</span> · 電鍍: $<span id="plate-anodize-cost-calc">0</span>
+        </div>
+        <input type="hidden" id="plate_cost_per_mm" value="0">
+      </div>
+    </details>
+  </section>
+
+  <!-- 4. 五金標準件 -->
+  <section id="hardware-form" class="category-form card" style="display:none;">
+    <div class="section-head"><span class="section-title">4. 五金標準件</span></div>
+    <div class="form-group">
+      <label>品名 / 規格</label>
+      <input type="text" id="hardware-name" class="input-field" placeholder="搜尋螺絲、滑塊、角件..." autocomplete="off"
+             oninput="filterHardwareList(false)" onfocus="this.select(); filterHardwareList(true)" onclick="filterHardwareList(true)">
+      <div id="hardware-suggestions" class="suggestions-list"></div>
+    </div>
+    <div class="form-group grid-2">
+      <div><label>進貨價 ($)</label><input type="number" id="hardware-cost-price" step="0.01" inputmode="decimal" class="input-field" placeholder="輸入成本" oninput="calculateHardware()"></div>
+      <div><label>加價係數</label><input type="number" id="hardware-coefficient" value="1.4" step="0.01" inputmode="decimal" class="input-field" oninput="calculateHardware()"></div>
+    </div>
+  </section>
+
+  <!-- 5. 運費計算 -->
+  <section id="shipping-form" class="category-form card" style="display:none;">
+    <div class="section-head"><span class="section-title">5. 運費路線計算</span></div>
+    <div class="form-group">
+      <label>出發地 (A點)</label>
+      <input type="text" id="shipping-origin" class="input-field" value="台南市南區新義路19號">
+    </div>
+    <div class="form-group">
+      <label>送達目的地 (B點)</label>
+      <input type="text" id="shipping-destination" class="input-field" placeholder="輸入園區或客戶地址..." oninput="calculateShipping()">
+    </div>
+    <div class="form-group">
+      <button type="button" class="full-action-btn" onclick="fetchDistance()" id="calc-dist-btn">
+        🗺️ 計算 Google Maps 里程
+      </button>
+    </div>
+    <div class="form-group grid-2">
+      <div><label>單趟公里 (km)</label><input type="number" id="shipping-km" value="0" step="0.1" inputmode="decimal" class="input-field" oninput="calculateShipping()"></div>
+      <div><label>費率 ($/km)</label><input type="number" id="shipping-rate" value="40" inputmode="decimal" class="input-field" oninput="calculateShipping()"></div>
+    </div>
+  </section>
+
+  <!-- 圖面預覽卡 -->
+  <div class="product-img-card" id="product-img-container">
+    <img id="product-preview-img" src="" alt="產品圖紙" onclick="openImageModal(this.src)">
+    <div style="flex:1;">
+      <div style="font-size:13px; font-weight:700;">斷面規格圖紙</div>
+      <div style="font-size:11px; color:var(--text-muted)">點擊縮圖可放大檢視</div>
+    </div>
+    <button class="chip-btn" onclick="openOriginalImage()">開原圖</button>
+  </div>
+</main>
+
+<!-- 底部五分頁導覽列 -->
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="switchTab('bracket', this)">
+    <span class="nav-icon">🔩</span><span class="nav-label">鋁支架</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('trunking', this)">
+    <span class="nav-icon">📏</span><span class="nav-label">鋁線槽</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('plate', this)">
+    <span class="nav-icon">🧱</span><span class="nav-label">鋁板</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('hardware', this)">
+    <span class="nav-icon">🔧</span><span class="nav-label">五金</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('shipping', this)">
+    <span class="nav-icon">🚚</span><span class="nav-label">運費</span>
+  </button>
+</nav>
+
+<div id="toast" class="toast-msg">✅ 已複製！</div>
+
+<!-- 圖紙放大 Modal -->
+<div id="imageModal" class="modal-overlay" onclick="closeImageModal()" style="align-items:center; padding:14px;">
+  <div class="modal-sheet" style="border-radius:16px; padding:12px;" onclick="event.stopPropagation()">
+    <div style="text-align:right;"><button class="modal-close" onclick="closeImageModal()">&times;</button></div>
+    <img id="modal-full-img" src="" style="width:100%; max-height:70vh; object-fit:contain; background:#fff; border-radius:8px;">
+  </div>
+</div>
+
+<!-- 報價清單 Modal -->
+<div id="cartModal" class="modal-overlay" onclick="closeCartModal()">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <span>📋 報價清單 (<span id="cart-modal-count">0</span>)</span>
+      <button class="modal-close" onclick="closeCartModal()">&times;</button>
+    </div>
+    <div class="modal-body" id="cart-item-list"></div>
+    <div class="modal-footer">
+      <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:700;">
+        <span>未稅：$<span id="cart-total-raw">0</span></span>
+        <span style="color:var(--accent-shipping)">含稅(5%)：$<span id="cart-total-tax">0</span></span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="chip-btn" style="color:#ef4444;" onclick="clearCart()">清空</button>
+        <button class="full-action-btn" style="flex:1; height:42px; font-size:14px;" onclick="copyFullCart()">📋 複製整份報價單</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 參數設定 Modal -->
+<div id="settingsModal" class="modal-overlay" onclick="closeSettingsModal()">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <span>⚙️ 參數預設值 (雲端同步)</span>
+      <button class="modal-close" onclick="closeSettingsModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div style="margin-bottom:16px;">
+        <div style="font-weight:700; color:var(--accent-bracket); margin-bottom:8px;">1. 支架</div>
+        <div class="grid-3" style="margin-bottom:8px;">
+          <div><span class="sub-label">毛料</span><input type="number" id="set_bracket_raw" inputmode="decimal" class="input-field"></div>
+          <div><span class="sub-label">加工</span><input type="number" id="set_bracket_process" inputmode="decimal" class="input-field"></div>
+          <div><span class="sub-label">陽極</span><input type="number" id="set_bracket_anodize" inputmode="decimal" class="input-field"></div>
+        </div>
+        <div class="grid-3">
+          <div><span class="sub-label">係數</span><input type="number" id="set_bracket_coeff" step="0.01" inputmode="decimal" class="input-field"></div>
+          <div><span class="sub-label">預設切工</span><input type="number" id="set_bracket_cutting" inputmode="decimal" class="input-field"></div>
+          <div><span class="sub-label">預設打孔</span><input type="number" id="set_bracket_drilling" inputmode="decimal" class="input-field"></div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:16px;">
+        <div style="font-weight:700; color:var(--accent-trunking); margin-bottom:8px;">2. 線槽</div>
+        <div class="grid-3" style="margin-bottom:8px;">
+          <div><span class="sub-label">毛料</span><input type="number" id="set_trunking_raw" inputmode="decimal" class="input-field"></div>
+          <div><span class="sub-label">加工</span><input type="number" id="set_trunking_process" inputmode="decimal" class="input-field"></div>
+          <div><span class="sub-label">陽極</span><input type="number" id="set_trunking_anodize" inputmode="decimal" class="input-field"></div>
+        </div>
+        <div class="grid-3">
+          <div><span class="sub-label">係數</span><input type="number" id="set_trunking_coeff" step="0.0001" inputmode="decimal" class="input-field"></div>
+          <div><span class="sub-label">預設切工</span><input type="number" id="set_trunking_cutting" inputmode="decimal" class="input-field"></div>
+          <div><span class="sub-label">預設打孔</span><input type="number" id="set_trunking_drilling" inputmode="decimal" class="input-field"></div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-weight:700; color:var(--accent-plate); margin-bottom:8px;">3. 鋁板</div>
+        <div class="grid-3" style="margin-bottom:8px;">
+          <div><span class="sub-label">厚度(T)</span><input type="number" id="set_plate_thickness" step="0.1" inputmode="decimal" class="input-field"></div>
+          <div><span class="sub-label">板單價</span><input type="number" id="set_plate_price" inputmode="decimal" class="input-field"></div>
+          <div><span class="sub-label">電鍍價</span><input type="number" id="set_plate_anodize" inputmode="decimal" class="input-field"></div>
+        </div>
+        <div class="grid-2">
+          <div><span class="sub-label">係數</span><input type="number" id="set_plate_coeff" step="0.01" inputmode="decimal" class="input-field"></div>
+          <div><span class="sub-label">預設切工</span><input type="number" id="set_plate_cutting" inputmode="decimal" class="input-field"></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <div style="display:flex; gap:8px;">
+        <button class="chip-btn" style="color:#ef4444;" onclick="restoreDefaultSettings()">↺ 恢復預設</button>
+        <button class="full-action-btn" style="flex:1; height:42px; font-size:14px;" onclick="saveSettings()" id="save-setting-btn">💾 儲存並同步</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ★ 請替換為你的 Google Apps Script 部署網址 (結尾為 /exec) ★
+  const GAS_API_URL = "https://script.google.com/macros/s/AKfycbwhThYZ-P_qFDTkySZddKt26BRqO6UaQA3ZrK8RBmh8DGWysOqBcQ4Dkk7oqJ1R-QSQ/exec";
+
+  let currentCategory = 'bracket';
+  let bracketDB = [], trunkingDB = [], plateTrunkingDB = [], hardwareDB = [];
+  const copyData = { bracket: "", trunking: "", plate: "", hardware: "", shipping: "" };
+  let cartItems = [];
+
+  const DEFAULT_CONFIG = {
+    bracket: { raw: 99, process: 31, anodize: 20, coeff: 1.25, cutting: 0, drilling: 0 },
+    trunking: { raw: 99, process: 25, anodize: 17, coeff: 1.2, cutting: 0, drilling: 0 },
+    plate: { price: 150, anodize: 18, coeff: 1.22, cutting: 0, thickness: 1.6 }
+  };
+  let userConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+
+  function cleanseUserConfig() {
+    if (userConfig.plate) {
+      if (userConfig.plate.coeff == 1.2) userConfig.plate.coeff = 1.22;
+      if (userConfig.plate.price == 130) userConfig.plate.price = 150;
+    }
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.innerText = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function toggleTheme() {
+    const html = document.documentElement;
+    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    document.getElementById('theme-icon').innerText = next === 'dark' ? '🌙' : '☀️';
+    try { localStorage.setItem('price_calc_theme', next); } catch(e) {}
+  }
+
+  function switchTab(tab, el) {
+    currentCategory = tab;
+    document.querySelectorAll('.category-form').forEach(f => f.style.display = 'none');
+    document.getElementById(tab + '-form').style.display = 'block';
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    if (el) el.classList.add('active');
+
+    const accentMap = {
+      bracket: 'var(--accent-bracket)', trunking: 'var(--accent-trunking)',
+      plate: 'var(--accent-plate)', hardware: 'var(--accent-hardware)', shipping: 'var(--accent-shipping)'
+    };
+    document.documentElement.style.setProperty('--active-accent', accentMap[tab]);
+    document.getElementById('product-img-container').style.display = 'none';
+
+    if (tab === 'bracket') calculateBracket();
+    else if (tab === 'trunking') calculateTrunking();
+    else if (tab === 'plate') { cleanseUserConfig(); calculatePlateCostPerMM(); }
+    else if (tab === 'hardware') calculateHardware();
+    else if (tab === 'shipping') calculateShipping();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function setQuickLength(cat, len) {
+    document.getElementById(cat + '-length').value = len;
+    if (cat === 'bracket') calculateBracket();
+    else if (cat === 'trunking') calculateTrunking();
+  }
+
+  function toggleInputMode(type) {
+    const listEl = document.getElementById(type + '-list-mode');
+    const manualEl = document.getElementById(type + '-manual-mode');
+    const btn = document.getElementById(type + '-mode-btn');
+    const isList = listEl.style.display !== 'none';
+    listEl.style.display = isList ? 'none' : 'block';
+    manualEl.style.display = isList ? 'block' : 'none';
+    btn.innerText = isList ? '切換清單' : '切換手動';
+    if (type === 'bracket') calculateBracket();
+    else if (type === 'trunking') calculateTrunking();
+    else if (type === 'plate') calculatePlateCostPerMM();
+  }
+
+  function numOrDefault(id, fallback) {
+    const v = document.getElementById(id).value;
+    return v === "" ? fallback : parseFloat(v);
+  }
+
+  function calculateBracket() {
+    const weight = parseFloat(document.getElementById('bracket-weight').value) || 0;
+    const length = parseFloat(document.getElementById('bracket-length').value) || 0;
+    const cutting = numOrDefault('bracket-cutting', 0);
+    const drilling = numOrDefault('bracket-drilling', 0);
+    const raw = numOrDefault('bracket_raw_material', userConfig.bracket.raw);
+    const process = numOrDefault('bracket_processing', userConfig.bracket.process);
+    const anodize = numOrDefault('bracket_anodizing', userConfig.bracket.anodize);
+    const coeff = numOrDefault('bracket_coefficient', userConfig.bracket.coeff);
+
+    const rawPrice = Math.round((raw + process + anodize) * coeff);
+    const materialCost = rawPrice * weight * ((length + 5) / 1000);
+    const processingCost = cutting + drilling;
+    const totalPrice = Math.round(materialCost + processingCost);
+
+    document.getElementById('bracket-raw-price').innerText = `$${rawPrice} /kg`;
+    document.getElementById('price-number').innerText = totalPrice.toLocaleString();
+    document.getElementById('price-detail-desc').innerText = `(材料: ${Math.round(materialCost)} + 加工: ${processingCost})`;
+
+    const manual = document.getElementById('bracket-manual-mode').style.display === 'block';
+    const name = (manual ? document.getElementById('bracket-manual-name').value : document.getElementById('bracket-name').value).replace(/⭐特規價/g, '').trim();
+    document.getElementById('result-display-name').innerText = name ? `${name} (${length}mm)` : '未選擇品名';
+    copyData.bracket = `${name} (${length}mm): $${totalPrice}`;
+  }
+
+  function calculateTrunking(item = null) {
+    const weight = parseFloat(document.getElementById('trunking-weight').value) || 0;
+    const length = parseFloat(document.getElementById('trunking-length').value) || 0;
+    const cutting = numOrDefault('trunking-cutting', 0);
+    const drilling = numOrDefault('trunking-drilling', 0);
+    const raw = numOrDefault('trunking_raw_material', userConfig.trunking.raw);
+    const process = numOrDefault('trunking_processing', userConfig.trunking.process);
+    const anodize = numOrDefault('trunking_anodizing', userConfig.trunking.anodize);
+    const coeff = numOrDefault('trunking_coefficient', userConfig.trunking.coeff);
+
+    let rawPrice = (raw + process + anodize) * coeff;
+    const currentName = document.getElementById('trunking-name').value;
+    const dbItem = item || trunkingDB.find(i => i.name === currentName);
+    rawPrice = (dbItem && dbItem.rawType === 'int') ? Math.round(rawPrice) : Math.round(rawPrice * 100) / 100;
+
+    const materialCost = rawPrice * weight * ((length + 5) / 1000);
+    const processingCost = cutting + drilling;
+    const totalPrice = Math.round(materialCost + processingCost);
+
+    document.getElementById('trunking-raw-price').innerText = `$${rawPrice} /kg`;
+    document.getElementById('price-number').innerText = totalPrice.toLocaleString();
+    document.getElementById('price-detail-desc').innerText = `(材料: ${Math.round(materialCost)} + 加工: ${processingCost})`;
+
+    const manual = document.getElementById('trunking-manual-mode').style.display === 'block';
+    const name = (manual ? document.getElementById('trunking-manual-name').value : currentName).replace(/⭐特規價/g, '').trim();
+    document.getElementById('result-display-name').innerText = name ? `${name} (${length}mm)` : '未選擇品名';
+    copyData.trunking = `${name} (${length}mm): $${totalPrice}`;
+  }
+
+  function calculatePlateCostPerMM() {
+    const platePricePerKg = numOrDefault('plate_raw_price', userConfig.plate.price);
+    const anodizePricePerTsai = numOrDefault('plate_anodizing_price', userConfig.plate.anodize);
+    const thickness = numOrDefault('plate_thickness', userConfig.plate.thickness || 1.6);
+
+    const plateCost = Math.round(2.71 * 1250 * 3000 * thickness * platePricePerKg / 1000000);
+    const anodizeCost = Math.round(40.93 * anodizePricePerTsai);
+    const costPerMM = Math.round(((plateCost + anodizeCost) / 1250) * 1000) / 1000;
+
+    document.getElementById('plate-raw-cost-calc').innerText = plateCost;
+    document.getElementById('plate-anodize-cost-calc').innerText = anodizeCost;
+    document.getElementById('plate-cost-mm-disp').innerText = costPerMM;
+    document.getElementById('plate_cost_per_mm').value = costPerMM;
+    calculatePlateTrunking();
+  }
+
+  function calculatePlateTrunking() {
+    const length = parseFloat(document.getElementById('plate-length').value) || 0;
+    const costPerMM = parseFloat(document.getElementById('plate_cost_per_mm').value) || 0;
+    const coeffNew = numOrDefault('plate_coefficient_new', userConfig.plate.coeff);
+    const cutting = numOrDefault('plate-cutting', 0);
+
+    const finalMultiplier = Math.round(costPerMM * coeffNew * 10) / 10;
+    const materialBaseCost = finalMultiplier * length;
+    const totalPrice = Math.round(materialBaseCost + cutting);
+
+    document.getElementById('price-number').innerText = totalPrice.toLocaleString();
+    document.getElementById('price-detail-desc').innerText = `(材料: ${Math.round(materialBaseCost)} + 加工: ${cutting} | 乘數: ${finalMultiplier})`;
+
+    const manual = document.getElementById('plate-manual-mode').style.display === 'block';
+    const name = (manual ? document.getElementById('plate-manual-name').value : document.getElementById('plate-name').value).replace(/⭐特規價/g, '').trim();
+    document.getElementById('result-display-name').innerText = name || '未選擇品名';
+    copyData.plate = `${name}: $${totalPrice}`;
+  }
+
+  function calculateHardware() {
+    const cost = numOrDefault('hardware-cost-price', 0);
+    const coeff = numOrDefault('hardware-coefficient', 1.4);
+    const totalPrice = (Math.round((cost * coeff) * 10) / 10).toFixed(1);
+
+    document.getElementById('price-number').innerText = totalPrice;
+    document.getElementById('price-detail-desc').innerText = `(進價: $${cost} × 係數 ${coeff})`;
+    const name = document.getElementById('hardware-name').value.replace(/⭐特規價/g, '').trim() || '未選擇品名';
+    document.getElementById('result-display-name').innerText = name;
+    copyData.hardware = `${name}: $${totalPrice}`;
+  }
+
+  function calculateShipping() {
+    const km = parseFloat(document.getElementById('shipping-km').value) || 0;
+    const rate = numOrDefault('shipping-rate', 40);
+    const rawCost = km * rate;
+    const totalPrice = km === 0 ? 0 : Math.ceil(rawCost / 500) * 500;
+
+    document.getElementById('price-number').innerText = totalPrice.toLocaleString();
+    document.getElementById('price-detail-desc').innerText = `(${km}km × $${rate} = ${Math.round(rawCost)}，進位至500)`;
+    const dest = document.getElementById('shipping-destination').value || '未指定地點';
+    document.getElementById('result-display-name').innerText = `運送至：${dest}`;
+    copyData.shipping = `運費 (至${dest}): $${totalPrice}`;
+  }
+
+  function showProductImg(url) {
+    const box = document.getElementById('product-img-container');
+    if (url) {
+      const m = url.match(/\/d\/(.*?)\//) || url.match(/id=([^&]+)/);
+      document.getElementById('product-preview-img').src = (m && m[1]) ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w800` : url;
+      box.style.display = 'flex';
+    } else {
+      box.style.display = 'none';
+    }
+  }
+
+  function selectBracket(n) {
+    document.getElementById('bracket-name').value = n;
+    document.getElementById('bracket-suggestions').style.display = 'none';
+    const item = bracketDB.find(i => i.name === n);
+    if (item) {
+      document.getElementById('bracket-weight').value = item.weight || '';
+      document.getElementById('bracket-cutting').value = (item.cutting !== undefined && item.cutting !== "") ? item.cutting : userConfig.bracket.cutting;
+      document.getElementById('bracket-drilling').value = (item.drilling !== undefined && item.drilling !== "") ? item.drilling : userConfig.bracket.drilling;
+      document.getElementById('bracket-length').value = item.default_length || 3000;
+      document.getElementById('bracket_raw_material').value = (item.custom_raw !== undefined && item.custom_raw !== "") ? item.custom_raw : userConfig.bracket.raw;
+      document.getElementById('bracket_anodizing').value = (item.custom_anodize !== undefined && item.custom_anodize !== "") ? item.custom_anodize : userConfig.bracket.anodize;
+      document.getElementById('bracket_processing').value = (item.custom_process !== undefined && item.custom_process !== "") ? item.custom_process : userConfig.bracket.process;
+      showProductImg(item.image);
+    }
+    calculateBracket();
+  }
+
+  function selectTrunking(n) {
+    document.getElementById('trunking-name').value = n;
+    document.getElementById('trunking-suggestions').style.display = 'none';
+    const item = trunkingDB.find(i => i.name === n);
+    if (item) {
+      document.getElementById('trunking-weight').value = item.weight || '';
+      document.getElementById('trunking-cutting').value = (item.cutting !== undefined && item.cutting !== "") ? item.cutting : userConfig.trunking.cutting;
+      document.getElementById('trunking-drilling').value = (item.drilling !== undefined && item.drilling !== "") ? item.drilling : userConfig.trunking.drilling;
+      document.getElementById('trunking_coefficient').value = item.coefficient || userConfig.trunking.coeff;
+      document.getElementById('trunking_raw_material').value = (item.custom_raw !== undefined && item.custom_raw !== "") ? item.custom_raw : userConfig.trunking.raw;
+      document.getElementById('trunking_anodizing').value = (item.custom_anodize !== undefined && item.custom_anodize !== "") ? item.custom_anodize : userConfig.trunking.anodize;
+      document.getElementById('trunking_processing').value = (item.custom_process !== undefined && item.custom_process !== "") ? item.custom_process : userConfig.trunking.process;
+      showProductImg(item.image);
+    }
+    calculateTrunking(item);
+  }
+
+  function selectPlate(n) {
+    document.getElementById('plate-name').value = n;
+    document.getElementById('plate-suggestions').style.display = 'none';
+    const item = plateTrunkingDB.find(i => i.name === n);
+    if (item) {
+      cleanseUserConfig();
+      document.getElementById('plate_raw_price').value = userConfig.plate.price;
+      document.getElementById('plate_anodizing_price').value = userConfig.plate.anodize;
+      let c = item.coefficient_new == 1.2 ? 1.22 : item.coefficient_new;
+      document.getElementById('plate_coefficient_new').value = (c !== undefined && c !== "") ? c : userConfig.plate.coeff;
+      document.getElementById('plate-length').value = item.default_length || 170;
+      document.getElementById('plate-cutting').value = (item.cutting !== undefined && item.cutting !== "") ? item.cutting : userConfig.plate.cutting;
+      const m = n.match(/(\d+(?:\.\d+)?)\s*T/i);
+      document.getElementById('plate_thickness').value = m ? parseFloat(m[1]) : (userConfig.plate.thickness || 1.6);
+      showProductImg(item.image);
+    }
+    calculatePlateCostPerMM();
+  }
+
+  function selectHardware(n) {
+    document.getElementById('hardware-name').value = n;
+    document.getElementById('hardware-suggestions').style.display = 'none';
+    const item = hardwareDB.find(i => i.name === n);
+    if (item) {
+      document.getElementById('hardware-cost-price').value = item.cost || '';
+      document.getElementById('hardware-coefficient').value = item.coeff || 1.4;
+      showProductImg(item.image);
+    }
+    calculateHardware();
+  }
+
+  function escapeHtml(t) { return (t || '').replace(/"/g, '&quot;').replace(/'/g, "\\'"); }
+  function highlightMatch(t, q) { return q ? t.replace(new RegExp(`(${q})`, 'gi'), '<strong>$1</strong>') : t; }
+
+  function hasSpecialPrice(x) {
+    return (x.custom_raw !== undefined && x.custom_raw !== "") ||
+           (x.custom_anodize !== undefined && x.custom_anodize !== "") ||
+           (x.custom_process !== undefined && x.custom_process !== "");
+  }
+
+  function renderSuggest(listId, db, query, showAll, fnName, metaFn, checkSpecial = false) {
+    const val = query.toUpperCase();
+    const filtered = showAll ? db : db.filter(x => x.name.toUpperCase().includes(val));
+    const el = document.getElementById(listId);
+    el.innerHTML = filtered.map(x => {
+      const badge = (checkSpecial && hasSpecialPrice(x))
+        ? `<span style="font-size:10px; background:var(--active-accent); color:#fff; padding:1px 5px; border-radius:4px; margin-left:6px;">⭐特規價</span>`
+        : '';
+      return `<div onmousedown="${fnName}('${escapeHtml(x.name)}')"><span>${highlightMatch(x.name, val)}${badge}</span><span style="font-size:11px; color:var(--text-muted); flex-shrink:0;">${metaFn(x)}</span></div>`;
+    }).join('');
+    el.style.display = filtered.length ? 'block' : 'none';
+  }
+
+  function filterBracketList(all) { renderSuggest('bracket-suggestions', bracketDB, document.getElementById('bracket-name').value, all, 'selectBracket', x => `${x.weight} kg/m`, true); }
+  function filterTrunkingList(all) { renderSuggest('trunking-suggestions', trunkingDB, document.getElementById('trunking-name').value, all, 'selectTrunking', x => `${x.weight} kg/m`, true); }
+  function filterPlateList(all) { renderSuggest('plate-suggestions', plateTrunkingDB, document.getElementById('plate-name').value, all, 'selectPlate', x => `係數 ${x.coefficient_new}`); }
+  function filterHardwareList(all) { renderSuggest('hardware-suggestions', hardwareDB, document.getElementById('hardware-name').value, all, 'selectHardware', x => `$${x.cost}`); }
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.form-group')) document.querySelectorAll('.suggestions-list').forEach(el => el.style.display = 'none');
+  });
+
+  function copyCurrentPrice() {
+    const txt = copyData[currentCategory];
+    if (!txt) return showToast('⚠️ 無可複製資料');
+    navigator.clipboard.writeText(txt).then(() => showToast('✅ 已複製報價'));
+  }
+
+  function addItemToCart() {
+    const price = parseFloat(document.getElementById('price-number').innerText.replace(/,/g, '')) || 0;
+    const name = document.getElementById('result-display-name').innerText.replace(/⭐特規價/g, '').trim();
+    const detail = document.getElementById('price-detail-desc').innerText;
+    cartItems.push({ id: Date.now(), name, price, detail, qty: 1 });
+    updateCartUI();
+    showToast('🛒 已加入清單');
+  }
+
+  function updateCartUI() {
+    document.getElementById('cart-count-badge').innerText = cartItems.length;
+    document.getElementById('cart-modal-count').innerText = cartItems.length;
+    const listEl = document.getElementById('cart-item-list');
+    if (!cartItems.length) {
+      listEl.innerHTML = '<div style="text-align:center; padding:30px; color:var(--text-muted)">尚未加入項目</div>';
+      document.getElementById('cart-total-raw').innerText = '0';
+      document.getElementById('cart-total-tax').innerText = '0';
+      return;
+    }
+    let rawTotal = 0;
+    listEl.innerHTML = cartItems.map((item, idx) => {
+      rawTotal += item.price * item.qty;
+      return `
+        <div class="cart-item">
+          <div class="cart-item-top">
+            <div style="font-weight:700; font-size:13px;">${idx + 1}. ${item.name}</div>
+            <button class="chip-btn" style="color:#ef4444; padding:2px 8px;" onclick="removeCartItem(${item.id})">&times;</button>
+          </div>
+          <div class="cart-item-bottom">
+            <span style="font-size:12px; color:var(--text-muted);">單價 $${item.price}</span>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <input type="number" min="1" value="${item.qty}" inputmode="numeric" style="width:58px; height:34px; text-align:center;" class="input-field" onchange="updateCartItemQty(${item.id}, this.value)">
+              <span style="font-weight:700; font-family:var(--font-mono); min-width:64px; text-align:right;">$${(item.price * item.qty).toLocaleString()}</span>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+    const tax = Math.round(rawTotal * 0.05);
+    document.getElementById('cart-total-raw').innerText = rawTotal.toLocaleString();
+    document.getElementById('cart-total-tax').innerText = (rawTotal + tax).toLocaleString();
+  }
+
+  function updateCartItemQty(id, qty) { const i = cartItems.find(x => x.id === id); if (i) { i.qty = Math.max(1, parseInt(qty) || 1); updateCartUI(); } }
+  function removeCartItem(id) { cartItems = cartItems.filter(x => x.id !== id); updateCartUI(); }
+  function clearCart() { if (confirm('確定清空清單？')) { cartItems = []; updateCartUI(); } }
+  function copyFullCart() {
+    if (!cartItems.length) return showToast('清單為空');
+    let rawTotal = 0;
+    let text = `【採購報價清單】\n日期：${new Date().toLocaleDateString('zh-TW')}\n------------------------\n`;
+    cartItems.forEach((item, idx) => {
+      const sub = item.price * item.qty;
+      rawTotal += sub;
+      text += `${idx + 1}. ${item.name}\n   數量：${item.qty} · 單價：$${item.price} · 小計：$${sub}\n`;
+    });
+    const tax = Math.round(rawTotal * 0.05);
+    text += `------------------------\n未稅合計：$${rawTotal.toLocaleString()}\n營業稅 (5%)：$${tax.toLocaleString()}\n含稅總額：$${(rawTotal + tax).toLocaleString()}`;
+    navigator.clipboard.writeText(text).then(() => showToast('✅ 已複製整份報價單'));
+  }
+
+  function openCartModal() { updateCartUI(); document.getElementById('cartModal').style.display = 'flex'; }
+  function closeCartModal() { document.getElementById('cartModal').style.display = 'none'; }
+  function openImageModal(src) { document.getElementById('modal-full-img').src = src; document.getElementById('imageModal').style.display = 'flex'; }
+  function closeImageModal() { document.getElementById('imageModal').style.display = 'none'; }
+  function openOriginalImage() {
+    const src = document.getElementById('product-preview-img').src;
+    if (src) window.open(src.replace('thumbnail?', 'view?').replace('&sz=w800', ''), '_blank');
+  }
+
+  function openSettingsModal() {
+    cleanseUserConfig();
+    document.getElementById('settingsModal').style.display = 'flex';
+    document.getElementById('set_bracket_raw').value = userConfig.bracket.raw;
+    document.getElementById('set_bracket_process').value = userConfig.bracket.process;
+    document.getElementById('set_bracket_anodize').value = userConfig.bracket.anodize;
+    document.getElementById('set_bracket_coeff').value = userConfig.bracket.coeff;
+    document.getElementById('set_bracket_cutting').value = userConfig.bracket.cutting;
+    document.getElementById('set_bracket_drilling').value = userConfig.bracket.drilling;
+    document.getElementById('set_trunking_raw').value = userConfig.trunking.raw;
+    document.getElementById('set_trunking_process').value = userConfig.trunking.process;
+    document.getElementById('set_trunking_anodize').value = userConfig.trunking.anodize;
+    document.getElementById('set_trunking_coeff').value = userConfig.trunking.coeff;
+    document.getElementById('set_trunking_cutting').value = userConfig.trunking.cutting;
+    document.getElementById('set_trunking_drilling').value = userConfig.trunking.drilling;
+    document.getElementById('set_plate_thickness').value = userConfig.plate.thickness || 1.6;
+    document.getElementById('set_plate_price').value = userConfig.plate.price;
+    document.getElementById('set_plate_anodize').value = userConfig.plate.anodize;
+    document.getElementById('set_plate_coeff').value = userConfig.plate.coeff;
+    document.getElementById('set_plate_cutting').value = userConfig.plate.cutting;
+  }
+  function closeSettingsModal() { document.getElementById('settingsModal').style.display = 'none'; }
+  function restoreDefaultSettings() { if (confirm('確定恢復原廠預設值？')) { userConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG)); openSettingsModal(); } }
+
+  async function saveSettings() {
+    userConfig.bracket = {
+      raw: parseFloat(document.getElementById('set_bracket_raw').value) || 0,
+      process: parseFloat(document.getElementById('set_bracket_process').value) || 0,
+      anodize: parseFloat(document.getElementById('set_bracket_anodize').value) || 0,
+      coeff: parseFloat(document.getElementById('set_bracket_coeff').value) || 1,
+      cutting: parseFloat(document.getElementById('set_bracket_cutting').value) || 0,
+      drilling: parseFloat(document.getElementById('set_bracket_drilling').value) || 0
+    };
+    userConfig.trunking = {
+      raw: parseFloat(document.getElementById('set_trunking_raw').value) || 0,
+      process: parseFloat(document.getElementById('set_trunking_process').value) || 0,
+      anodize: parseFloat(document.getElementById('set_trunking_anodize').value) || 0,
+      coeff: parseFloat(document.getElementById('set_trunking_coeff').value) || 1,
+      cutting: parseFloat(document.getElementById('set_trunking_cutting').value) || 0,
+      drilling: parseFloat(document.getElementById('set_trunking_drilling').value) || 0
+    };
+    userConfig.plate = {
+      thickness: parseFloat(document.getElementById('set_plate_thickness').value) || 1.6,
+      price: parseFloat(document.getElementById('set_plate_price').value) || 0,
+      anodize: parseFloat(document.getElementById('set_plate_anodize').value) || 0,
+      coeff: parseFloat(document.getElementById('set_plate_coeff').value) || 1,
+      cutting: parseFloat(document.getElementById('set_plate_cutting').value) || 0
+    };
+    cleanseUserConfig();
+    localStorage.setItem('price_calc_config', JSON.stringify(userConfig));
+
+    const btn = document.getElementById('save-setting-btn');
+    btn.innerText = '⏳ 同步中...'; btn.disabled = true;
+    try {
+      const res = await fetch(GAS_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'saveConfig', config: userConfig })
+      });
+      const json = await res.json();
+      showToast(json.result === 'success' ? '☁️ 已同步至雲端' : '⚠️ 已存本機');
+    } catch (e) {
+      showToast('⚠️ 離線模式：已存至本機');
+    }
+    btn.innerText = '💾 儲存並同步'; btn.disabled = false;
+    closeSettingsModal();
+    applySettingsToInputs();
+  }
+
+  function applySettingsToInputs() {
+    cleanseUserConfig();
+    document.getElementById('bracket_raw_material').value = userConfig.bracket.raw;
+    document.getElementById('bracket_processing').value = userConfig.bracket.process;
+    document.getElementById('bracket_anodizing').value = userConfig.bracket.anodize;
+    document.getElementById('bracket_coefficient').value = userConfig.bracket.coeff;
+    document.getElementById('trunking_raw_material').value = userConfig.trunking.raw;
+    document.getElementById('trunking_processing').value = userConfig.trunking.process;
+    document.getElementById('trunking_anodizing').value = userConfig.trunking.anodize;
+    document.getElementById('trunking_coefficient').value = userConfig.trunking.coeff;
+    document.getElementById('plate_thickness').value = userConfig.plate.thickness;
+    document.getElementById('plate_raw_price').value = userConfig.plate.price;
+    document.getElementById('plate_anodizing_price').value = userConfig.plate.anodize;
+    document.getElementById('plate_coefficient_new').value = userConfig.plate.coeff;
+    calculateBracket(); calculateTrunking(); calculatePlateCostPerMM(); calculateShipping();
+  }
+
+  async function fetchDistance() {
+    const origin = document.getElementById('shipping-origin').value;
+    const dest = document.getElementById('shipping-destination').value;
+    if (!dest) return showToast('⚠️ 請輸入目的地');
+    const btn = document.getElementById('calc-dist-btn');
+    btn.innerText = '⏳ 計算中...'; btn.disabled = true;
+    try {
+      const url = `${GAS_API_URL}?action=getDistance&origin=${encodeURIComponent(origin)}&dest=${encodeURIComponent(dest)}`;
+      const res = await fetch(url);
+      const data = await res.json();
+      if (data.km > 0) {
+        document.getElementById('shipping-km').value = (Math.round(data.km * 10) / 10).toFixed(1);
+        calculateShipping();
+        showToast(`📍 約 ${(Math.round(data.km * 10) / 10).toFixed(1)} km`);
+      } else {
+        showToast('❌ 查無路線，請手動輸入');
+      }
+    } catch (e) {
+      showToast('⚠️ 無法連線，請手動輸入公里數');
+    }
+    btn.innerText = '🗺️ 計算 Google Maps 里程'; btn.disabled = false;
+  }
+
+  async function loadInitialData() {
+    const dot = document.getElementById('status-dot');
+    const badge = document.getElementById('cloud-status-badge');
+
+    // 優先載入本機快取以加快開啟速度
+    try {
+      const c = JSON.parse(localStorage.getItem('price_calc_config') || 'null');
+      if (c) userConfig = { bracket: { ...DEFAULT_CONFIG.bracket, ...c.bracket }, trunking: { ...DEFAULT_CONFIG.trunking, ...c.trunking }, plate: { ...DEFAULT_CONFIG.plate, ...c.plate } };
+      const db = JSON.parse(localStorage.getItem('price_calc_db') || 'null');
+      if (db) { bracketDB = db.bracket || []; trunkingDB = db.trunking || []; plateTrunkingDB = db.plate || []; hardwareDB = db.hardware || []; }
+      applySettingsToInputs();
+      if (bracketDB.length) selectBracket(bracketDB[0].name);
+    } catch (e) {}
+
+    // 背景向 GAS 取得最新資料庫與設定
+    try {
+      const res = await fetch(`${GAS_API_URL}?action=getAppData`);
+      const data = await res.json();
+      if (data.config) {
+        userConfig.bracket = { ...DEFAULT_CONFIG.bracket, ...data.config.bracket };
+        userConfig.trunking = { ...DEFAULT_CONFIG.trunking, ...data.config.trunking };
+        userConfig.plate = { ...DEFAULT_CONFIG.plate, ...data.config.plate };
+        cleanseUserConfig();
+      }
+      const db = data.db || {};
+      bracketDB = db.bracket || [];
+      trunkingDB = db.trunking || [];
+      plateTrunkingDB = db.plate || [];
+      hardwareDB = db.hardware || [];
+
+      localStorage.setItem('price_calc_config', JSON.stringify(userConfig));
+      localStorage.setItem('price_calc_db', JSON.stringify({ bracket: bracketDB, trunking: trunkingDB, plate: plateTrunkingDB, hardware: hardwareDB }));
+
+      dot.className = 'status-dot online';
+      badge.innerText = `雲端已同步 (${bracketDB.length + trunkingDB.length + plateTrunkingDB.length + hardwareDB.length}筆)`;
+      applySettingsToInputs();
+      if (bracketDB.length) selectBracket(bracketDB[0].name);
+    } catch (e) {
+      dot.className = 'status-dot offline';
+      badge.innerText = bracketDB.length ? '離線快取模式' : '未連線 (請確認API網址)';
+    }
+  }
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('theme-icon').innerText = document.documentElement.getAttribute('data-theme') === 'dark' ? '🌙' : '☀️';
+    loadInitialData();
+  });
+</script>
+</body>
+</html>
