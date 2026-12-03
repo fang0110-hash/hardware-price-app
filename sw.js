@@ -1,5 +1,5 @@
-const CACHE_NAME = 'price-calc-mobile-v6';
-const ASSETS = ['./', './index.html', './manifest.json', './icon.svg?v=6'];
+const CACHE_NAME = 'price-calc-mobile-v10';
+const ASSETS = ['./', './index.html', './manifest.json', './icon.svg?v=7'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));

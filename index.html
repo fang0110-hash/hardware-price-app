@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>五金查價</title>
   <link rel="manifest" href="./manifest.json">
-  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=6">
-  <link rel="apple-touch-icon" href="./icon.svg?v=6">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=7">
+  <link rel="apple-touch-icon" href="./icon.svg?v=7">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -28,7 +28,7 @@
       --font-base: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
 
-      /* 指定結果框與主題九色色票 */
+      /* 指定九色色票 */
       --c-navy: #172937;
       --c-emerald: #0C8918;
       --c-sand: #F2E3C6;
@@ -47,11 +47,11 @@
       --glass-dock-radius: 38px;
 
       /* 五顆圓形按鈕漸層色 */
-      --grad-bracket: linear-gradient(135deg, #D89CA4 0%, #FFC5CE 100%);
-      --grad-trunking: linear-gradient(135deg, #CFFBDF 0%, #B9DFFF 100%);
-      --grad-shipping: linear-gradient(135deg, #FFFDD0 0%, #D8EFFF 100%);
-      --grad-plate: linear-gradient(135deg, #FFEAE1 0%, #B6FAFF 100%);
-      --grad-hardware: linear-gradient(135deg, #FFFDD0 0%, #D2CDFF 100%);
+      --grad-bracket: linear-gradient(145deg, #D89CA4 0%, #FFC5CE 100%);
+      --grad-trunking: linear-gradient(145deg, #CFFBDF 0%, #B9DFFF 100%);
+      --grad-shipping: linear-gradient(145deg, #FFFDD0 0%, #D8EFFF 100%);
+      --grad-plate: linear-gradient(145deg, #FFEAE1 0%, #B6FAFF 100%);
+      --grad-hardware: linear-gradient(145deg, #FFFDD0 0%, #D2CDFF 100%);
 
       --bg-page: #f2efe9;
       --surface-card: rgba(255, 255, 255, 0.88);
@@ -87,8 +87,16 @@
       background-attachment: fixed;
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: calc(108px + var(--safe-bottom));
+      padding-bottom: calc(114px + var(--safe-bottom));
       -webkit-font-smoothing: antialiased;
+    }
+
+    /* 一鍵隱藏所有成本敏感列（含明細框與表單最下方的原料單價列） */
+    body.privacy-hidden .privacy-sensitive {
+      display: none !important;
+    }
+    body.privacy-hidden .g-row:has(+ .privacy-sensitive) {
+      border-bottom: none;
     }
 
     .app-shell {
@@ -119,14 +127,19 @@
       gap: 10px;
     }
     .brand-icon-box {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid rgba(229, 212, 200, 0.25);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
     }
-    .brand-icon-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand-icon-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
     .brand-title-text {
       font-size: 20px;
       font-weight: 800;
@@ -146,7 +159,6 @@
     .cloud-status-row.offline { color: #e05259; }
     .cloud-status-row svg { width: 15px; height: 15px; flex-shrink: 0; }
 
-    /* 與底欄共用深灰玻璃材質的右上角按鈕 */
     .more-circle-btn {
       position: relative;
       width: 42px;
@@ -185,7 +197,6 @@
     }
     .cart-dot-badge.visible { display: flex; }
 
-    /* 展開的菜單：與底欄共用材質規範（半透明深灰、背景模糊、1px內描邊、頂部高光、一致圓角與光影） */
     .more-popover {
       display: none;
       position: absolute;
@@ -233,21 +244,18 @@
     }
 
     /* ============================================================
-       2. 查詢結果顯示框（完整運用指定 9 色搭配）
-          #172937 #0C8918 #F2E3C6 #181617 #FFC673 #A4ABD9 #992E34 #FCF5E2 #E5D4C8
+       2A. 客戶可看之「報價結果」主卡片
        ============================================================ */
     .hero-quote-card {
       position: relative;
       border-radius: 26px;
       padding: 18px 20px;
-      /* 深靛藍 #172937 與曜石黑 #181617 雙色質感漸層 */
       background: linear-gradient(150deg, var(--c-navy) 0%, #17212b 52%, var(--c-obsidian) 100%);
-      /* 暖燕麥 #E5D4C8 細緻內描邊與頂部高光 */
       border: 1.5px solid rgba(229, 212, 200, 0.38);
       box-shadow:
         0 18px 38px -8px rgba(24, 22, 23, 0.58),
         inset 0 1px 0 rgba(252, 245, 226, 0.22);
-      margin-bottom: 20px;
+      margin-bottom: 12px;
     }
 
     .hero-top-tags {
@@ -258,7 +266,6 @@
       margin-bottom: 8px;
     }
 
-    /* 翠綠 #0C8918 狀態徽章 + 象牙白 #FCF5E2 文字 */
     .status-emerald-pill {
       display: inline-flex;
       align-items: center;
@@ -272,7 +279,6 @@
       box-shadow: 0 2px 10px rgba(12, 137, 24, 0.45);
     }
 
-    /* 深緋紅 #992E34 分類標籤 + 暖沙米 #F2E3C6 文字 */
     .category-crimson-pill {
       display: inline-flex;
       align-items: center;
@@ -286,7 +292,6 @@
       letter-spacing: 0.03em;
     }
 
-    /* 象牙白 #FCF5E2 主標題與暖沙米 #F2E3C6 規格副標 */
     .hero-cat-title {
       font-size: 22px;
       font-weight: 800;
@@ -303,10 +308,9 @@
       text-overflow: ellipsis;
     }
 
-    /* 暖琥珀金 #FFC673 特大報價金額 + 暖燕麥 #E5D4C8 貨幣符號 */
     .hero-price-center {
       text-align: center;
-      margin: 12px 0 10px;
+      margin: 14px 0 16px;
       display: flex;
       align-items: baseline;
       justify-content: center;
@@ -329,40 +333,6 @@
       text-shadow: 0 4px 18px rgba(255, 198, 115, 0.28);
     }
 
-    /* 暖燕麥 #E5D4C8 分隔線 */
-    .hero-divider {
-      height: 1px;
-      background: linear-gradient(90deg, transparent 0%, rgba(229, 212, 200, 0.32) 50%, transparent 100%);
-      margin: 0 4px 11px;
-    }
-
-    /* 費用明細列：曜石黑 #181617 底框 + 象牙白 #FCF5E2 + 霧紫藍 #A4ABD9 + 暖琥珀 #FFC673 */
-    .hero-breakdown-box {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 15px;
-    }
-    .hero-breakdown {
-      display: inline-block;
-      padding: 4px 14px;
-      border-radius: 999px;
-      background: rgba(24, 22, 23, 0.72);
-      border: 1px solid rgba(164, 171, 217, 0.28);
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--c-ivory);
-      font-variant-numeric: tabular-nums;
-    }
-    .hero-breakdown .hl-mat {
-      color: var(--c-amber);
-      font-weight: 800;
-    }
-    .hero-breakdown .hl-proc {
-      color: var(--c-periwinkle);
-      font-weight: 700;
-    }
-
-    /* 結果框內雙操作按鈕 */
     .hero-btn-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -402,6 +372,108 @@
       transition: transform 0.15s ease;
     }
     .hero-btn-copy:active, .hero-btn-cart:active { transform: scale(0.96); }
+
+    /* ============================================================
+       2B. 獨立「內部成本與用料明細框」（預設隱藏）
+       ============================================================ */
+    .internal-cost-card {
+      border-radius: 20px;
+      padding: 12px 15px;
+      background: linear-gradient(145deg, rgba(24, 22, 23, 0.94) 0%, rgba(23, 41, 55, 0.88) 100%);
+      border: 1px dashed rgba(164, 171, 217, 0.42);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      margin-bottom: 18px;
+    }
+
+    .internal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .internal-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--c-periwinkle);
+      letter-spacing: 0.02em;
+    }
+    .privacy-toggle-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(229, 212, 200, 0.25);
+      color: var(--c-oat);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 99px;
+      cursor: pointer;
+      font-family: var(--font-base);
+    }
+    .privacy-toggle-btn:active { transform: scale(0.95); }
+
+    .internal-body {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(229, 212, 200, 0.12);
+    }
+    .internal-body.masked {
+      display: none;
+    }
+    .internal-masked-hint {
+      display: none;
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: #98938e;
+      text-align: center;
+      padding: 4px 0;
+    }
+    .internal-masked-hint.visible {
+      display: block;
+    }
+
+    .internal-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .metric-tile {
+      background: rgba(24, 22, 23, 0.62);
+      border: 1px solid rgba(229, 212, 200, 0.14);
+      border-radius: 12px;
+      padding: 8px 9px;
+      text-align: center;
+    }
+    .metric-label {
+      font-size: 10.5px;
+      color: var(--c-oat);
+      margin-bottom: 3px;
+    }
+    .metric-val {
+      font-size: 13px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      color: var(--c-amber);
+    }
+    .metric-val.peri {
+      color: var(--c-periwinkle);
+    }
+    .metric-val.ivory {
+      color: var(--c-ivory);
+    }
+
+    .internal-formula-line {
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(24, 22, 23, 0.5);
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--c-sand);
+      line-height: 1.45;
+      word-break: break-all;
+    }
 
     /* ============================================================
        3. 表單區段標題與分組卡片
@@ -619,7 +691,6 @@
       outline: none;
     }
 
-    /* 下拉搜尋選單與底欄共用深灰玻璃材質規範 */
     .suggestions-list {
       position: absolute;
       top: calc(100% + 6px);
@@ -685,7 +756,7 @@
     }
 
     /* ============================================================
-       4. 底部深灰玻璃懸浮導航列（固定 5 顆等大等距圓形漸層按鈕，運費置中）
+       4. 柔和立體玻璃球懸浮導航（微幅上浮 ＋ 柔霧擴散光暈）
        ============================================================ */
     .floating-glass-dock {
       position: fixed;
@@ -693,7 +764,6 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 75;
-      /* 半透明深灰填充、背景模糊、1px內描邊和頂部細微高光 */
       background: var(--glass-dock-bg);
       backdrop-filter: var(--glass-dock-blur);
       -webkit-backdrop-filter: var(--glass-dock-blur);
@@ -705,15 +775,35 @@
       align-items: center;
       justify-content: center;
       gap: 11px;
-      padding: 8px 12px;
+      padding: 8px 13px;
+    }
+
+    @keyframes orbGlowBreath {
+      0%, 100% {
+        box-shadow:
+          0 7px 16px rgba(0, 0, 0, 0.38),
+          0 0 16px var(--orb-glow, rgba(255, 255, 255, 0.36)),
+          0 0 28px var(--orb-glow-wide, rgba(255, 255, 255, 0.16)),
+          inset 0 1.5px 3px rgba(255, 255, 255, 0.78),
+          inset 0 -3px 7px rgba(24, 22, 23, 0.22);
+      }
+      50% {
+        box-shadow:
+          0 6px 14px rgba(0, 0, 0, 0.34),
+          0 0 10px var(--orb-glow, rgba(255, 255, 255, 0.22)),
+          0 0 20px var(--orb-glow-wide, rgba(255, 255, 255, 0.08)),
+          inset 0 1.5px 3px rgba(255, 255, 255, 0.62),
+          inset 0 -3px 7px rgba(24, 22, 23, 0.22);
+      }
     }
 
     .round-nav-btn {
+      position: relative;
       width: 54px;
       height: 54px;
       flex: 0 0 54px;
       border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.32);
       color: var(--c-obsidian);
       font-family: var(--font-base);
       font-size: 12.5px;
@@ -726,11 +816,45 @@
       text-align: center;
       cursor: pointer;
       padding: 0 2px;
+      overflow: hidden;
+      opacity: 0.82;
       box-shadow:
-        0 4px 12px rgba(0, 0, 0, 0.32),
-        inset 0 1px 0 rgba(255, 255, 255, 0.65);
-      opacity: 0.84;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        0 4px 10px rgba(0, 0, 0, 0.28),
+        inset 0 1.5px 2.5px rgba(255, 255, 255, 0.65),
+        inset 0 -3px 6px rgba(24, 22, 23, 0.22);
+      transition:
+        transform 0.38s cubic-bezier(0.25, 1, 0.5, 1),
+        opacity 0.25s ease,
+        box-shadow 0.35s ease,
+        border-color 0.28s ease;
+    }
+
+    .round-nav-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 34% 24%,
+        rgba(255, 255, 255, 0.68) 0%,
+        rgba(255, 255, 255, 0.18) 40%,
+        transparent 70%
+      );
+      pointer-events: none;
+    }
+
+    .round-nav-btn::after {
+      content: "";
+      position: absolute;
+      bottom: 5px;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      width: 12px;
+      height: 2.5px;
+      border-radius: 99px;
+      background: var(--c-obsidian);
+      opacity: 0.62;
+      transition: transform 0.32s cubic-bezier(0.25, 1, 0.5, 1);
     }
 
     @media (max-width: 365px) {
@@ -738,29 +862,48 @@
       .round-nav-btn { width: 48px; height: 48px; flex: 0 0 48px; font-size: 11.5px; }
     }
 
-    /* 指定五顆按鈕專屬漸層色 */
-    .round-nav-btn[data-tab="bracket"]  { background: var(--grad-bracket); }
-    .round-nav-btn[data-tab="trunking"] { background: var(--grad-trunking); }
-    .round-nav-btn[data-tab="shipping"] { background: var(--grad-shipping); }
-    .round-nav-btn[data-tab="plate"]    { background: var(--grad-plate); }
-    .round-nav-btn[data-tab="hardware"] { background: var(--grad-hardware); }
+    .round-nav-btn[data-tab="bracket"] {
+      background: var(--grad-bracket);
+      --orb-glow: rgba(255, 197, 206, 0.42);
+      --orb-glow-wide: rgba(255, 197, 206, 0.18);
+    }
+    .round-nav-btn[data-tab="trunking"] {
+      background: var(--grad-trunking);
+      --orb-glow: rgba(185, 223, 255, 0.42);
+      --orb-glow-wide: rgba(185, 223, 255, 0.18);
+    }
+    .round-nav-btn[data-tab="shipping"] {
+      background: var(--grad-shipping);
+      --orb-glow: rgba(216, 239, 255, 0.46);
+      --orb-glow-wide: rgba(216, 239, 255, 0.20);
+    }
+    .round-nav-btn[data-tab="plate"] {
+      background: var(--grad-plate);
+      --orb-glow: rgba(182, 250, 255, 0.42);
+      --orb-glow-wide: rgba(182, 250, 255, 0.18);
+    }
+    .round-nav-btn[data-tab="hardware"] {
+      background: var(--grad-hardware);
+      --orb-glow: rgba(210, 205, 255, 0.42);
+      --orb-glow-wide: rgba(210, 205, 255, 0.18);
+    }
 
     .round-nav-btn:active {
-      transform: scale(0.92);
+      transform: scale(0.93);
     }
 
     .round-nav-btn.active {
       opacity: 1;
-      transform: translateY(-3px) scale(1.08);
-      border: 2px solid var(--c-ivory);
-      box-shadow:
-        0 8px 20px rgba(0, 0, 0, 0.45),
-        0 0 14px rgba(252, 245, 226, 0.55),
-        inset 0 1px 1px rgba(255, 255, 255, 0.9);
+      transform: translateY(-2.5px) scale(1.05);
+      border: 1.5px solid rgba(252, 245, 226, 0.85);
+      animation: orbGlowBreath 3.6s ease-in-out infinite;
+    }
+    .round-nav-btn.active::after {
+      transform: translateX(-50%) scaleX(1);
     }
 
     /* ============================================================
-       5. 底部滑出 Modal & Toast（與底欄維持圓角與玻璃光影一致）
+       5. 底部滑出 Modal & Toast
        ============================================================ */
     .modal-overlay {
       display: none;
@@ -858,14 +1001,14 @@
     .toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
-<body>
+<body class="privacy-hidden">
 
 <div class="app-shell">
   <!-- 1. 頂部標題列 -->
   <header class="top-bar">
     <div class="brand-left">
       <div class="brand-title-row">
-        <div class="brand-icon-box"><img src="./icon.svg?v=6" alt="icon"></div>
+        <div class="brand-icon-box"><img src="./icon.svg?v=7" alt="icon"></div>
         <h1 class="brand-title-text">五金查價</h1>
       </div>
       <div class="cloud-status-row" id="cloud-status-row">
@@ -884,7 +1027,6 @@
         <span class="cart-dot-badge" id="cart-dot-badge">0</span>
       </button>
 
-      <!-- 與底欄共用深灰玻璃材質的展開選單 -->
       <div class="more-popover" id="more-popover" onclick="event.stopPropagation()">
         <button class="popover-item" onclick="closeMoreMenu(); openCartModal();">
           <span>📋 報價清單</span>
@@ -904,7 +1046,7 @@
     </div>
   </header>
 
-  <!-- 2. 查詢結果顯示框（運用 9 色搭配） -->
+  <!-- 2A. 客戶可看之「報價結果」主卡片（純淨呈現品名、規格與牌價） -->
   <section class="hero-quote-card">
     <div class="hero-top-tags">
       <span class="status-emerald-pill">● 報價結果</span>
@@ -912,19 +1054,11 @@
     </div>
 
     <div class="hero-cat-title" id="result-display-name">尚未選擇品名</div>
-    <div class="hero-item-subtitle" id="result-sub-spec">即時牌價計算（未稅）</div>
+    <div class="hero-item-subtitle" id="result-sub-spec">建議牌價（未稅）</div>
 
     <div class="hero-price-center">
       <span class="hero-currency">$</span>
       <span class="hero-price-num" id="price-number">0</span>
-    </div>
-
-    <div class="hero-divider"></div>
-
-    <div class="hero-breakdown-box">
-      <div class="hero-breakdown" id="price-detail-desc">
-        材料: <span class="hl-mat">0</span> + 加工: <span class="hl-proc">0</span>
-      </div>
     </div>
 
     <div class="hero-btn-grid">
@@ -934,6 +1068,42 @@
       <button class="hero-btn-cart" onclick="addItemToCart()">
         <span>＋ 加入清單</span>
       </button>
+    </div>
+  </section>
+
+  <!-- 2B. 獨立「內部成本與用料明細框」（預設隱藏，點擊按鈕才展開） -->
+  <section class="internal-cost-card" aria-label="內部計算明細">
+    <div class="internal-header">
+      <div class="internal-title">
+        <span>🔒 內部成本與用料明細</span>
+      </div>
+      <button type="button" class="privacy-toggle-btn" id="privacy-toggle-btn" onclick="togglePrivacyBox()">
+        👁️‍🗨️ 顯示明細
+      </button>
+    </div>
+
+    <div class="internal-masked-hint visible" id="internal-masked-hint">
+      已隱藏內部成本、原料單價與計算公式（點擊右上方按鈕顯示）
+    </div>
+
+    <div class="internal-body masked" id="internal-body">
+      <div class="internal-metrics-grid">
+        <div class="metric-tile">
+          <div class="metric-label" id="m1-label">材料 / 加工</div>
+          <div class="metric-val" id="m1-val">$0 + $0</div>
+        </div>
+        <div class="metric-tile">
+          <div class="metric-label" id="m2-label">原料單價</div>
+          <div class="metric-val peri" id="m2-val">$0 /kg</div>
+        </div>
+        <div class="metric-tile">
+          <div class="metric-label" id="m3-label">合計用料</div>
+          <div class="metric-val ivory" id="m3-val">0 kg</div>
+        </div>
+      </div>
+      <div class="internal-formula-line" id="internal-formula-line">
+        計算式：尚未選擇規格
+      </div>
     </div>
   </section>
 
@@ -1012,7 +1182,8 @@
           </div>
         </div>
 
-        <div class="g-row g-kv-row" onclick="toggleRawDrawer('bracket')">
+        <!-- 納入一鍵隱藏範圍 -->
+        <div class="g-row g-kv-row privacy-sensitive" onclick="toggleRawDrawer('bracket')">
           <span class="g-kv-title">原料單價 <i class="info-i">i</i></span>
           <div class="g-kv-right">
             <span class="g-kv-prefix" id="bracket-raw-price">$0</span>
@@ -1020,7 +1191,7 @@
             <span class="chevron-right" id="bracket-raw-chevron">›</span>
           </div>
         </div>
-        <div class="raw-drawer" id="bracket-raw-drawer">
+        <div class="raw-drawer privacy-sensitive" id="bracket-raw-drawer">
           <div class="drawer-grid-2">
             <div class="mini-box-field"><span>毛料</span><input type="number" id="bracket_raw_material" inputmode="decimal" oninput="calculateBracket()"></div>
             <div class="mini-box-field"><span>加工</span><input type="number" id="bracket_processing" inputmode="decimal" oninput="calculateBracket()"></div>
@@ -1102,7 +1273,8 @@
           </div>
         </div>
 
-        <div class="g-row g-kv-row" onclick="toggleRawDrawer('trunking')">
+        <!-- 納入一鍵隱藏範圍 -->
+        <div class="g-row g-kv-row privacy-sensitive" onclick="toggleRawDrawer('trunking')">
           <span class="g-kv-title">原料單價 <i class="info-i">i</i></span>
           <div class="g-kv-right">
             <span class="g-kv-prefix" id="trunking-raw-price">$0</span>
@@ -1110,7 +1282,7 @@
             <span class="chevron-right" id="trunking-raw-chevron">›</span>
           </div>
         </div>
-        <div class="raw-drawer" id="trunking-raw-drawer">
+        <div class="raw-drawer privacy-sensitive" id="trunking-raw-drawer">
           <div class="drawer-grid-2">
             <div class="mini-box-field"><span>毛料</span><input type="number" id="trunking_raw_material" inputmode="decimal" oninput="calculateTrunking()"></div>
             <div class="mini-box-field"><span>加工</span><input type="number" id="trunking_processing" inputmode="decimal" oninput="calculateTrunking()"></div>
@@ -1219,7 +1391,8 @@
           </div>
         </div>
 
-        <div class="g-row g-kv-row" onclick="toggleRawDrawer('plate')">
+        <!-- 納入一鍵隱藏範圍 -->
+        <div class="g-row g-kv-row privacy-sensitive" onclick="toggleRawDrawer('plate')">
           <span class="g-kv-title">每 mm 成本 <i class="info-i">i</i></span>
           <div class="g-kv-right">
             <span class="g-kv-prefix">$<span id="plate-cost-mm-disp">0</span></span>
@@ -1227,7 +1400,7 @@
             <span class="chevron-right" id="plate-raw-chevron">›</span>
           </div>
         </div>
-        <div class="raw-drawer" id="plate-raw-drawer">
+        <div class="raw-drawer privacy-sensitive" id="plate-raw-drawer">
           <div class="drawer-grid-2">
             <div class="mini-box-field"><span>板單價 ($/kg)</span><input type="number" id="plate_raw_price" inputmode="decimal" oninput="calculatePlateCostPerMM()"></div>
             <div class="mini-box-field"><span>電鍍 ($/才)</span><input type="number" id="plate_anodizing_price" inputmode="decimal" oninput="calculatePlateCostPerMM()"></div>
@@ -1259,7 +1432,8 @@
           <div id="hardware-suggestions" class="suggestions-list"></div>
         </div>
 
-        <div class="g-row g-split-2">
+        <!-- 納入一鍵隱藏範圍 -->
+        <div class="g-row g-split-2 privacy-sensitive">
           <div class="g-split-cell" onclick="document.getElementById('hardware-cost-price').focus()">
             <div class="g-label-sm">進貨成本 <i class="info-i">i</i></div>
             <div class="g-val-unit-row">
@@ -1290,7 +1464,7 @@
   </main>
 </div>
 
-<!-- 4. 底部深灰玻璃懸浮導航（固定 5 顆等大等距圓形按鈕、無圖示、運費置中、不滑動） -->
+<!-- 4. 柔和立體玻璃球懸浮導航（固定 5 顆等大等距圓形按鈕，運費置中） -->
 <nav class="floating-glass-dock" aria-label="功能分類導覽">
   <button type="button" class="round-nav-btn active" data-tab="bracket" onclick="switchTab('bracket', this)">鋁支架</button>
   <button type="button" class="round-nav-btn" data-tab="trunking" onclick="switchTab('trunking', this)">線槽</button>
@@ -1395,6 +1569,7 @@
   let bracketDB = [], trunkingDB = [], plateTrunkingDB = [], hardwareDB = [];
   const copyData = { bracket: "", trunking: "", plate: "", hardware: "", shipping: "" };
   let cartItems = [];
+  let isPrivacyMasked = true;
 
   const DEFAULT_CONFIG = {
     bracket: { raw: 99, process: 31, anodize: 20, coeff: 1.25, cutting: 0, drilling: 0 },
@@ -1431,6 +1606,30 @@
     html.setAttribute('data-theme', next);
     document.getElementById('theme-icon').innerText = next === 'dark' ? '🌙' : '☀️';
     try { localStorage.setItem('price_calc_theme', next); } catch(e) {}
+  }
+
+  /* 一鍵隱藏／顯示所有成本敏感資訊（含明細框與表單原料單價列） */
+  function togglePrivacyBox() {
+    isPrivacyMasked = !isPrivacyMasked;
+    document.body.classList.toggle('privacy-hidden', isPrivacyMasked);
+
+    const body = document.getElementById('internal-body');
+    const hint = document.getElementById('internal-masked-hint');
+    const btn = document.getElementById('privacy-toggle-btn');
+
+    body.classList.toggle('masked', isPrivacyMasked);
+    hint.classList.toggle('visible', isPrivacyMasked);
+    btn.innerText = isPrivacyMasked ? '👁️‍🗨️ 顯示明細' : '👁️ 隱藏明細';
+  }
+
+  function updateInternalBox(m1Label, m1Val, m2Label, m2Val, m3Label, m3Val, formulaText) {
+    document.getElementById('m1-label').innerText = m1Label;
+    document.getElementById('m1-val').innerText = m1Val;
+    document.getElementById('m2-label').innerText = m2Label;
+    document.getElementById('m2-val').innerText = m2Val;
+    document.getElementById('m3-label').innerText = m3Label;
+    document.getElementById('m3-val').innerText = m3Val;
+    document.getElementById('internal-formula-line').innerText = formulaText;
   }
 
   function toggleRawDrawer(cat) {
@@ -1506,11 +1705,6 @@
     return v === "" ? fallback : parseFloat(v);
   }
 
-  function setBreakdownText(mat, proc, extra = '') {
-    document.getElementById('price-detail-desc').innerHTML =
-      `材料: <span class="hl-mat">${mat}</span> + 加工: <span class="hl-proc">${proc}</span>${extra}`;
-  }
-
   function calculateBracket() {
     const weight = parseFloat(document.getElementById('bracket-weight').value) || 0;
     const length = parseFloat(document.getElementById('bracket-length').value) || 0;
@@ -1522,19 +1716,30 @@
     const coeff = numOrDefault('bracket_coefficient', userConfig.bracket.coeff);
 
     const rawPrice = Math.round((raw + process + anodize) * coeff);
-    const materialCost = rawPrice * weight * ((length + 5) / 1000);
+    const effectiveMeters = (length + 5) / 1000;
+    const totalWeight = weight * effectiveMeters;
+    const materialCost = rawPrice * totalWeight;
     const processingCost = cutting + drilling;
     const totalPrice = Math.round(materialCost + processingCost);
 
     document.getElementById('bracket-raw-price').innerText = `$${rawPrice}`;
     document.getElementById('price-number').innerText = totalPrice.toLocaleString();
-    setBreakdownText(Math.round(materialCost), processingCost);
 
     const manual = document.getElementById('bracket-manual-mode').style.display === 'block';
     const name = (manual ? document.getElementById('bracket-manual-name').value : document.getElementById('bracket-name').value).replace(/⭐特規價/g, '').trim();
     document.getElementById('result-display-name').innerText = name || '尚未選擇品名';
-    document.getElementById('result-sub-spec').innerText = name ? `長度 ${length} mm · 原料單價 $${rawPrice}/kg` : '即時牌價計算（未稅）';
+    document.getElementById('result-sub-spec').innerText = name ? `規格長度：${length} mm（未稅牌價）` : '建議牌價（未稅）';
     copyData.bracket = `${name} (${length}mm): $${totalPrice}`;
+
+    updateInternalBox(
+      '材料 / 加工',
+      `$${Math.round(materialCost)} + $${processingCost}`,
+      '原料單價',
+      `$${rawPrice} /kg`,
+      '合計用料',
+      `${totalWeight.toFixed(3)} kg`,
+      `算式：(${raw}+${process}+${anodize})×${coeff}=$${rawPrice}/kg × ${weight}kg/m × ${effectiveMeters.toFixed(3)}m + 加工$${processingCost}`
+    );
   }
 
   function calculateTrunking(item = null) {
@@ -1552,19 +1757,30 @@
     const dbItem = item || trunkingDB.find(i => i.name === currentName);
     rawPrice = (dbItem && dbItem.rawType === 'int') ? Math.round(rawPrice) : Math.round(rawPrice * 100) / 100;
 
-    const materialCost = rawPrice * weight * ((length + 5) / 1000);
+    const effectiveMeters = (length + 5) / 1000;
+    const totalWeight = weight * effectiveMeters;
+    const materialCost = rawPrice * totalWeight;
     const processingCost = cutting + drilling;
     const totalPrice = Math.round(materialCost + processingCost);
 
     document.getElementById('trunking-raw-price').innerText = `$${rawPrice}`;
     document.getElementById('price-number').innerText = totalPrice.toLocaleString();
-    setBreakdownText(Math.round(materialCost), processingCost);
 
     const manual = document.getElementById('trunking-manual-mode').style.display === 'block';
     const name = (manual ? document.getElementById('trunking-manual-name').value : currentName).replace(/⭐特規價/g, '').trim();
     document.getElementById('result-display-name').innerText = name || '尚未選擇品名';
-    document.getElementById('result-sub-spec').innerText = name ? `長度 ${length} mm · 原料單價 $${rawPrice}/kg` : '即時牌價計算（未稅）';
+    document.getElementById('result-sub-spec').innerText = name ? `規格長度：${length} mm（未稅牌價）` : '建議牌價（未稅）';
     copyData.trunking = `${name} (${length}mm): $${totalPrice}`;
+
+    updateInternalBox(
+      '材料 / 加工',
+      `$${Math.round(materialCost)} + $${processingCost}`,
+      '原料單價',
+      `$${rawPrice} /kg`,
+      '合計用料',
+      `${totalWeight.toFixed(3)} kg`,
+      `算式：(${raw}+${process}+${anodize})×${coeff}=$${rawPrice}/kg × ${weight}kg/m × ${effectiveMeters.toFixed(3)}m + 加工$${processingCost}`
+    );
   }
 
   function calculatePlateCostPerMM() {
@@ -1585,6 +1801,7 @@
 
   function calculatePlateTrunking() {
     const length = parseFloat(document.getElementById('plate-length').value) || 0;
+    const thickness = numOrDefault('plate_thickness', userConfig.plate.thickness || 1.6);
     const costPerMM = parseFloat(document.getElementById('plate_cost_per_mm').value) || 0;
     const coeffNew = numOrDefault('plate_coefficient_new', userConfig.plate.coeff);
     const cutting = numOrDefault('plate-cutting', 0);
@@ -1594,13 +1811,22 @@
     const totalPrice = Math.round(materialBaseCost + cutting);
 
     document.getElementById('price-number').innerText = totalPrice.toLocaleString();
-    setBreakdownText(Math.round(materialBaseCost), cutting, ` · 乘數 ${finalMultiplier}`);
 
     const manual = document.getElementById('plate-manual-mode').style.display === 'block';
     const name = (manual ? document.getElementById('plate-manual-name').value : document.getElementById('plate-name').value).replace(/⭐特規價/g, '').trim();
     document.getElementById('result-display-name').innerText = name || '尚未選擇品名';
-    document.getElementById('result-sub-spec').innerText = name ? `合計用料 ${length} mm` : '即時牌價計算（未稅）';
+    document.getElementById('result-sub-spec').innerText = name ? `板厚 ${thickness}T（未稅牌價）` : '建議牌價（未稅）';
     copyData.plate = `${name}: $${totalPrice}`;
+
+    updateInternalBox(
+      '材料 / 加工',
+      `$${Math.round(materialBaseCost)} + $${cutting}`,
+      '原料單價',
+      `$${costPerMM} /mm`,
+      '合計用料',
+      `${length} mm`,
+      `算式：($${costPerMM}×${coeffNew}≈乘數${finalMultiplier}) × 用料${length}mm + 切工$${cutting}`
+    );
   }
 
   function calculateHardware() {
@@ -1609,11 +1835,20 @@
     const totalPrice = (Math.round((cost * coeff) * 10) / 10).toFixed(1);
 
     document.getElementById('price-number').innerText = totalPrice;
-    document.getElementById('price-detail-desc').innerHTML = `進價: <span class="hl-mat">$${cost}</span> × 係數 <span class="hl-proc">${coeff}</span>`;
     const name = document.getElementById('hardware-name').value.replace(/⭐特規價/g, '').trim() || '尚未選擇品名';
     document.getElementById('result-display-name').innerText = name;
     document.getElementById('result-sub-spec').innerText = '標準件牌價（未稅）';
     copyData.hardware = `${name}: $${totalPrice}`;
+
+    updateInternalBox(
+      '計價方式',
+      `進價 × ${coeff}`,
+      '進貨單價',
+      `$${cost}`,
+      '加價係數',
+      `${coeff} 倍`,
+      `算式：進貨成本 $${cost} × 加價係數 ${coeff} = $${totalPrice}`
+    );
   }
 
   function calculateShipping() {
@@ -1623,11 +1858,20 @@
     const totalPrice = km === 0 ? 0 : Math.ceil(rawCost / 500) * 500;
 
     document.getElementById('price-number').innerText = totalPrice.toLocaleString();
-    document.getElementById('price-detail-desc').innerHTML = `<span class="hl-mat">${km} km</span> × $${rate} = <span class="hl-proc">${Math.round(rawCost)}</span>（進位至 500）`;
     const dest = document.getElementById('shipping-destination').value || '未指定目的地';
     document.getElementById('result-display-name').innerText = dest;
     document.getElementById('result-sub-spec').innerText = '單趟專車運費估算（未稅）';
     copyData.shipping = `運費 (至${dest}): $${totalPrice}`;
+
+    updateInternalBox(
+      '里程試算',
+      `$${Math.round(rawCost)}`,
+      '費率單價',
+      `$${rate} /km`,
+      '合計里程',
+      `${km} km`,
+      `算式：${km} km × $${rate}/km = $${Math.round(rawCost)}（無條件進位至 500 級距）`
+    );
   }
 
   function showProductImg(url) {
@@ -1755,7 +1999,7 @@
     const len = currentCategory === 'bracket' ? document.getElementById('bracket-length').value
               : currentCategory === 'trunking' ? document.getElementById('trunking-length').value : '';
     const name = len ? `${rawName} (${len}mm)` : rawName;
-    const detail = document.getElementById('price-detail-desc').innerText;
+    const detail = document.getElementById('m1-val').innerText;
     cartItems.push({ id: Date.now(), name, price, detail, qty: 1 });
     updateCartUI();
     showToast('🛒 已加入清單');
