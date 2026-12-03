@@ -1,4 +1,4 @@
-const CACHE_NAME = 'price-calc-mobile-v10';
+const CACHE_NAME = 'price-calc-mobile-v15';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg?v=7'];
 
 self.addEventListener('install', (e) => {
