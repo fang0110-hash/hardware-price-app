@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#172937">
+  <meta name="theme-color" content="#334057">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>五金查價</title>
@@ -23,58 +23,107 @@
     :root {
       --font-base: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
-      --c-navy: #172937; --c-emerald: #0C8918; --c-sand: #F2E3C6;
-      --c-obsidian: #181617; --c-graphite: #1E2024; --c-amber: #FFC673;
-      --c-periwinkle: #A4ABD9; --c-crimson: #992E34; --c-ivory: #FCF5E2; --c-oat: #E5D4C8;
 
-      --glass-dock-bg: rgba(24, 22, 23, 0.82);
-      --glass-dock-blur: blur(22px);
-      --glass-dock-border: 1px solid rgba(255, 255, 255, 0.16);
-      --glass-dock-shadow: 0 14px 34px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      /* 精選莫蘭迪礦物珠光核心色票 */
+      --c-navy: #334057;
+      --c-emerald: #7A947D;
+      --c-sand: #EFE0CC;
+      --c-obsidian: #212B2C;
+      --c-graphite: #1E2024;
+      --c-amber: #F1D49D;
+      --c-periwinkle: #C5C3DF;
+      --c-crimson: #8C3D51;
+      --c-ivory: #F3DBDF;
+      --c-oat: #E7C2B3;
 
-      --grad-bracket: linear-gradient(145deg, #EFE0E3 0%, #DFBCC3 52%, #BE8D98 100%);
-      --grad-trunking: linear-gradient(145deg, #E3F0EC 0%, #C6DFDF 52%, #99B9CE 100%);
-      --grad-shipping: linear-gradient(145deg, #EAEAD9 0%, #D5D7C7 52%, #B0B7BB 100%);
-      --grad-plate: linear-gradient(145deg, #FFFFFF 0%, #F2FCFD 34%, #C4F0F7 70%, #9CE3EE 100%);
-      --grad-hardware: linear-gradient(145deg, #EBE9E3 0%, #D9D5DC 52%, #B4ACD0 100%);
+      /* 全站按鈕統一漸層與玻璃材質變數 */
+      --btn-primary-grad: linear-gradient(135deg, #EFE0CC 0%, #ECD2AE 50%, #F1D49D 100%);
+      --btn-primary-shadow: 0 6px 18px rgba(241, 212, 157, 0.28), inset 0 1.5px 1px rgba(255, 255, 255, 0.82);
+      --btn-secondary-bg: rgba(33, 43, 44, 0.78);
+      --btn-secondary-border: 1.5px solid rgba(197, 195, 223, 0.52);
+      --btn-pill-bg: rgba(239, 224, 204, 0.08);
+      --btn-pill-border: 1px solid rgba(231, 194, 179, 0.24);
 
-      --dock-neon: #DFBCC3;
-      --dock-neon-glow: rgba(223, 188, 195, 0.72);
+      /* 液態玻璃懸浮導航與展開選單共用材質規範 */
+      --glass-dock-bg: rgba(33, 43, 44, 0.84);
+      --glass-dock-blur: blur(26px) saturate(150%);
+      --glass-dock-border: 1px solid rgba(243, 219, 223, 0.16);
+      --glass-dock-shadow:
+        0 20px 44px -8px rgba(0, 0, 0, 0.65),
+        0 4px 16px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.26),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.45);
 
-      --bg-page: #f2efe9; --surface-card: rgba(255, 255, 255, 0.88);
-      --border-hairline: rgba(24, 22, 23, 0.08); --border-card: rgba(24, 22, 23, 0.12);
-      --text-main: #181617; --text-secondary: #4a4745; --text-muted: #8a837c;
-      --active-accent: #992E34;
+      /* 底部五顆分類珠光球體漸層 */
+      --grad-bracket: linear-gradient(145deg, #F3DBDF 0%, #E3ACB3 48%, #AE8494 100%);
+      --grad-trunking: linear-gradient(145deg, #EFE0CC 0%, #7F998C 52%, #355F63 100%);
+      --grad-shipping: linear-gradient(145deg, #F1D49D 0%, #ECD2AE 50%, #9C8B54 100%);
+      --grad-plate: linear-gradient(145deg, #F3DBDF 0%, #C5C3DF 48%, #6B91AA 100%);
+      --grad-hardware: linear-gradient(145deg, #F2D4CB 0%, #9C7892 50%, #766895 100%);
+
+      /* 動態膠囊霓虹光線顏色 */
+      --dock-neon: #E3ACB3;
+      --dock-neon-glow: rgba(227, 172, 179, 0.78);
+
+      --bg-page: #f2efe9;
+      --surface-card: rgba(255, 255, 255, 0.88);
+      --border-hairline: rgba(33, 43, 44, 0.08);
+      --border-card: rgba(33, 43, 44, 0.12);
+      --text-main: #212B2C;
+      --text-secondary: #483A50;
+      --text-muted: #705247;
+      --active-accent: #8C3D51;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
+
     [data-theme="dark"] {
-      --bg-page: #121316; --surface-card: rgba(23, 41, 55, 0.46);
-      --border-hairline: rgba(229, 212, 200, 0.09); --border-card: rgba(229, 212, 200, 0.15);
-      --text-main: #FCF5E2; --text-secondary: #E5D4C8; --text-muted: #98938e;
-      --active-accent: #FFC673;
+      --bg-page: #15191c;
+      --surface-card: rgba(51, 64, 87, 0.36);
+      --border-hairline: rgba(231, 194, 179, 0.10);
+      --border-card: rgba(231, 194, 179, 0.16);
+      --text-main: #EFE0CC;
+      --text-secondary: #E7C2B3;
+      --text-muted: #9C7892;
+      --active-accent: #F1D49D;
     }
+
+    [data-theme="light"] {
+      --btn-pill-bg: rgba(51, 64, 87, 0.07);
+      --btn-pill-border: 1px solid rgba(51, 64, 87, 0.18);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
     body {
-      font-family: var(--font-base); background-color: var(--bg-page);
-      background-image: radial-gradient(circle at 50% 0%, rgba(23, 41, 55, 0.38) 0%, transparent 60%), radial-gradient(circle at 85% 95%, rgba(153, 46, 52, 0.14) 0%, transparent 45%);
-      background-attachment: fixed; color: var(--text-main); min-height: 100vh;
-      padding-bottom: calc(88px + var(--safe-bottom)); -webkit-font-smoothing: antialiased;
+      font-family: var(--font-base);
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(51, 64, 87, 0.36) 0%, transparent 60%),
+        radial-gradient(circle at 85% 95%, rgba(140, 61, 81, 0.15) 0%, transparent 45%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: calc(96px + var(--safe-bottom));
+      -webkit-font-smoothing: antialiased;
     }
+
     body.privacy-hidden .privacy-sensitive { display: none !important; }
     body.privacy-hidden .g-row:has(+ .privacy-sensitive) { border-bottom: none; }
 
     .app-shell { max-width: 540px; margin: 0 auto; padding: 14px 16px 0; }
 
-    /* 1. 頂部標題列 */
+    /* ============================================================
+       1. 頂部標題列與玻璃選單
+       ============================================================ */
     .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; position: relative; z-index: 60; }
     .brand-left { display: flex; flex-direction: column; gap: 4px; }
     .brand-title-row { display: flex; align-items: center; gap: 10px; }
     .brand-icon-box { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; }
     .brand-icon-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .brand-title-text { font-size: 20px; font-weight: 800; color: var(--text-main); }
-    .cloud-status-row { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #2ecc71; padding-left: 2px; }
-    [data-theme="light"] .cloud-status-row { color: var(--c-emerald); }
-    .cloud-status-row.offline { color: #e05259; }
+    .cloud-status-row { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #7F998C; padding-left: 2px; }
+    [data-theme="light"] .cloud-status-row { color: #355F63; }
+    .cloud-status-row.offline { color: #E3ACB3; }
     .cloud-status-row svg { width: 15px; height: 15px; flex-shrink: 0; }
 
     .more-circle-btn {
@@ -82,70 +131,107 @@
       background: var(--glass-dock-bg); backdrop-filter: var(--glass-dock-blur); -webkit-backdrop-filter: var(--glass-dock-blur);
       border: var(--glass-dock-border); box-shadow: var(--glass-dock-shadow); color: var(--c-ivory);
       display: flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease;
     }
-    .more-circle-btn:active { transform: scale(0.93); }
+    .more-circle-btn:hover { border-color: rgba(241, 212, 157, 0.55); }
+    .more-circle-btn:active { transform: scale(0.92); }
     .cart-dot-badge {
       position: absolute; top: -2px; right: -2px; min-width: 18px; height: 18px; padding: 0 5px;
       border-radius: 99px; background: var(--c-crimson); border: 1px solid var(--c-ivory);
-      color: var(--c-ivory); font-size: 10px; font-weight: 800; display: none; align-items: center; justify-content: center;
+      color: #ffffff; font-size: 10px; font-weight: 800; display: none; align-items: center; justify-content: center;
+      box-shadow: 0 2px 8px rgba(121, 60, 75, 0.55);
     }
     .cart-dot-badge.visible { display: flex; }
 
     .more-popover {
-      display: none; position: absolute; top: 50px; right: 0; width: 210px;
+      display: none; position: absolute; top: 50px; right: 0; width: 215px;
       background: var(--glass-dock-bg); backdrop-filter: var(--glass-dock-blur); -webkit-backdrop-filter: var(--glass-dock-blur);
       border: var(--glass-dock-border); box-shadow: var(--glass-dock-shadow); border-radius: 26px; padding: 8px; z-index: 90;
     }
-    .more-popover.open { display: block; animation: popFade 0.18s ease; }
-    @keyframes popFade { from { opacity: 0; transform: translateY(-6px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .more-popover.open { display: block; animation: popFade 0.22s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes popFade { from { opacity: 0; transform: translateY(-8px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
     .popover-item {
       width: 100%; background: transparent; border: none; color: var(--c-ivory); padding: 11px 14px; border-radius: 18px;
       font-size: 13px; font-weight: 600; font-family: var(--font-base); display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
     }
-    .popover-item:active { background: rgba(255, 255, 255, 0.12); }
-    .popover-pill { background: var(--c-amber); color: var(--c-obsidian); font-size: 11px; font-weight: 800; padding: 1px 8px; border-radius: 99px; }
+    .popover-item:hover { background: rgba(241, 212, 157, 0.14); color: var(--c-amber); }
+    .popover-item:active { background: rgba(241, 212, 157, 0.24); }
+    .popover-pill {
+      background: var(--btn-primary-grad); color: var(--c-obsidian); font-size: 11px; font-weight: 800; padding: 1px 8px; border-radius: 99px;
+      box-shadow: 0 2px 6px rgba(241, 212, 157, 0.35);
+    }
 
-    /* 2A. 報價結果主卡片 */
+    /* ============================================================
+       2A. 報價結果主卡片與雙行動按鈕
+       ============================================================ */
     .hero-quote-card {
       position: relative; border-radius: 26px; padding: 18px 20px;
-      background: linear-gradient(150deg, var(--c-navy) 0%, #17212b 52%, var(--c-obsidian) 100%);
-      border: 1.5px solid rgba(229, 212, 200, 0.38);
-      box-shadow: 0 18px 38px -8px rgba(24, 22, 23, 0.58), inset 0 1px 0 rgba(252, 245, 226, 0.22);
+      background: linear-gradient(150deg, #334057 0%, #483A50 52%, #212B2C 100%);
+      border: 1.5px solid rgba(231, 194, 179, 0.38);
+      box-shadow: 0 18px 38px -8px rgba(33, 43, 44, 0.62), inset 0 1px 0 rgba(243, 219, 223, 0.24);
       margin-bottom: 12px;
     }
     .hero-top-tags { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-    .status-emerald-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; background: var(--c-emerald); color: var(--c-ivory); font-size: 11px; font-weight: 700; }
-    .category-crimson-pill { display: inline-flex; align-items: center; padding: 3px 11px; border-radius: 999px; background: var(--c-crimson); border: 1px solid rgba(242, 227, 198, 0.35); color: var(--c-sand); font-size: 11px; font-weight: 700; }
-    .hero-cat-title { font-size: 22px; font-weight: 800; color: var(--c-ivory); line-height: 1.25; }
-    .hero-item-subtitle { font-size: 13px; font-weight: 500; color: var(--c-sand); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .status-emerald-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; background: #355F63; border: 1px solid rgba(127, 153, 140, 0.55); color: #EFE0CC; font-size: 11px; font-weight: 700; box-shadow: 0 2px 10px rgba(53, 95, 99, 0.45); }
+    .category-crimson-pill { display: inline-flex; align-items: center; padding: 3px 11px; border-radius: 999px; background: #793C4B; border: 1px solid rgba(242, 212, 203, 0.38); color: #F2D4CB; font-size: 11px; font-weight: 700; }
+    .hero-cat-title { font-size: 22px; font-weight: 800; color: #EFE0CC; line-height: 1.25; }
+    .hero-item-subtitle { font-size: 13px; font-weight: 500; color: #E7C2B3; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .hero-price-center { text-align: center; margin: 14px 0 16px; display: flex; align-items: baseline; justify-content: center; gap: 4px; }
-    .hero-currency { font-size: 30px; font-weight: 700; color: var(--c-oat); }
-    .hero-price-num { font-size: 56px; font-weight: 800; color: var(--c-amber); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; text-shadow: 0 4px 18px rgba(255, 198, 115, 0.28); }
-    .hero-btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .hero-btn-copy {
-      height: 44px; border-radius: 999px; background: linear-gradient(135deg, var(--c-sand) 0%, var(--c-oat) 100%);
-      border: 1px solid var(--c-ivory); color: var(--c-obsidian); font-size: 13px; font-weight: 800; font-family: var(--font-base);
-      display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
-    }
-    .hero-btn-cart {
-      height: 44px; border-radius: 999px; background: rgba(24, 22, 23, 0.65); border: 1.5px solid var(--c-periwinkle);
-      color: var(--c-ivory); font-size: 13px; font-weight: 700; font-family: var(--font-base);
-      display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
-    }
-    .hero-btn-copy:active, .hero-btn-cart:active { transform: scale(0.96); }
+    .hero-currency { font-size: 30px; font-weight: 700; color: #EAC7B6; }
+    .hero-price-num { font-size: 56px; font-weight: 800; color: #F1D49D; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; text-shadow: 0 4px 18px rgba(241, 212, 157, 0.30); }
 
-    /* 2B. 內部成本明細框（預設隱藏，無多餘提示文字） */
+    .hero-btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* 主行動按鈕：杏仁香檳金珠光漸層 */
+    .hero-btn-copy {
+      height: 44px; border-radius: 999px;
+      background: var(--btn-primary-grad);
+      border: 1px solid #EFE0CC;
+      color: #212B2C;
+      font-size: 13.5px; font-weight: 800; font-family: var(--font-base);
+      display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
+      box-shadow: var(--btn-primary-shadow);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hero-btn-copy:hover { filter: brightness(1.04); box-shadow: 0 8px 22px rgba(241, 212, 157, 0.42), inset 0 1.5px 1px rgba(255, 255, 255, 0.9); }
+
+    /* 次要行動按鈕：礦石青黑玻璃 */
+    .hero-btn-cart {
+      height: 44px; border-radius: 999px;
+      background: var(--btn-secondary-bg);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: var(--btn-secondary-border);
+      color: #EFE0CC;
+      font-size: 13.5px; font-weight: 700; font-family: var(--font-base);
+      display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, background 0.2s ease;
+    }
+    .hero-btn-cart:hover { border-color: #C5C3DF; background: rgba(78, 99, 128, 0.72); }
+    .hero-btn-copy:active, .hero-btn-cart:active { transform: scale(0.95); }
+
+    /* ============================================================
+       2B. 內部成本明細框與隱私切換膠囊按鈕
+       ============================================================ */
     .internal-cost-card {
       border-radius: 20px; padding: 10px 15px;
-      background: linear-gradient(145deg, rgba(24, 22, 23, 0.94) 0%, rgba(23, 41, 55, 0.88) 100%);
-      border: 1px dashed rgba(164, 171, 217, 0.42); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28); margin-bottom: 18px;
+      background: linear-gradient(145deg, rgba(33, 43, 44, 0.94) 0%, rgba(72, 58, 80, 0.88) 100%);
+      border: 1px dashed rgba(197, 195, 223, 0.42); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28); margin-bottom: 18px;
     }
     .internal-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .internal-title { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--c-periwinkle); }
+    .internal-title { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: #C5C3DF; }
     .privacy-toggle-btn {
-      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(229, 212, 200, 0.25); color: var(--c-oat);
-      font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 99px; cursor: pointer; font-family: var(--font-base);
+      background: rgba(135, 109, 159, 0.22);
+      border: 1px solid rgba(197, 195, 223, 0.42);
+      color: #F3DBDF;
+      font-size: 11px; font-weight: 700; padding: 4px 11px; border-radius: 99px; cursor: pointer; font-family: var(--font-base);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: all 0.2s ease;
     }
+    .privacy-toggle-btn:hover { background: rgba(135, 109, 159, 0.36); border-color: #C5C3DF; }
+    .privacy-toggle-btn:active { transform: scale(0.94); }
+
     .internal-body { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(229, 212, 200, 0.12); }
     .internal-body.masked { display: none; }
     .internal-metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -156,12 +242,41 @@
     .metric-val.ivory { color: var(--c-ivory); }
     .internal-formula-line { margin-top: 8px; padding: 6px 10px; border-radius: 10px; background: rgba(24, 22, 23, 0.5); font-size: 11px; font-family: var(--font-mono); color: var(--c-sand); line-height: 1.45; word-break: break-all; }
 
-    /* 3. 表單區 */
+    /* ============================================================
+       3. 表單區與各類功能按鈕
+       ============================================================ */
     .form-section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding: 0 2px; }
     .section-title-group { display: flex; align-items: center; gap: 9px; }
-    .step-num-circle { width: 24px; height: 24px; border-radius: 50%; background: rgba(255, 198, 115, 0.16); border: 1px solid rgba(255, 198, 115, 0.55); color: var(--active-accent); font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .step-num-circle { width: 24px; height: 24px; border-radius: 50%; background: rgba(241, 212, 157, 0.16); border: 1px solid rgba(241, 212, 157, 0.55); color: var(--active-accent); font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
     .section-heading-text { font-size: 15px; font-weight: 700; color: var(--text-main); }
-    .mode-switch-pill { background: var(--surface-card); border: 1px solid var(--border-card); color: var(--text-secondary); font-size: 11px; font-weight: 600; padding: 4px 11px; border-radius: 99px; cursor: pointer; }
+
+    /* 通用微磨砂小膠囊按鈕（切換手動、開原圖） */
+    .mode-switch-pill {
+      background: var(--btn-pill-bg);
+      border: var(--btn-pill-border);
+      color: var(--text-secondary);
+      font-size: 11.5px; font-weight: 700; padding: 5px 12px; border-radius: 99px; cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      transition: all 0.2s ease;
+    }
+    .mode-switch-pill:hover {
+      border-color: var(--active-accent);
+      color: var(--active-accent);
+      background: rgba(241, 212, 157, 0.14);
+    }
+    .mode-switch-pill:active { transform: scale(0.94); }
+
+    /* 警示紅小膠囊按鈕（清空清單、移除單項） */
+    .danger-pill-btn {
+      background: rgba(121, 60, 75, 0.32);
+      border: 1px solid rgba(227, 172, 179, 0.48);
+      color: #F2D4CB;
+      font-size: 12px; font-weight: 700; padding: 0 14px; border-radius: 99px; cursor: pointer;
+      font-family: var(--font-base);
+      transition: all 0.2s ease;
+    }
+    .danger-pill-btn:hover { background: #8C3D51; border-color: #F3DBDF; color: #ffffff; }
+    .danger-pill-btn:active { transform: scale(0.94); }
 
     .grouped-card { background: var(--surface-card); border: 1px solid var(--border-card); border-radius: 22px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22); overflow: visible; margin-bottom: 14px; }
     .g-row { position: relative; padding: 13px 16px; border-bottom: 1px solid var(--border-hairline); }
@@ -181,11 +296,31 @@
     .g-big-num-input { width: 100%; min-width: 0; background: transparent; border: none; color: var(--text-main); font-size: 20px; font-weight: 700; font-family: var(--font-base); outline: none; font-variant-numeric: tabular-nums; }
     .g-unit-tag { font-size: 13px; color: var(--text-secondary); flex-shrink: 0; }
 
+    /* 快速長度選擇膠囊按鈕 */
     .g-chips-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 11px 14px; }
     .g-chips-label { font-size: 12px; color: var(--text-secondary); white-space: nowrap; flex-shrink: 0; }
     .g-chips-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-    .len-pill { height: 30px; padding: 0 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-card); color: var(--text-secondary); font-size: 12px; font-weight: 600; font-family: var(--font-base); cursor: pointer; }
-    .len-pill.active { background: rgba(255, 198, 115, 0.18); border-color: var(--c-amber); color: var(--active-accent); }
+    .len-pill {
+      height: 30px; padding: 0 11px; border-radius: 999px;
+      background: var(--btn-pill-bg);
+      border: var(--btn-pill-border);
+      color: var(--text-secondary);
+      font-size: 12px; font-weight: 700; font-family: var(--font-base); cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .len-pill:hover { border-color: rgba(241, 212, 157, 0.52); color: var(--text-main); }
+    .len-pill:active { transform: scale(0.92); }
+    .len-pill.active {
+      background: linear-gradient(135deg, rgba(241, 212, 157, 0.28) 0%, rgba(231, 194, 179, 0.16) 100%);
+      border-color: #F1D49D;
+      color: var(--active-accent);
+      box-shadow: 0 2px 10px rgba(241, 212, 157, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    [data-theme="light"] .len-pill.active {
+      background: var(--btn-primary-grad);
+      color: #212B2C;
+      border-color: #9C8B54;
+    }
 
     .g-kv-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 16px; cursor: pointer; }
     .g-kv-title { font-size: 14px; font-weight: 500; color: var(--text-main); display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
@@ -214,92 +349,224 @@
     .product-img-card { display: none; align-items: center; gap: 12px; background: var(--surface-card); border: 1px solid var(--border-card); border-radius: 18px; padding: 12px 14px; margin-bottom: 14px; }
     .product-img-card img { width: 56px; height: 56px; object-fit: contain; background: #fff; border-radius: 10px; padding: 3px; }
 
-    .route-calc-btn { width: 100%; height: 44px; border-radius: 999px; background: linear-gradient(135deg, #FFFDD0 0%, #D8EFFF 100%); border: 1px solid var(--c-ivory); color: var(--c-obsidian); font-size: 14px; font-weight: 800; font-family: var(--font-base); cursor: pointer; }
+    /* 運費路線規劃按鈕：晨霧礦物青藍珠光漸層 */
+    .route-calc-btn {
+      width: 100%; height: 44px; border-radius: 999px;
+      background: var(--grad-plate);
+      border: 1px solid #F3DBDF;
+      color: #212B2C;
+      font-size: 14px; font-weight: 800; font-family: var(--font-base); cursor: pointer;
+      box-shadow: 0 6px 16px rgba(107, 145, 170, 0.28), inset 0 1.5px 1px rgba(255, 255, 255, 0.85);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+    }
+    .route-calc-btn:hover { filter: brightness(1.04); }
+    .route-calc-btn:active { transform: scale(0.96); }
 
-    /* 4. 精緻純圖示珠光球體懸浮導航（小圓球、無球內文字、無下方說明文字） */
+    /* ============================================================
+       4. 液態玻璃懸浮導航列（純圖示珠光球體）
+       ============================================================ */
     .floating-glass-dock {
-      position: fixed; bottom: calc(14px + var(--safe-bottom)); left: 50%; transform: translateX(-50%); z-index: 75;
-      background: var(--glass-dock-bg); backdrop-filter: var(--glass-dock-blur); -webkit-backdrop-filter: var(--glass-dock-blur);
-      border: var(--glass-dock-border); box-shadow: var(--glass-dock-shadow); border-radius: 999px;
-      padding: 8px 13px 9px; display: inline-flex; align-items: center; justify-content: center;
+      position: fixed;
+      bottom: calc(16px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 75;
+      background: var(--glass-dock-bg);
+      backdrop-filter: var(--glass-dock-blur);
+      -webkit-backdrop-filter: var(--glass-dock-blur);
+      border: var(--glass-dock-border);
+      box-shadow: var(--glass-dock-shadow);
+      border-radius: 999px;
+      padding: 8px 15px 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
+
+    .floating-glass-dock::before {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
     .dock-top-neon {
-      position: absolute; top: 0; left: 26px; right: 26px; height: 2px; border-radius: 99px;
-      background: linear-gradient(90deg, transparent 0%, var(--dock-neon) 25%, #ffffff 50%, var(--dock-neon) 75%, transparent 100%);
-      box-shadow: 0 1px 12px var(--dock-neon-glow); pointer-events: none; transition: background 0.35s ease, box-shadow 0.35s ease;
+      position: absolute;
+      top: 0;
+      left: 20px;
+      right: 20px;
+      height: 2px;
+      border-radius: 99px;
+      background: radial-gradient(
+        circle at var(--neon-x, 50%) 50%,
+        #ffffff 0%,
+        var(--dock-neon) 28%,
+        transparent 72%
+      );
+      box-shadow: 0 2px 14px var(--dock-neon-glow);
+      pointer-events: none;
+      transition: background 0.35s ease, box-shadow 0.35s ease;
     }
-    .dock-spheres-row { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; padding-bottom: 7px; }
+
+    .dock-spheres-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding-bottom: 8px;
+    }
+
     .dock-sliding-indicator {
-      position: absolute; bottom: 0; left: 0; width: 16px; height: 3px; border-radius: 99px;
-      background: var(--dock-neon); box-shadow: 0 0 10px var(--dock-neon-glow), 0 0 4px #ffffff; pointer-events: none;
-      transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease, box-shadow 0.3s ease;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 18px;
+      height: 3.5px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--dock-neon), #ffffff, var(--dock-neon));
+      box-shadow: 0 0 12px var(--dock-neon-glow), 0 0 5px #ffffff;
+      pointer-events: none;
+      transition:
+        transform 0.44s cubic-bezier(0.34, 1.56, 0.64, 1),
+        width 0.3s ease,
+        background 0.35s ease,
+        box-shadow 0.35s ease;
     }
+
     @keyframes doubleNeonBloom {
-      0%, 100% { box-shadow: 0 6px 14px rgba(0,0,0,0.45), 0 0 12px var(--orb-glow-inner), 0 0 22px var(--orb-glow-outer), inset 0 1.5px 3px rgba(255,255,255,0.94), inset 0 -3px 7px rgba(24,22,23,0.24); }
-      50% { box-shadow: 0 5px 12px rgba(0,0,0,0.38), 0 0 7px var(--orb-glow-inner), 0 0 14px var(--orb-glow-outer), inset 0 1.5px 3px rgba(255,255,255,0.78), inset 0 -3px 7px rgba(24,22,23,0.24); }
+      0%, 100% {
+        box-shadow:
+          0 8px 18px rgba(0, 0, 0, 0.52),
+          0 0 14px var(--orb-glow-inner),
+          0 0 26px var(--orb-glow-outer),
+          inset 0 2px 3px rgba(255, 255, 255, 0.96),
+          inset 0 -3px 7px rgba(24, 22, 23, 0.28);
+      }
+      50% {
+        box-shadow:
+          0 6px 14px rgba(0, 0, 0, 0.44),
+          0 0 9px var(--orb-glow-inner),
+          0 0 18px var(--orb-glow-outer),
+          inset 0 2px 3px rgba(255, 255, 255, 0.82),
+          inset 0 -3px 7px rgba(24, 22, 23, 0.28);
+      }
     }
+
     @keyframes neonRippleWave {
       0% { transform: translate(-50%, -50%) scale(0.15); opacity: 0.95; }
-      100% { transform: translate(-50%, -50%) scale(2.15); opacity: 0; }
+      100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; }
     }
+
     .round-nav-btn {
-      position: relative; width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.42); color: var(--c-graphite);
-      display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; user-select: none; opacity: 0.88;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.34), inset 0 1.5px 2.5px rgba(255,255,255,0.82), inset 0 -3px 6px rgba(24,22,23,0.24);
-      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease, opacity 0.25s ease, box-shadow 0.32s ease, border-color 0.25s ease;
+      position: relative;
+      width: 46px;
+      height: 46px;
+      flex: 0 0 46px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      color: var(--c-graphite);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      user-select: none;
+      opacity: 0.90;
+      box-shadow:
+        0 5px 12px rgba(0, 0, 0, 0.38),
+        inset 0 2px 3px rgba(255, 255, 255, 0.88),
+        inset 0 -3px 6px rgba(24, 22, 23, 0.26);
+      transition:
+        transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+        filter 0.25s ease,
+        opacity 0.25s ease,
+        box-shadow 0.35s ease,
+        border-color 0.25s ease;
     }
+
+    .round-nav-btn::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 8px;
+      right: 8px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.0) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
     @media (max-width: 340px) {
-      .dock-spheres-row { gap: 8px; }
-      .round-nav-btn { width: 40px; height: 40px; flex: 0 0 40px; }
+      .floating-glass-dock { padding: 7px 11px 9px; }
+      .dock-spheres-row { gap: 9px; }
+      .round-nav-btn { width: 42px; height: 42px; flex: 0 0 42px; }
     }
+
     @media (min-width: 640px) {
-      .floating-glass-dock { padding: 9px 16px 10px; }
-      .dock-spheres-row { gap: 12px; padding-bottom: 8px; }
-      .dock-sliding-indicator { width: 20px; }
-      .round-nav-btn { width: 50px; height: 50px; flex: 0 0 50px; }
+      .floating-glass-dock { padding: 9px 18px 11px; }
+      .dock-spheres-row { gap: 14px; padding-bottom: 9px; }
+      .dock-sliding-indicator { width: 22px; }
+      .round-nav-btn { width: 52px; height: 52px; flex: 0 0 52px; }
     }
+
     .orb-surface-clip { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; pointer-events: none; }
     .orb-cursor-glint {
       position: absolute; inset: 0; border-radius: 50%;
-      background: radial-gradient(circle at var(--mx, 34%) var(--my, 24%), rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.32) 32%, transparent 65%);
-      opacity: 0.78; transition: opacity 0.2s ease;
+      background: radial-gradient(circle at var(--mx, 34%) var(--my, 24%), rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.35) 32%, transparent 65%);
+      opacity: 0.80; transition: opacity 0.2s ease;
     }
     .round-nav-btn:hover .orb-cursor-glint { opacity: 1; }
     .orb-ripple {
       position: absolute; left: 50%; top: 50%; width: 100%; height: 100%; border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,255,255,0.85) 0%, var(--orb-ripple-color) 52%, transparent 74%);
-      box-shadow: 0 0 18px var(--orb-ripple-color); pointer-events: none; animation: neonRippleWave 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      background: radial-gradient(circle, rgba(255,255,255,0.88) 0%, var(--orb-ripple-color) 52%, transparent 74%);
+      box-shadow: 0 0 20px var(--orb-ripple-color); pointer-events: none; animation: neonRippleWave 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .orb-svg { position: relative; z-index: 2; width: 19px; height: 19px; stroke: var(--c-graphite); flex-shrink: 0; transition: transform 0.28s ease; }
-    @media (min-width: 640px) { .orb-svg { width: 22px; height: 22px; } }
+    .orb-svg {
+      position: relative; z-index: 2; width: 20px; height: 20px; stroke: var(--c-graphite); flex-shrink: 0;
+      filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.55));
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @media (min-width: 640px) { .orb-svg { width: 23px; height: 23px; } }
 
     .orb-tooltip {
-      position: absolute; bottom: calc(100% + 12px); left: 50%; transform: translateX(-50%) translateY(6px) scale(0.95);
-      background: rgba(24, 22, 23, 0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 10px 26px rgba(0,0,0,0.48);
-      color: var(--c-ivory); font-size: 11.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
-      white-space: nowrap; pointer-events: none; opacity: 0; z-index: 95; transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: absolute; bottom: calc(100% + 14px); left: 50%; transform: translateX(-50%) translateY(6px) scale(0.95);
+      background: rgba(33, 43, 44, 0.94); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(243, 219, 223, 0.22); box-shadow: 0 12px 28px rgba(0,0,0,0.52);
+      color: var(--c-ivory); font-size: 11.5px; font-weight: 700; padding: 6px 13px; border-radius: 999px;
+      white-space: nowrap; pointer-events: none; opacity: 0; z-index: 95; transition: opacity 0.2s ease, transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .orb-tooltip::after { content: ""; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border-width: 5px; border-style: solid; border-color: rgba(24, 22, 23, 0.92) transparent transparent transparent; }
+    .orb-tooltip::after { content: ""; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border-width: 5px; border-style: solid; border-color: rgba(33, 43, 44, 0.94) transparent transparent transparent; }
     @media (hover: hover) {
-      .round-nav-btn:hover { opacity: 1; transform: translateY(-5px) scale(1.05); filter: brightness(1.04); }
+      .round-nav-btn:hover { opacity: 1; transform: translateY(-5px) scale(1.06); filter: brightness(1.05); }
       .round-nav-btn:hover .orb-tooltip { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
     }
 
-    .round-nav-btn[data-tab="bracket"]  { background: var(--grad-bracket);  --orb-glow-inner: rgba(223,188,195,0.72); --orb-glow-outer: rgba(190,141,152,0.44); --orb-ripple-color: rgba(223,188,195,0.85); }
-    .round-nav-btn[data-tab="trunking"] { background: var(--grad-trunking); --orb-glow-inner: rgba(198,223,223,0.72); --orb-glow-outer: rgba(153,185,206,0.46); --orb-ripple-color: rgba(153,185,206,0.85); }
-    .round-nav-btn[data-tab="shipping"] { background: var(--grad-shipping); --orb-glow-inner: rgba(234,234,217,0.74); --orb-glow-outer: rgba(213,215,199,0.44); --orb-ripple-color: rgba(234,234,217,0.85); }
-    .round-nav-btn[data-tab="plate"]    { background: var(--grad-plate);    --orb-glow-inner: rgba(156,227,238,0.82); --orb-glow-outer: rgba(196,240,247,0.52); --orb-ripple-color: rgba(156,227,238,0.9); }
-    .round-nav-btn[data-tab="hardware"] { background: var(--grad-hardware); --orb-glow-inner: rgba(217,213,220,0.74); --orb-glow-outer: rgba(180,172,208,0.48); --orb-ripple-color: rgba(180,172,208,0.85); }
+    .round-nav-btn[data-tab="bracket"]  { background: var(--grad-bracket);  --orb-glow-inner: rgba(227,172,179,0.82); --orb-glow-outer: rgba(174,132,148,0.52); --orb-ripple-color: rgba(227,172,179,0.90); }
+    .round-nav-btn[data-tab="trunking"] { background: var(--grad-trunking); --orb-glow-inner: rgba(127,153,140,0.82); --orb-glow-outer: rgba(53,95,99,0.54);    --orb-ripple-color: rgba(127,153,140,0.90); }
+    .round-nav-btn[data-tab="shipping"] { background: var(--grad-shipping); --orb-glow-inner: rgba(241,212,157,0.84); --orb-glow-outer: rgba(156,139,84,0.52);  --orb-ripple-color: rgba(241,212,157,0.90); }
+    .round-nav-btn[data-tab="plate"]    { background: var(--grad-plate);    --orb-glow-inner: rgba(197,195,223,0.86); --orb-glow-outer: rgba(107,145,170,0.56); --orb-ripple-color: rgba(197,195,223,0.92); }
+    .round-nav-btn[data-tab="hardware"] { background: var(--grad-hardware); --orb-glow-inner: rgba(156,120,146,0.82); --orb-glow-outer: rgba(118,104,149,0.54); --orb-ripple-color: rgba(156,120,146,0.90); }
 
-    .round-nav-btn.active { opacity: 1; filter: brightness(1.06); transform: translateY(-4px) scale(1.06); border: 2px solid #ffffff; animation: doubleNeonBloom 2.8s ease-in-out infinite; }
-    .round-nav-btn.active .orb-svg { transform: scale(1.08); }
-    .round-nav-btn:active, .round-nav-btn.active:active { transform: translateY(1px) scale(0.93) !important; transition-duration: 0.08s; }
+    .round-nav-btn.active {
+      opacity: 1;
+      filter: brightness(1.07);
+      transform: translateY(-5px) scale(1.08);
+      border: 2px solid #ffffff;
+      animation: doubleNeonBloom 2.8s ease-in-out infinite;
+    }
+    .round-nav-btn.active .orb-svg { transform: scale(1.10); }
+    .round-nav-btn:active, .round-nav-btn.active:active { transform: translateY(1px) scale(0.92) !important; transition-duration: 0.08s; }
 
-    /* 5. Modal & Toast */
+    /* ============================================================
+       5. 彈窗 Modal 與 Toast
+       ============================================================ */
     .modal-overlay { display: none; position: fixed; inset: 0; z-index: 120; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(4px); align-items: flex-end; justify-content: center; }
-    .modal-sheet { background: rgba(24, 22, 23, 0.92); backdrop-filter: var(--glass-dock-blur); -webkit-backdrop-filter: var(--glass-dock-blur); border-top: var(--glass-dock-border); box-shadow: var(--glass-dock-shadow); color: var(--c-ivory); width: 100%; max-width: 500px; max-height: 86vh; border-radius: 30px 30px 0 0; display: flex; flex-direction: column; overflow: hidden; padding-bottom: var(--safe-bottom); }
+    .modal-sheet { background: rgba(33, 43, 44, 0.94); backdrop-filter: var(--glass-dock-blur); -webkit-backdrop-filter: var(--glass-dock-blur); border-top: var(--glass-dock-border); box-shadow: var(--glass-dock-shadow); color: var(--c-ivory); width: 100%; max-width: 500px; max-height: 86vh; border-radius: 30px 30px 0 0; display: flex; flex-direction: column; overflow: hidden; padding-bottom: var(--safe-bottom); }
     .modal-header { padding: 16px 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: 700; }
     .modal-close { background: none; border: none; color: var(--c-oat); font-size: 26px; line-height: 1; cursor: pointer; }
     .modal-body { padding: 16px 20px; overflow-y: auto; flex: 1; }
@@ -307,8 +574,21 @@
     .cart-item { padding: 12px 14px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 16px; margin-bottom: 10px; }
     .cart-item-top { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
     .cart-item-bottom { display: flex; justify-content: space-between; align-items: center; }
-    .primary-pill-submit { height: 44px; border-radius: 999px; background: linear-gradient(135deg, var(--c-amber) 0%, var(--c-sand) 100%); color: var(--c-obsidian); border: none; font-size: 14px; font-weight: 800; font-family: var(--font-base); cursor: pointer; }
-    .toast-msg { position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-20px); background: var(--c-amber); color: var(--c-obsidian); padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 800; z-index: 200; opacity: 0; pointer-events: none; transition: all 0.25s ease; white-space: nowrap; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }
+
+    /* 彈窗主要確認按鈕：同步套用杏仁香檳金珠光漸層 */
+    .primary-pill-submit {
+      height: 44px; border-radius: 999px;
+      background: var(--btn-primary-grad);
+      border: 1px solid #EFE0CC;
+      color: #212B2C;
+      font-size: 14px; font-weight: 800; font-family: var(--font-base); cursor: pointer;
+      box-shadow: var(--btn-primary-shadow);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+    }
+    .primary-pill-submit:hover { filter: brightness(1.04); }
+    .primary-pill-submit:active { transform: scale(0.96); }
+
+    .toast-msg { position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-20px); background: var(--btn-primary-grad); color: #212B2C; padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 800; z-index: 200; opacity: 0; pointer-events: none; transition: all 0.25s ease; white-space: nowrap; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); border: 1px solid #EFE0CC; }
     .toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
@@ -598,32 +878,32 @@
   </main>
 </div>
 
-<!-- 4. 純圖示珠光球體懸浮導航（無球體內文字、無按鈕下方說明文字） -->
-<nav class="floating-glass-dock" aria-label="功能分類導覽">
+<!-- 4. 純圖示珠光球體懸浮導航 -->
+<nav class="floating-glass-dock" id="floating-glass-dock" aria-label="功能分類導覽">
   <div class="dock-top-neon" id="dock-top-neon"></div>
   <div class="dock-spheres-row" id="dock-spheres-row">
     <button type="button" class="round-nav-btn active" data-tab="bracket" data-key="1" aria-label="鋁支架" onclick="handleSphereClick('bracket', this)">
-      <span class="orb-tooltip">鋁支架</span>
+      <span class="orb-tooltip">鋁支架 [1]</span>
       <span class="orb-surface-clip"><span class="orb-cursor-glint"></span></span>
       <svg class="orb-svg" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v14a2 2 0 0 0 2 2h13v-4H9V4H5z"/><path d="M9 11l5 5"/><circle cx="7" cy="7.5" r="0.8" fill="currentColor" stroke="none"/><circle cx="16.5" cy="18" r="0.8" fill="currentColor" stroke="none"/></svg>
     </button>
     <button type="button" class="round-nav-btn" data-tab="trunking" data-key="2" aria-label="線槽" onclick="handleSphereClick('trunking', this)">
-      <span class="orb-tooltip">線槽</span>
+      <span class="orb-tooltip">線槽 [2]</span>
       <span class="orb-surface-clip"><span class="orb-cursor-glint"></span></span>
       <svg class="orb-svg" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l6-4v9l8-5V5l2 1.3V15l-10 6-6-3.8V9z"/><path d="M10 14l10-6"/><path d="M4 9l6 3.8"/></svg>
     </button>
     <button type="button" class="round-nav-btn" data-tab="shipping" data-key="3" aria-label="運費" onclick="handleSphereClick('shipping', this)">
-      <span class="orb-tooltip">運費</span>
+      <span class="orb-tooltip">運費 [3]</span>
       <span class="orb-surface-clip"><span class="orb-cursor-glint"></span></span>
       <svg class="orb-svg" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2z"/><path d="M14 9h4.5l3.5 3.5V16h-8V9z"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg>
     </button>
     <button type="button" class="round-nav-btn" data-tab="plate" data-key="4" aria-label="鋁鈑" onclick="handleSphereClick('plate', this)">
-      <span class="orb-tooltip">鋁鈑</span>
+      <span class="orb-tooltip">鋁鈑 [4]</span>
       <span class="orb-surface-clip"><span class="orb-cursor-glint"></span></span>
       <svg class="orb-svg" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="6.5" cy="7.5" r="0.8" fill="currentColor" stroke="none"/><circle cx="17.5" cy="7.5" r="0.8" fill="currentColor" stroke="none"/><circle cx="6.5" cy="16.5" r="0.8" fill="currentColor" stroke="none"/><circle cx="17.5" cy="16.5" r="0.8" fill="currentColor" stroke="none"/><path d="M9.5 15l5-6"/><path d="M13 15.5l2.5-3"/></svg>
     </button>
     <button type="button" class="round-nav-btn" data-tab="hardware" data-key="5" aria-label="五金" onclick="handleSphereClick('hardware', this)">
-      <span class="orb-tooltip">五金</span>
+      <span class="orb-tooltip">五金 [5]</span>
       <span class="orb-surface-clip"><span class="orb-cursor-glint"></span></span>
       <svg class="orb-svg" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5"/><circle cx="12" cy="12" r="3.6"/></svg>
     </button>
@@ -646,7 +926,7 @@
     <div class="modal-body" id="cart-item-list"></div>
     <div class="modal-footer">
       <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:700;"><span>未稅：$<span id="cart-total-raw">0</span></span><span style="color:var(--c-amber)">含稅(5%)：$<span id="cart-total-tax">0</span></span></div>
-      <div style="display:flex; gap:10px;"><button class="mode-switch-pill" style="color:#f87171; padding:0 16px;" onclick="clearCart()">清空</button><button class="primary-pill-submit" style="flex:1;" onclick="copyFullCart()">📋 複製整份報價單</button></div>
+      <div style="display:flex; gap:10px;"><button class="danger-pill-btn" onclick="clearCart()">清空</button><button class="primary-pill-submit" style="flex:1;" onclick="copyFullCart()">📋 複製整份報價單</button></div>
     </div>
   </div>
 </div>
@@ -656,7 +936,7 @@
     <div class="modal-header"><span>⚙️ 參數預設值 (雲端同步)</span><button class="modal-close" onclick="closeSettingsModal()">&times;</button></div>
     <div class="modal-body">
       <div style="margin-bottom:16px;">
-        <div style="font-weight:700; color:#DFBCC3; margin-bottom:8px;">1. 鋁支架</div>
+        <div style="font-weight:700; color:#E3ACB3; margin-bottom:8px;">1. 鋁支架</div>
         <div class="drawer-grid-2" style="grid-template-columns:repeat(3,1fr); margin-bottom:8px;">
           <div class="mini-box-field"><span>毛料</span><input type="number" id="set_bracket_raw" inputmode="decimal"></div>
           <div class="mini-box-field"><span>加工</span><input type="number" id="set_bracket_process" inputmode="decimal"></div>
@@ -669,7 +949,7 @@
         </div>
       </div>
       <div style="margin-bottom:16px;">
-        <div style="font-weight:700; color:#99B9CE; margin-bottom:8px;">2. 線槽</div>
+        <div style="font-weight:700; color:#7F998C; margin-bottom:8px;">2. 線槽</div>
         <div class="drawer-grid-2" style="grid-template-columns:repeat(3,1fr); margin-bottom:8px;">
           <div class="mini-box-field"><span>毛料</span><input type="number" id="set_trunking_raw" inputmode="decimal"></div>
           <div class="mini-box-field"><span>加工</span><input type="number" id="set_trunking_process" inputmode="decimal"></div>
@@ -682,7 +962,7 @@
         </div>
       </div>
       <div>
-        <div style="font-weight:700; color:#9CE3EE; margin-bottom:8px;">3. 鋁鈑</div>
+        <div style="font-weight:700; color:#6B91AA; margin-bottom:8px;">3. 鋁鈑</div>
         <div class="drawer-grid-2" style="grid-template-columns:repeat(3,1fr); margin-bottom:8px;">
           <div class="mini-box-field"><span>厚度(T)</span><input type="number" id="set_plate_thickness" step="0.1" inputmode="decimal"></div>
           <div class="mini-box-field"><span>板單價</span><input type="number" id="set_plate_price" inputmode="decimal"></div>
@@ -695,7 +975,7 @@
       </div>
     </div>
     <div class="modal-footer">
-      <div style="display:flex; gap:10px;"><button class="mode-switch-pill" style="color:#f87171; padding:0 14px;" onclick="restoreDefaultSettings()">↺ 恢復預設</button><button class="primary-pill-submit" style="flex:1;" onclick="saveSettings()" id="save-setting-btn">💾 儲存並同步</button></div>
+      <div style="display:flex; gap:10px;"><button class="danger-pill-btn" onclick="restoreDefaultSettings()">↺ 恢復預設</button><button class="primary-pill-submit" style="flex:1;" onclick="saveSettings()" id="save-setting-btn">💾 儲存並同步</button></div>
     </div>
   </div>
 </div>
@@ -716,11 +996,11 @@
   let userConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
 
   const TAB_NEON_MAP = {
-    bracket:  { color: '#DFBCC3', glow: 'rgba(223, 188, 195, 0.78)' },
-    trunking: { color: '#99B9CE', glow: 'rgba(153, 185, 206, 0.78)' },
-    shipping: { color: '#EAEAD9', glow: 'rgba(234, 234, 217, 0.78)' },
-    plate:    { color: '#9CE3EE', glow: 'rgba(156, 227, 238, 0.85)' },
-    hardware: { color: '#B4ACD0', glow: 'rgba(180, 172, 208, 0.78)' }
+    bracket:  { color: '#E3ACB3', glow: 'rgba(227, 172, 179, 0.80)' },
+    trunking: { color: '#7F998C', glow: 'rgba(127, 153, 140, 0.80)' },
+    shipping: { color: '#F1D49D', glow: 'rgba(241, 212, 157, 0.82)' },
+    plate:    { color: '#C5C3DF', glow: 'rgba(197, 195, 223, 0.85)' },
+    hardware: { color: '#9C7892', glow: 'rgba(156, 120, 146, 0.80)' }
   };
 
   function cleanseUserConfig() {
@@ -768,8 +1048,15 @@
   }
   function updateSlidingIndicator(btnEl) {
     const bar = document.getElementById('dock-sliding-indicator');
+    const dock = document.getElementById('floating-glass-dock');
+    const row = document.getElementById('dock-spheres-row');
     if (!bar || !btnEl) return;
-    bar.style.transform = `translateX(${btnEl.offsetLeft + (btnEl.offsetWidth / 2) - (bar.offsetWidth / 2)}px)`;
+    const centerX = btnEl.offsetLeft + (btnEl.offsetWidth / 2) - (bar.offsetWidth / 2);
+    bar.style.transform = `translateX(${centerX}px)`;
+    if (dock && row) {
+      const pct = (((btnEl.offsetLeft + btnEl.offsetWidth / 2) / row.offsetWidth) * 100).toFixed(1);
+      dock.style.setProperty('--neon-x', `${pct}%`);
+    }
   }
   function handleSphereClick(tab, btnEl) { spawnOrbRipple(btnEl); switchTab(tab, btnEl); }
 
@@ -1057,7 +1344,7 @@
     let rawTotal = 0;
     listEl.innerHTML = cartItems.map((item, idx) => {
       rawTotal += item.price * item.qty;
-      return `<div class="cart-item"><div class="cart-item-top"><div style="font-weight:700; font-size:13px;">${idx + 1}. ${item.name}</div><button class="mode-switch-pill" style="color:#f87171;" onclick="removeCartItem(${item.id})">&times;</button></div><div class="cart-item-bottom"><span style="font-size:12px; color:var(--c-oat);">單價 $${item.price}</span><div style="display:flex; align-items:center; gap:8px;"><input type="number" min="1" value="${item.qty}" inputmode="numeric" style="width:58px; height:32px; text-align:center; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:rgba(0,0,0,0.3); color:#FCF5E2;" onchange="updateCartItemQty(${item.id}, this.value)"><span style="font-weight:700; min-width:64px; text-align:right; color:#FFC673;">$${(item.price * item.qty).toLocaleString()}</span></div></div></div>`;
+      return `<div class="cart-item"><div class="cart-item-top"><div style="font-weight:700; font-size:13px;">${idx + 1}. ${item.name}</div><button class="danger-pill-btn" style="padding:2px 10px;" onclick="removeCartItem(${item.id})">&times;</button></div><div class="cart-item-bottom"><span style="font-size:12px; color:var(--c-oat);">單價 $${item.price}</span><div style="display:flex; align-items:center; gap:8px;"><input type="number" min="1" value="${item.qty}" inputmode="numeric" style="width:58px; height:32px; text-align:center; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:rgba(0,0,0,0.3); color:#EFE0CC;" onchange="updateCartItemQty(${item.id}, this.value)"><span style="font-weight:700; min-width:64px; text-align:right; color:#F1D49D;">$${(item.price * item.qty).toLocaleString()}</span></div></div></div>`;
     }).join('');
     const tax = Math.round(rawTotal * 0.05);
     document.getElementById('cart-total-raw').innerText = rawTotal.toLocaleString();
