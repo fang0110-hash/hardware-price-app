@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#334057">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>五金查價</title>
+  <title>查價系統</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg?v=7">
   <link rel="apple-touch-icon" href="./icon.svg?v=7">
@@ -599,7 +599,7 @@
     <div class="brand-left">
       <div class="brand-title-row">
         <div class="brand-icon-box"><img src="./icon.svg?v=7" alt="icon"></div>
-        <h1 class="brand-title-text">五金查價</h1>
+        <h1 class="brand-title-text" id="brand-header-title">查價系統</h1>
       </div>
       <div class="cloud-status-row" id="cloud-status-row">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
@@ -883,27 +883,27 @@
   <div class="dock-top-neon" id="dock-top-neon"></div>
   <div class="dock-spheres-row" id="dock-spheres-row">
     <button type="button" class="round-nav-btn active" data-tab="bracket" data-key="1" aria-label="鋁支架" onclick="handleSphereClick('bracket', this)">
-      <span class="orb-tooltip">鋁支架 [1]</span>
+      <span class="orb-tooltip">支架</span>
       <span class="orb-surface-clip"><span class="orb-cursor-glint"></span></span>
       <svg class="orb-svg" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v14a2 2 0 0 0 2 2h13v-4H9V4H5z"/><path d="M9 11l5 5"/><circle cx="7" cy="7.5" r="0.8" fill="currentColor" stroke="none"/><circle cx="16.5" cy="18" r="0.8" fill="currentColor" stroke="none"/></svg>
     </button>
     <button type="button" class="round-nav-btn" data-tab="trunking" data-key="2" aria-label="線槽" onclick="handleSphereClick('trunking', this)">
-      <span class="orb-tooltip">線槽 [2]</span>
+      <span class="orb-tooltip">線槽</span>
       <span class="orb-surface-clip"><span class="orb-cursor-glint"></span></span>
       <svg class="orb-svg" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l6-4v9l8-5V5l2 1.3V15l-10 6-6-3.8V9z"/><path d="M10 14l10-6"/><path d="M4 9l6 3.8"/></svg>
     </button>
     <button type="button" class="round-nav-btn" data-tab="shipping" data-key="3" aria-label="運費" onclick="handleSphereClick('shipping', this)">
-      <span class="orb-tooltip">運費 [3]</span>
+      <span class="orb-tooltip">運費</span>
       <span class="orb-surface-clip"><span class="orb-cursor-glint"></span></span>
       <svg class="orb-svg" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2z"/><path d="M14 9h4.5l3.5 3.5V16h-8V9z"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg>
     </button>
     <button type="button" class="round-nav-btn" data-tab="plate" data-key="4" aria-label="鋁鈑" onclick="handleSphereClick('plate', this)">
-      <span class="orb-tooltip">鋁鈑 [4]</span>
+      <span class="orb-tooltip">鋁鈑</span>
       <span class="orb-surface-clip"><span class="orb-cursor-glint"></span></span>
       <svg class="orb-svg" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="6.5" cy="7.5" r="0.8" fill="currentColor" stroke="none"/><circle cx="17.5" cy="7.5" r="0.8" fill="currentColor" stroke="none"/><circle cx="6.5" cy="16.5" r="0.8" fill="currentColor" stroke="none"/><circle cx="17.5" cy="16.5" r="0.8" fill="currentColor" stroke="none"/><path d="M9.5 15l5-6"/><path d="M13 15.5l2.5-3"/></svg>
     </button>
     <button type="button" class="round-nav-btn" data-tab="hardware" data-key="5" aria-label="五金" onclick="handleSphereClick('hardware', this)">
-      <span class="orb-tooltip">五金 [5]</span>
+      <span class="orb-tooltip">五金</span>
       <span class="orb-surface-clip"><span class="orb-cursor-glint"></span></span>
       <svg class="orb-svg" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5"/><circle cx="12" cy="12" r="3.6"/></svg>
     </button>
@@ -973,6 +973,11 @@
           <div class="mini-box-field"><span>預設切工</span><input type="number" id="set_plate_cutting" inputmode="decimal"></div>
         </div>
       </div>
+
+      <div style="margin-top:16px; padding-top:14px; border-top:1px dashed rgba(231,194,179,0.25);">
+        <div style="font-weight:700; color:#F1D49D; margin-bottom:8px;">4. 個人專屬抬頭設定</div>
+        <div class="mini-box-field"><span>系統顯示名稱</span><input type="text" id="set_custom_title" placeholder="查價系統"></div>
+      </div>
     </div>
     <div class="modal-footer">
       <div style="display:flex; gap:10px;"><button class="danger-pill-btn" onclick="restoreDefaultSettings()">↺ 恢復預設</button><button class="primary-pill-submit" style="flex:1;" onclick="saveSettings()" id="save-setting-btn">💾 儲存並同步</button></div>
@@ -991,18 +996,25 @@
   const DEFAULT_CONFIG = {
     bracket: { raw: 99, process: 31, anodize: 20, coeff: 1.25, cutting: 0, drilling: 0 },
     trunking: { raw: 99, process: 25, anodize: 17, coeff: 1.2, cutting: 0, drilling: 0 },
-    plate: { price: 150, anodize: 18, coeff: 1.22, cutting: 0, thickness: 1.6 }
+    plate: { price: 150, anodize: 18, coeff: 1.22, cutting: 0, thickness: 1.6 },
+    branding: { title: "查價系統" }
   };
   let userConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
 
   const TAB_NEON_MAP = {
-    bracket:  { color: '#E3ACB3', glow: 'rgba(227, 172, 179, 0.80)' },
-    trunking: { color: '#7F998C', glow: 'rgba(127, 153, 140, 0.80)' },
-    shipping: { color: '#F1D49D', glow: 'rgba(241, 212, 157, 0.82)' },
+    bracket:  { color: '#E3ACB3', glow: 'rgba(227, 172, 179, 0.78)' },
+    trunking: { color: '#7F998C', glow: 'rgba(127, 153, 140, 0.78)' },
+    shipping: { color: '#F1D49D', glow: 'rgba(241, 212, 157, 0.78)' },
     plate:    { color: '#C5C3DF', glow: 'rgba(197, 195, 223, 0.85)' },
-    hardware: { color: '#9C7892', glow: 'rgba(156, 120, 146, 0.80)' }
+    hardware: { color: '#9C7892', glow: 'rgba(156, 120, 146, 0.78)' }
   };
 
+  function applyCustomBranding() {
+    const title = (userConfig.branding && userConfig.branding.title) ? userConfig.branding.title : "查價系統";
+    document.title = title;
+    const headerEl = document.getElementById('brand-header-title');
+    if (headerEl) headerEl.innerText = title;
+  }
   function cleanseUserConfig() {
     if (userConfig.plate) {
       if (userConfig.plate.coeff == 1.2) userConfig.plate.coeff = 1.22;
@@ -1380,6 +1392,7 @@
     document.getElementById('set_plate_thickness').value = userConfig.plate.thickness || 1.6; document.getElementById('set_plate_price').value = userConfig.plate.price;
     document.getElementById('set_plate_anodize').value = userConfig.plate.anodize; document.getElementById('set_plate_coeff').value = userConfig.plate.coeff;
     document.getElementById('set_plate_cutting').value = userConfig.plate.cutting;
+    document.getElementById('set_custom_title').value = (userConfig.branding && userConfig.branding.title) || "查價系統";
   }
   function closeSettingsModal() { document.getElementById('settingsModal').style.display = 'none'; }
   function restoreDefaultSettings() { if (confirm('確定恢復原廠預設值？')) { userConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG)); openSettingsModal(); } }
@@ -1388,7 +1401,10 @@
     userConfig.bracket = { raw: parseFloat(document.getElementById('set_bracket_raw').value)||0, process: parseFloat(document.getElementById('set_bracket_process').value)||0, anodize: parseFloat(document.getElementById('set_bracket_anodize').value)||0, coeff: parseFloat(document.getElementById('set_bracket_coeff').value)||1, cutting: parseFloat(document.getElementById('set_bracket_cutting').value)||0, drilling: parseFloat(document.getElementById('set_bracket_drilling').value)||0 };
     userConfig.trunking = { raw: parseFloat(document.getElementById('set_trunking_raw').value)||0, process: parseFloat(document.getElementById('set_trunking_process').value)||0, anodize: parseFloat(document.getElementById('set_trunking_anodize').value)||0, coeff: parseFloat(document.getElementById('set_trunking_coeff').value)||1, cutting: parseFloat(document.getElementById('set_trunking_cutting').value)||0, drilling: parseFloat(document.getElementById('set_trunking_drilling').value)||0 };
     userConfig.plate = { thickness: parseFloat(document.getElementById('set_plate_thickness').value)||1.6, price: parseFloat(document.getElementById('set_plate_price').value)||0, anodize: parseFloat(document.getElementById('set_plate_anodize').value)||0, coeff: parseFloat(document.getElementById('set_plate_coeff').value)||1, cutting: parseFloat(document.getElementById('set_plate_cutting').value)||0 };
+    const newTitle = (document.getElementById('set_custom_title').value || '').trim() || "查價系統";
+    userConfig.branding = { title: newTitle };
     cleanseUserConfig();
+    applyCustomBranding();
     localStorage.setItem('price_calc_config', JSON.stringify(userConfig));
     const btn = document.getElementById('save-setting-btn');
     btn.innerText = '⏳ 同步中...'; btn.disabled = true;
@@ -1466,6 +1482,11 @@
   }
   document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('theme-icon').innerText = document.documentElement.getAttribute('data-theme') === 'dark' ? '🌙' : '☀️';
+    try {
+      const c = JSON.parse(localStorage.getItem('price_calc_config') || 'null');
+      if (c && c.branding) userConfig.branding = { ...DEFAULT_CONFIG.branding, ...c.branding };
+    } catch(e) {}
+    applyCustomBranding();
     initSphereMicroInteractions();
     loadInitialData();
   });
