@@ -13,6 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     try {
       const t = localStorage.getItem('price_calc_theme') || 'dark';
@@ -73,6 +74,15 @@
       --text-secondary: #483A50;
       --text-muted: #705247;
       --active-accent: #8C3D51;
+
+      /* 品名輸入區醒目高亮變數（深淺雙主題適配） */
+      --name-highlight-bg: linear-gradient(135deg, rgba(241, 212, 157, 0.22) 0%, rgba(140, 61, 81, 0.10) 100%);
+      --name-highlight-border: rgba(140, 61, 81, 0.45);
+      --name-highlight-focus-bg: rgba(241, 212, 157, 0.34);
+      --name-highlight-focus-border: #8C3D51;
+      --name-badge-bg: rgba(140, 61, 81, 0.14);
+      --name-badge-text: #8C3D51;
+
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
@@ -85,6 +95,14 @@
       --text-secondary: #E7C2B3;
       --text-muted: #9C7892;
       --active-accent: #F1D49D;
+
+      /* 深色模式：暖琥珀金與玫瑰粉醒目高亮 */
+      --name-highlight-bg: linear-gradient(135deg, rgba(241, 212, 157, 0.16) 0%, rgba(227, 172, 179, 0.12) 100%);
+      --name-highlight-border: rgba(241, 212, 157, 0.68);
+      --name-highlight-focus-bg: linear-gradient(135deg, rgba(241, 212, 157, 0.26) 0%, rgba(140, 61, 81, 0.22) 100%);
+      --name-highlight-focus-border: #F1D49D;
+      --name-badge-bg: rgba(241, 212, 157, 0.20);
+      --name-badge-text: #F1D49D;
     }
 
     [data-theme="light"] {
@@ -163,87 +181,7 @@
     }
 
     /* ============================================================
-       2A. 報價結果主卡片與雙行動按鈕
-       ============================================================ */
-    .hero-quote-card {
-      position: relative; border-radius: 26px; padding: 18px 20px;
-      background: linear-gradient(150deg, #334057 0%, #483A50 52%, #212B2C 100%);
-      border: 1.5px solid rgba(231, 194, 179, 0.38);
-      box-shadow: 0 18px 38px -8px rgba(33, 43, 44, 0.62), inset 0 1px 0 rgba(243, 219, 223, 0.24);
-      margin-bottom: 12px;
-    }
-    .hero-top-tags { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-    .status-emerald-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; background: #355F63; border: 1px solid rgba(127, 153, 140, 0.55); color: #EFE0CC; font-size: 11px; font-weight: 700; box-shadow: 0 2px 10px rgba(53, 95, 99, 0.45); }
-    .category-crimson-pill { display: inline-flex; align-items: center; padding: 3px 11px; border-radius: 999px; background: #793C4B; border: 1px solid rgba(242, 212, 203, 0.38); color: #F2D4CB; font-size: 11px; font-weight: 700; }
-    .hero-cat-title { font-size: 22px; font-weight: 800; color: #EFE0CC; line-height: 1.25; }
-    .hero-item-subtitle { font-size: 13px; font-weight: 500; color: #E7C2B3; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .hero-price-center { text-align: center; margin: 14px 0 16px; display: flex; align-items: baseline; justify-content: center; gap: 4px; }
-    .hero-currency { font-size: 30px; font-weight: 700; color: #EAC7B6; }
-    .hero-price-num { font-size: 56px; font-weight: 800; color: #F1D49D; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; text-shadow: 0 4px 18px rgba(241, 212, 157, 0.30); }
-
-    .hero-btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-
-    /* 主行動按鈕：杏仁香檳金珠光漸層 */
-    .hero-btn-copy {
-      height: 44px; border-radius: 999px;
-      background: var(--btn-primary-grad);
-      border: 1px solid #EFE0CC;
-      color: #212B2C;
-      font-size: 13.5px; font-weight: 800; font-family: var(--font-base);
-      display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
-      box-shadow: var(--btn-primary-shadow);
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease, box-shadow 0.2s ease;
-    }
-    .hero-btn-copy:hover { filter: brightness(1.04); box-shadow: 0 8px 22px rgba(241, 212, 157, 0.42), inset 0 1.5px 1px rgba(255, 255, 255, 0.9); }
-
-    /* 次要行動按鈕：礦石青黑玻璃 */
-    .hero-btn-cart {
-      height: 44px; border-radius: 999px;
-      background: var(--btn-secondary-bg);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border: var(--btn-secondary-border);
-      color: #EFE0CC;
-      font-size: 13.5px; font-weight: 700; font-family: var(--font-base);
-      display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, background 0.2s ease;
-    }
-    .hero-btn-cart:hover { border-color: #C5C3DF; background: rgba(78, 99, 128, 0.72); }
-    .hero-btn-copy:active, .hero-btn-cart:active { transform: scale(0.95); }
-
-    /* ============================================================
-       2B. 內部成本明細框與隱私切換膠囊按鈕
-       ============================================================ */
-    .internal-cost-card {
-      border-radius: 20px; padding: 10px 15px;
-      background: linear-gradient(145deg, rgba(33, 43, 44, 0.94) 0%, rgba(72, 58, 80, 0.88) 100%);
-      border: 1px dashed rgba(197, 195, 223, 0.42); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28); margin-bottom: 18px;
-    }
-    .internal-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .internal-title { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: #C5C3DF; }
-    .privacy-toggle-btn {
-      background: rgba(135, 109, 159, 0.22);
-      border: 1px solid rgba(197, 195, 223, 0.42);
-      color: #F3DBDF;
-      font-size: 11px; font-weight: 700; padding: 4px 11px; border-radius: 99px; cursor: pointer; font-family: var(--font-base);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      transition: all 0.2s ease;
-    }
-    .privacy-toggle-btn:hover { background: rgba(135, 109, 159, 0.36); border-color: #C5C3DF; }
-    .privacy-toggle-btn:active { transform: scale(0.94); }
-
-    .internal-body { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(229, 212, 200, 0.12); }
-    .internal-body.masked { display: none; }
-    .internal-metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .metric-tile { background: rgba(24, 22, 23, 0.62); border: 1px solid rgba(229, 212, 200, 0.14); border-radius: 12px; padding: 8px 9px; text-align: center; }
-    .metric-label { font-size: 10.5px; color: var(--c-oat); margin-bottom: 3px; }
-    .metric-val { font-size: 13px; font-weight: 800; font-family: var(--font-mono); color: var(--c-amber); }
-    .metric-val.peri { color: var(--c-periwinkle); }
-    .metric-val.ivory { color: var(--c-ivory); }
-    .internal-formula-line { margin-top: 8px; padding: 6px 10px; border-radius: 10px; background: rgba(24, 22, 23, 0.5); font-size: 11px; font-family: var(--font-mono); color: var(--c-sand); line-height: 1.45; word-break: break-all; }
-
-    /* ============================================================
-       3. 表單區與各類功能按鈕
+       2. 表單區與醒目品名輸入高亮設計
        ============================================================ */
     .form-section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding: 0 2px; }
     .section-title-group { display: flex; align-items: center; gap: 9px; }
@@ -281,17 +219,70 @@
     .grouped-card { background: var(--surface-card); border: 1px solid var(--border-card); border-radius: 22px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22); overflow: visible; margin-bottom: 14px; }
     .g-row { position: relative; padding: 13px 16px; border-bottom: 1px solid var(--border-hairline); }
     .g-row:last-child { border-bottom: none; }
-    .g-label-sm { font-size: 11px; font-weight: 500; color: var(--text-secondary); margin-bottom: 5px; display: flex; align-items: center; gap: 5px; }
+
+    /* 醒目品名輸入區塊樣式：讓使用者一眼就看到要輸入品名的地方 */
+    .g-row.name-highlight-row {
+      background: var(--name-highlight-bg);
+      border: 1.5px solid var(--name-highlight-border);
+      border-radius: 18px;
+      margin: 8px 8px 6px;
+      padding: 13px 15px;
+      box-shadow: 0 4px 16px rgba(241, 212, 157, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .g-row.name-highlight-row:focus-within {
+      background: var(--name-highlight-focus-bg);
+      border-color: var(--name-highlight-focus-border);
+      box-shadow: 0 6px 20px rgba(241, 212, 157, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .name-highlight-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .name-focus-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--name-badge-bg);
+      color: var(--name-badge-text);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .name-highlight-input {
+      font-size: 17px !important;
+      font-weight: 700 !important;
+    }
+
+    .g-label-sm { font-size: 11px; font-weight: 600; color: var(--text-secondary); margin-bottom: 5px; display: flex; align-items: center; gap: 5px; }
     .info-i { display: inline-flex; align-items: center; justify-content: center; width: 13px; height: 13px; border-radius: 50%; border: 1px solid var(--text-muted); color: var(--text-muted); font-size: 9px; font-style: normal; }
     .g-select-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .g-seamless-input { width: 100%; background: transparent; border: none; color: var(--text-main); font-size: 16px; font-weight: 600; font-family: var(--font-base); outline: none; padding: 2px 0; }
-    .g-seamless-input::placeholder { color: var(--text-muted); font-weight: 400; }
+    .g-seamless-input::placeholder { color: var(--text-muted); font-weight: 500; }
     .chevron-right { color: var(--text-muted); font-size: 16px; font-weight: 600; flex-shrink: 0; transition: transform 0.25s ease; }
     .chevron-right.rotated { transform: rotate(90deg); color: var(--active-accent); }
+    .name-highlight-row .chevron-right { color: var(--active-accent); font-size: 18px; font-weight: 800; }
 
     .g-split-2 { display: grid; grid-template-columns: 1fr 1fr; padding: 0; }
     .g-split-cell { padding: 12px 16px; }
     .g-split-cell:first-child { border-right: 1px solid var(--border-hairline); }
+    /* 鋁支架／線槽：米重與長度標籤、輸入值緊湊並排 */
+    .g-compact-fields .g-split-cell { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 10px 12px; }
+    .g-compact-fields .g-label-sm { margin: 0; white-space: nowrap; flex-shrink: 0; }
+    .g-compact-fields .g-val-unit-row { flex: 1; min-width: 0; margin: 0; gap: 4px; }
+    .g-compact-fields .g-big-num-input { font-size: 18px; }
+    /* 切工與打孔改為同一列雙欄 */
+    .g-inline-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0; }
+    .g-inline-pair .g-inline-kv { min-width: 0; padding: 11px 12px; cursor: pointer; }
+    .g-inline-pair .g-inline-kv:first-child { border-right: 1px solid var(--border-hairline); }
+    .g-inline-pair .g-kv-title { font-size: 13px; }
+    .g-inline-pair .g-kv-right { gap: 4px; min-width: 0; }
+    .g-inline-pair .g-kv-input { width: 100%; min-width: 0; }
     .g-val-unit-row { display: flex; align-items: baseline; gap: 6px; margin-top: 2px; }
     .g-big-num-input { width: 100%; min-width: 0; background: transparent; border: none; color: var(--text-main); font-size: 20px; font-weight: 700; font-family: var(--font-base); outline: none; font-variant-numeric: tabular-nums; }
     .g-unit-tag { font-size: 13px; color: var(--text-secondary); flex-shrink: 0; }
@@ -361,6 +352,85 @@
     }
     .route-calc-btn:hover { filter: brightness(1.04); }
     .route-calc-btn:active { transform: scale(0.96); }
+
+    /* ============================================================
+       3. 報價結果主卡片與雙行動按鈕（位於表單下方）
+       ============================================================ */
+    .quote-result-section { margin-top: 6px; }
+    .hero-quote-card {
+      position: relative; border-radius: 26px; padding: 18px 20px;
+      background: linear-gradient(150deg, #334057 0%, #483A50 52%, #212B2C 100%);
+      border: 1.5px solid rgba(231, 194, 179, 0.38);
+      box-shadow: 0 18px 38px -8px rgba(33, 43, 44, 0.62), inset 0 1px 0 rgba(243, 219, 223, 0.24);
+      margin-bottom: 12px;
+    }
+    .hero-top-tags { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .status-emerald-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; background: #355F63; border: 1px solid rgba(127, 153, 140, 0.55); color: #EFE0CC; font-size: 11px; font-weight: 700; box-shadow: 0 2px 10px rgba(53, 95, 99, 0.45); }
+    .category-crimson-pill { display: inline-flex; align-items: center; padding: 3px 11px; border-radius: 999px; background: #793C4B; border: 1px solid rgba(242, 212, 203, 0.38); color: #F2D4CB; font-size: 11px; font-weight: 700; }
+    .hero-cat-title { font-size: 22px; font-weight: 800; color: #EFE0CC; line-height: 1.25; }
+    .hero-item-subtitle { font-size: 13px; font-weight: 500; color: #E7C2B3; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hero-price-center { text-align: center; margin: 14px 0 16px; display: flex; align-items: baseline; justify-content: center; gap: 4px; }
+    .hero-currency { font-size: 30px; font-weight: 700; color: #EAC7B6; }
+    .hero-price-num { font-size: 56px; font-weight: 800; color: #F1D49D; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; text-shadow: 0 4px 18px rgba(241, 212, 157, 0.30); }
+
+    .hero-btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* 主行動按鈕：杏仁香檳金珠光漸層 */
+    .hero-btn-copy {
+      height: 44px; border-radius: 999px;
+      background: var(--btn-primary-grad);
+      border: 1px solid #EFE0CC;
+      color: #212B2C;
+      font-size: 13.5px; font-weight: 800; font-family: var(--font-base);
+      display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
+      box-shadow: var(--btn-primary-shadow);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hero-btn-copy:hover { filter: brightness(1.04); box-shadow: 0 8px 22px rgba(241, 212, 157, 0.42), inset 0 1.5px 1px rgba(255, 255, 255, 0.9); }
+
+    /* 次要行動按鈕：礦石青黑玻璃 */
+    .hero-btn-cart {
+      height: 44px; border-radius: 999px;
+      background: var(--btn-secondary-bg);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: var(--btn-secondary-border);
+      color: #EFE0CC;
+      font-size: 13.5px; font-weight: 700; font-family: var(--font-base);
+      display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, background 0.2s ease;
+    }
+    .hero-btn-cart:hover { border-color: #C5C3DF; background: rgba(78, 99, 128, 0.72); }
+    .hero-btn-copy:active, .hero-btn-cart:active { transform: scale(0.95); }
+
+    /* 內部成本明細框與隱私切換膠囊按鈕 */
+    .internal-cost-card {
+      border-radius: 20px; padding: 10px 15px;
+      background: linear-gradient(145deg, rgba(33, 43, 44, 0.94) 0%, rgba(72, 58, 80, 0.88) 100%);
+      border: 1px dashed rgba(197, 195, 223, 0.42); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28); margin-bottom: 18px;
+    }
+    .internal-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .internal-title { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: #C5C3DF; }
+    .privacy-toggle-btn {
+      background: rgba(135, 109, 159, 0.22);
+      border: 1px solid rgba(197, 195, 223, 0.42);
+      color: #F3DBDF;
+      font-size: 11px; font-weight: 700; padding: 4px 11px; border-radius: 99px; cursor: pointer; font-family: var(--font-base);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: all 0.2s ease;
+    }
+    .privacy-toggle-btn:hover { background: rgba(135, 109, 159, 0.36); border-color: #C5C3DF; }
+    .privacy-toggle-btn:active { transform: scale(0.94); }
+
+    .internal-body { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(229, 212, 200, 0.12); }
+    .internal-body.masked { display: none; }
+    .internal-metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .metric-tile { background: rgba(24, 22, 23, 0.62); border: 1px solid rgba(229, 212, 200, 0.14); border-radius: 12px; padding: 8px 9px; text-align: center; }
+    .metric-label { font-size: 10.5px; color: var(--c-oat); margin-bottom: 3px; }
+    .metric-val { font-size: 13px; font-weight: 800; font-family: var(--font-mono); color: var(--c-amber); }
+    .metric-val.peri { color: var(--c-periwinkle); }
+    .metric-val.ivory { color: var(--c-ivory); }
+    .internal-formula-line { margin-top: 8px; padding: 6px 10px; border-radius: 10px; background: rgba(24, 22, 23, 0.5); font-size: 11px; font-family: var(--font-mono); color: var(--c-sand); line-height: 1.45; word-break: break-all; }
 
     /* ============================================================
        4. 液態玻璃懸浮導航列（純圖示珠光球體）
@@ -595,10 +665,11 @@
 <body class="privacy-hidden">
 
 <div class="app-shell">
+  <!-- 頂部標題列 -->
   <header class="top-bar">
     <div class="brand-left">
       <div class="brand-title-row">
-        <div class="brand-icon-box"><img src="./icon.svg?v=7" alt="icon"></div>
+        <div class="brand-icon-box"><img src="./icon.svg?v=7" alt="icon" onerror="this.style.display='none'"></div>
         <h1 class="brand-title-text" id="brand-header-title">查價系統</h1>
       </div>
       <div class="cloud-status-row" id="cloud-status-row">
@@ -607,95 +678,65 @@
       </div>
     </div>
     <div style="position:relative;">
-      <button class="more-circle-btn" onclick="toggleMoreMenu(event)" aria-label="更多功能">
+      <button type="button" class="more-circle-btn" onclick="toggleMoreMenu(event)" aria-label="更多功能">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
         <span class="cart-dot-badge" id="cart-dot-badge">0</span>
       </button>
       <div class="more-popover" id="more-popover" onclick="event.stopPropagation()">
-        <button class="popover-item" onclick="closeMoreMenu(); openCartModal();"><span>📋 報價清單</span><span class="popover-pill" id="cart-count-badge">0</span></button>
-        <button class="popover-item" onclick="closeMoreMenu(); openSettingsModal();"><span>⚙️ 參數預設值</span></button>
-        <button class="popover-item" onclick="closeMoreMenu(); toggleTheme();"><span>🌓 切換深淺主題</span><span id="theme-icon" style="font-size:12px;">🌙</span></button>
-        <button class="popover-item" onclick="closeMoreMenu(); loadInitialData();"><span>🔄 重新同步雲端</span></button>
+        <button type="button" class="popover-item" onclick="closeMoreMenu(); openCartModal();"><span>📋 報價清單</span><span class="popover-pill" id="cart-count-badge">0</span></button>
+        <button type="button" class="popover-item" onclick="closeMoreMenu(); openSettingsModal();"><span>⚙️ 參數預設值</span></button>
+        <button type="button" class="popover-item" onclick="closeMoreMenu(); toggleTheme();"><span>🌓 切換深淺主題</span><span id="theme-icon" style="font-size:12px;">🌙</span></button>
+        <button type="button" class="popover-item" onclick="closeMoreMenu(); loadInitialData();"><span>🔄 重新同步雲端</span></button>
       </div>
     </div>
   </header>
 
-  <section class="hero-quote-card">
-    <div class="hero-top-tags">
-      <span class="status-emerald-pill">● 報價結果</span>
-      <span class="category-crimson-pill" id="category-badge">鋁支架報價</span>
-    </div>
-    <div class="hero-cat-title" id="result-display-name">尚未選擇品名</div>
-    <div class="hero-item-subtitle" id="result-sub-spec">建議牌價（未稅）</div>
-    <div class="hero-price-center"><span class="hero-currency">$</span><span class="hero-price-num" id="price-number">0</span></div>
-    <div class="hero-btn-grid">
-      <button class="hero-btn-copy" onclick="copyCurrentPrice()"><span>📋 複製報價</span></button>
-      <button class="hero-btn-cart" onclick="addItemToCart()"><span>＋ 加入清單</span></button>
-    </div>
-  </section>
-
-  <!-- 內部成本明細框（預設隱藏，無多餘提示文字） -->
-  <section class="internal-cost-card" aria-label="內部計算明細">
-    <div class="internal-header">
-      <div class="internal-title"><span>🔒 內部成本與用料明細</span></div>
-      <button type="button" class="privacy-toggle-btn" id="privacy-toggle-btn" onclick="togglePrivacyBox()">👁️‍🗨️ 顯示明細</button>
-    </div>
-    <div class="internal-body masked" id="internal-body">
-      <div class="internal-metrics-grid">
-        <div class="metric-tile"><div class="metric-label" id="m1-label">材料 / 加工</div><div class="metric-val" id="m1-val">$0 + $0</div></div>
-        <div class="metric-tile"><div class="metric-label" id="m2-label">原料單價</div><div class="metric-val peri" id="m2-val">$0 /kg</div></div>
-        <div class="metric-tile"><div class="metric-label" id="m3-label">合計用料</div><div class="metric-val ivory" id="m3-val">0 kg</div></div>
-      </div>
-      <div class="internal-formula-line" id="internal-formula-line">計算式：尚未選擇規格</div>
-    </div>
-  </section>
-
+  <!-- 1. 品名輸入與規格表單區（已提前至上方，品名欄位加強醒目色塊） -->
   <main>
     <!-- 1. 鋁支架 -->
     <div id="bracket-form" class="category-form">
       <div class="form-section-header">
         <div class="section-title-group"><span class="step-num-circle">1.</span><span class="section-heading-text">鋁支架計算</span></div>
-        <button class="mode-switch-pill" id="bracket-mode-btn" onclick="toggleInputMode('bracket')">切換手動</button>
+        <button type="button" class="mode-switch-pill" id="bracket-mode-btn" onclick="toggleInputMode('bracket')">切換手動</button>
       </div>
       <div class="grouped-card">
-        <div class="g-row" id="bracket-list-mode">
-          <div class="g-label-sm">產品名稱</div>
+        <div class="g-row name-highlight-row" id="bracket-list-mode">
+          <div class="name-highlight-label-row">
+            <span class="g-label-sm" style="margin-bottom:0; color:var(--active-accent); font-weight:700;">產品名稱（搜尋 / 選取）</span>
+            <span class="name-focus-badge">✦ 輸入品名</span>
+          </div>
           <div class="g-select-line">
-            <input type="text" id="bracket-name" class="g-seamless-input" placeholder="點擊選取或輸入關鍵字..." autocomplete="off" oninput="filterBracketList(false)" onfocus="this.select(); filterBracketList(true)" onclick="filterBracketList(true)">
+            <input type="text" id="bracket-name" class="g-seamless-input name-highlight-input" placeholder="點此輸入或選擇鋁支架品名..." autocomplete="off" oninput="filterBracketList(false)" onfocus="this.select(); filterBracketList(true)" onclick="filterBracketList(true)">
             <span class="chevron-right">›</span>
           </div>
           <div id="bracket-suggestions" class="suggestions-list"></div>
         </div>
-        <div class="g-row" id="bracket-manual-mode" style="display:none;">
-          <div class="g-label-sm">自訂產品名稱</div>
-          <div class="g-select-line"><input type="text" id="bracket-manual-name" class="g-seamless-input" placeholder="請輸入自訂品名..." oninput="calculateBracket()"></div>
+        <div class="g-row name-highlight-row" id="bracket-manual-mode" style="display:none;">
+          <div class="name-highlight-label-row">
+            <span class="g-label-sm" style="margin-bottom:0; color:var(--active-accent); font-weight:700;">自訂產品名稱</span>
+            <span class="name-focus-badge">✦ 手動輸入</span>
+          </div>
+          <div class="g-select-line"><input type="text" id="bracket-manual-name" class="g-seamless-input name-highlight-input" placeholder="請輸入自訂品名..." oninput="calculateBracket()"></div>
         </div>
-        <div class="g-row g-split-2">
+        <div class="g-row g-split-2 g-compact-fields">
           <div class="g-split-cell" onclick="document.getElementById('bracket-weight').focus()">
-            <div class="g-label-sm">米重 <i class="info-i">i</i></div>
+            <span class="g-label-sm">米重 <i class="info-i">i</i></span>
             <div class="g-val-unit-row"><input type="number" id="bracket-weight" step="0.001" inputmode="decimal" class="g-big-num-input" placeholder="0.000" oninput="calculateBracket()"><span class="g-unit-tag">kg/m</span></div>
           </div>
           <div class="g-split-cell" onclick="document.getElementById('bracket-length').focus()">
-            <div class="g-label-sm">長度 <i class="info-i">i</i></div>
+            <span class="g-label-sm">長度 <i class="info-i">i</i></span>
             <div class="g-val-unit-row"><input type="number" id="bracket-length" value="3000" inputmode="numeric" class="g-big-num-input" oninput="calculateBracket(); syncLenPills('bracket', this.value)"><span class="g-unit-tag">mm</span></div>
           </div>
         </div>
-        <div class="g-row g-chips-row">
-          <span class="g-chips-label">快速選擇 (mm)</span>
-          <div class="g-chips-group" id="bracket-len-pills">
-            <button type="button" class="len-pill" data-len="1000" onclick="setQuickLength('bracket', 1000)">1000</button>
-            <button type="button" class="len-pill" data-len="2000" onclick="setQuickLength('bracket', 2000)">2000</button>
-            <button type="button" class="len-pill active" data-len="3000" onclick="setQuickLength('bracket', 3000)">3000</button>
-            <button type="button" class="len-pill" data-len="3120" onclick="setQuickLength('bracket', 3120)">3120</button>
+        <div class="g-row g-inline-pair">
+          <div class="g-kv-row g-inline-kv" onclick="document.getElementById('bracket-cutting').focus()">
+            <span class="g-kv-title">切工</span>
+            <div class="g-kv-right"><span class="g-kv-prefix">$</span><input type="number" id="bracket-cutting" value="0" inputmode="decimal" class="g-kv-input" oninput="calculateBracket()"></div>
           </div>
-        </div>
-        <div class="g-row g-kv-row" onclick="document.getElementById('bracket-cutting').focus()">
-          <span class="g-kv-title">切工</span>
-          <div class="g-kv-right"><span class="g-kv-prefix">$</span><input type="number" id="bracket-cutting" value="0" inputmode="decimal" class="g-kv-input" oninput="calculateBracket()"><span class="chevron-right">›</span></div>
-        </div>
-        <div class="g-row g-kv-row" onclick="document.getElementById('bracket-drilling').focus()">
-          <span class="g-kv-title">打孔</span>
-          <div class="g-kv-right"><span class="g-kv-prefix">$</span><input type="number" id="bracket-drilling" value="0" inputmode="decimal" class="g-kv-input" oninput="calculateBracket()"><span class="chevron-right">›</span></div>
+          <div class="g-kv-row g-inline-kv" onclick="document.getElementById('bracket-drilling').focus()">
+            <span class="g-kv-title">打孔</span>
+            <div class="g-kv-right"><span class="g-kv-prefix">$</span><input type="number" id="bracket-drilling" value="0" inputmode="decimal" class="g-kv-input" oninput="calculateBracket()"></div>
+          </div>
         </div>
         <div class="g-row g-kv-row privacy-sensitive" onclick="toggleRawDrawer('bracket')">
           <span class="g-kv-title">原料單價 <i class="info-i">i</i></span>
@@ -716,46 +757,46 @@
     <div id="trunking-form" class="category-form" style="display:none;">
       <div class="form-section-header">
         <div class="section-title-group"><span class="step-num-circle">2.</span><span class="section-heading-text">線槽計算</span></div>
-        <button class="mode-switch-pill" id="trunking-mode-btn" onclick="toggleInputMode('trunking')">切換手動</button>
+        <button type="button" class="mode-switch-pill" id="trunking-mode-btn" onclick="toggleInputMode('trunking')">切換手動</button>
       </div>
       <div class="grouped-card">
-        <div class="g-row" id="trunking-list-mode">
-          <div class="g-label-sm">產品名稱</div>
+        <div class="g-row name-highlight-row" id="trunking-list-mode">
+          <div class="name-highlight-label-row">
+            <span class="g-label-sm" style="margin-bottom:0; color:var(--active-accent); font-weight:700;">產品名稱（搜尋 / 選取）</span>
+            <span class="name-focus-badge">✦ 輸入品名</span>
+          </div>
           <div class="g-select-line">
-            <input type="text" id="trunking-name" class="g-seamless-input" placeholder="點擊選取或輸入線槽品名..." autocomplete="off" oninput="filterTrunkingList(false)" onfocus="this.select(); filterTrunkingList(true)" onclick="filterTrunkingList(true)">
+            <input type="text" id="trunking-name" class="g-seamless-input name-highlight-input" placeholder="點此輸入或選擇線槽品名..." autocomplete="off" oninput="filterTrunkingList(false)" onfocus="this.select(); filterTrunkingList(true)" onclick="filterTrunkingList(true)">
             <span class="chevron-right">›</span>
           </div>
           <div id="trunking-suggestions" class="suggestions-list"></div>
         </div>
-        <div class="g-row" id="trunking-manual-mode" style="display:none;">
-          <div class="g-label-sm">自訂產品名稱</div>
-          <div class="g-select-line"><input type="text" id="trunking-manual-name" class="g-seamless-input" placeholder="請輸入線槽品名..." oninput="calculateTrunking()"></div>
+        <div class="g-row name-highlight-row" id="trunking-manual-mode" style="display:none;">
+          <div class="name-highlight-label-row">
+            <span class="g-label-sm" style="margin-bottom:0; color:var(--active-accent); font-weight:700;">自訂產品名稱</span>
+            <span class="name-focus-badge">✦ 手動輸入</span>
+          </div>
+          <div class="g-select-line"><input type="text" id="trunking-manual-name" class="g-seamless-input name-highlight-input" placeholder="請輸入線槽品名..." oninput="calculateTrunking()"></div>
         </div>
-        <div class="g-row g-split-2">
+        <div class="g-row g-split-2 g-compact-fields">
           <div class="g-split-cell" onclick="document.getElementById('trunking-weight').focus()">
-            <div class="g-label-sm">米重 <i class="info-i">i</i></div>
+            <span class="g-label-sm">米重 <i class="info-i">i</i></span>
             <div class="g-val-unit-row"><input type="number" id="trunking-weight" step="0.001" inputmode="decimal" class="g-big-num-input" placeholder="0.000" oninput="calculateTrunking()"><span class="g-unit-tag">kg/m</span></div>
           </div>
           <div class="g-split-cell" onclick="document.getElementById('trunking-length').focus()">
-            <div class="g-label-sm">長度 <i class="info-i">i</i></div>
+            <span class="g-label-sm">長度 <i class="info-i">i</i></span>
             <div class="g-val-unit-row"><input type="number" id="trunking-length" value="3000" inputmode="numeric" class="g-big-num-input" oninput="calculateTrunking(); syncLenPills('trunking', this.value)"><span class="g-unit-tag">mm</span></div>
           </div>
         </div>
-        <div class="g-row g-chips-row">
-          <span class="g-chips-label">快速選擇 (mm)</span>
-          <div class="g-chips-group" id="trunking-len-pills">
-            <button type="button" class="len-pill" data-len="1000" onclick="setQuickLength('trunking', 1000)">1000</button>
-            <button type="button" class="len-pill" data-len="2000" onclick="setQuickLength('trunking', 2000)">2000</button>
-            <button type="button" class="len-pill active" data-len="3000" onclick="setQuickLength('trunking', 3000)">3000</button>
+        <div class="g-row g-inline-pair">
+          <div class="g-kv-row g-inline-kv" onclick="document.getElementById('trunking-cutting').focus()">
+            <span class="g-kv-title">切工</span>
+            <div class="g-kv-right"><span class="g-kv-prefix">$</span><input type="number" id="trunking-cutting" value="0" inputmode="decimal" class="g-kv-input" oninput="calculateTrunking()"></div>
           </div>
-        </div>
-        <div class="g-row g-kv-row" onclick="document.getElementById('trunking-cutting').focus()">
-          <span class="g-kv-title">切工</span>
-          <div class="g-kv-right"><span class="g-kv-prefix">$</span><input type="number" id="trunking-cutting" value="0" inputmode="decimal" class="g-kv-input" oninput="calculateTrunking()"><span class="chevron-right">›</span></div>
-        </div>
-        <div class="g-row g-kv-row" onclick="document.getElementById('trunking-drilling').focus()">
-          <span class="g-kv-title">打孔</span>
-          <div class="g-kv-right"><span class="g-kv-prefix">$</span><input type="number" id="trunking-drilling" value="0" inputmode="decimal" class="g-kv-input" oninput="calculateTrunking()"><span class="chevron-right">›</span></div>
+          <div class="g-kv-row g-inline-kv" onclick="document.getElementById('trunking-drilling').focus()">
+            <span class="g-kv-title">打孔</span>
+            <div class="g-kv-right"><span class="g-kv-prefix">$</span><input type="number" id="trunking-drilling" value="0" inputmode="decimal" class="g-kv-input" oninput="calculateTrunking()"></div>
+          </div>
         </div>
         <div class="g-row g-kv-row privacy-sensitive" onclick="toggleRawDrawer('trunking')">
           <span class="g-kv-title">原料單價 <i class="info-i">i</i></span>
@@ -772,14 +813,20 @@
       </div>
     </div>
 
-    <!-- 3. 運費（置中） -->
+    <!-- 3. 運費 -->
     <div id="shipping-form" class="category-form" style="display:none;">
       <div class="form-section-header">
         <div class="section-title-group"><span class="step-num-circle">3.</span><span class="section-heading-text">運費路線計算</span></div>
       </div>
       <div class="grouped-card">
         <div class="g-row"><div class="g-label-sm">出發地 (A點)</div><input type="text" id="shipping-origin" class="g-seamless-input" value="台南市南區新義路19號"></div>
-        <div class="g-row"><div class="g-label-sm">送達目的地 (B點)</div><input type="text" id="shipping-destination" class="g-seamless-input" placeholder="輸入園區或客戶地址..." oninput="calculateShipping()"></div>
+        <div class="g-row name-highlight-row">
+          <div class="name-highlight-label-row">
+            <span class="g-label-sm" style="margin-bottom:0; color:var(--active-accent); font-weight:700;">送達目的地 (B點)</span>
+            <span class="name-focus-badge">✦ 輸入地點</span>
+          </div>
+          <input type="text" id="shipping-destination" class="g-seamless-input name-highlight-input" placeholder="點此輸入園區或客戶地址..." oninput="calculateShipping()">
+        </div>
         <div class="g-row"><button type="button" class="route-calc-btn" onclick="fetchDistance()" id="calc-dist-btn">自動規劃 Google Maps 里程</button></div>
         <div class="g-row g-split-2">
           <div class="g-split-cell" onclick="document.getElementById('shipping-km').focus()">
@@ -798,20 +845,26 @@
     <div id="plate-form" class="category-form" style="display:none;">
       <div class="form-section-header">
         <div class="section-title-group"><span class="step-num-circle">4.</span><span class="section-heading-text">鋁鈑用料計算</span></div>
-        <button class="mode-switch-pill" id="plate-mode-btn" onclick="toggleInputMode('plate')">切換手動</button>
+        <button type="button" class="mode-switch-pill" id="plate-mode-btn" onclick="toggleInputMode('plate')">切換手動</button>
       </div>
       <div class="grouped-card">
-        <div class="g-row" id="plate-list-mode">
-          <div class="g-label-sm">產品名稱</div>
+        <div class="g-row name-highlight-row" id="plate-list-mode">
+          <div class="name-highlight-label-row">
+            <span class="g-label-sm" style="margin-bottom:0; color:var(--active-accent); font-weight:700;">產品名稱（搜尋 / 選取）</span>
+            <span class="name-focus-badge">✦ 輸入品名</span>
+          </div>
           <div class="g-select-line">
-            <input type="text" id="plate-name" class="g-seamless-input" placeholder="選取鋁鈑規格..." autocomplete="off" oninput="filterPlateList(false)" onfocus="this.select(); filterPlateList(true)" onclick="filterPlateList(true)">
+            <input type="text" id="plate-name" class="g-seamless-input name-highlight-input" placeholder="點此輸入或選取鋁鈑規格..." autocomplete="off" oninput="filterPlateList(false)" onfocus="this.select(); filterPlateList(true)" onclick="filterPlateList(true)">
             <span class="chevron-right">›</span>
           </div>
           <div id="plate-suggestions" class="suggestions-list"></div>
         </div>
-        <div class="g-row" id="plate-manual-mode" style="display:none;">
-          <div class="g-label-sm">自訂產品名稱</div>
-          <div class="g-select-line"><input type="text" id="plate-manual-name" class="g-seamless-input" placeholder="自訂品名..." oninput="calculatePlateCostPerMM()"></div>
+        <div class="g-row name-highlight-row" id="plate-manual-mode" style="display:none;">
+          <div class="name-highlight-label-row">
+            <span class="g-label-sm" style="margin-bottom:0; color:var(--active-accent); font-weight:700;">自訂產品名稱</span>
+            <span class="name-focus-badge">✦ 手動輸入</span>
+          </div>
+          <div class="g-select-line"><input type="text" id="plate-manual-name" class="g-seamless-input name-highlight-input" placeholder="自訂品名..." oninput="calculatePlateCostPerMM()"></div>
         </div>
         <div class="g-row g-split-2">
           <div class="g-split-cell" onclick="document.getElementById('plate-length').focus()">
@@ -849,10 +902,13 @@
         <div class="section-title-group"><span class="step-num-circle">5.</span><span class="section-heading-text">五金標準件</span></div>
       </div>
       <div class="grouped-card">
-        <div class="g-row">
-          <div class="g-label-sm">品名 / 規格</div>
+        <div class="g-row name-highlight-row">
+          <div class="name-highlight-label-row">
+            <span class="g-label-sm" style="margin-bottom:0; color:var(--active-accent); font-weight:700;">品名 / 規格（搜尋 / 選取）</span>
+            <span class="name-focus-badge">✦ 輸入品名</span>
+          </div>
           <div class="g-select-line">
-            <input type="text" id="hardware-name" class="g-seamless-input" placeholder="搜尋螺絲、滑塊、角件..." autocomplete="off" oninput="filterHardwareList(false)" onfocus="this.select(); filterHardwareList(true)" onclick="filterHardwareList(true)">
+            <input type="text" id="hardware-name" class="g-seamless-input name-highlight-input" placeholder="點此搜尋螺絲、滑塊、角件..." autocomplete="off" oninput="filterHardwareList(false)" onfocus="this.select(); filterHardwareList(true)" onclick="filterHardwareList(true)">
             <span class="chevron-right">›</span>
           </div>
           <div id="hardware-suggestions" class="suggestions-list"></div>
@@ -873,8 +929,41 @@
     <div class="product-img-card" id="product-img-container">
       <img id="product-preview-img" src="" alt="產品圖紙" onclick="openImageModal(this.src)">
       <div style="flex:1;"><div style="font-size:13px; font-weight:700;">斷面規格圖紙</div><div style="font-size:11px; color:var(--text-secondary);">點擊縮圖放大檢視</div></div>
-      <button class="mode-switch-pill" onclick="openOriginalImage()">開原圖</button>
+      <button type="button" class="mode-switch-pill" onclick="openOriginalImage()">開原圖</button>
     </div>
+
+    <!-- 2. 報價結果主卡片與內部成本明細區（已移至表單下方） -->
+    <section class="quote-result-section" aria-label="報價結果">
+      <div class="hero-quote-card">
+        <div class="hero-top-tags">
+          <span class="status-emerald-pill">● 報價結果</span>
+          <span class="category-crimson-pill" id="category-badge">鋁支架報價</span>
+        </div>
+        <div class="hero-cat-title" id="result-display-name">尚未選擇品名</div>
+        <div class="hero-item-subtitle" id="result-sub-spec">建議牌價（未稅）</div>
+        <div class="hero-price-center"><span class="hero-currency">$</span><span class="hero-price-num" id="price-number">0</span></div>
+        <div class="hero-btn-grid">
+          <button type="button" class="hero-btn-copy" onclick="copyCurrentPrice()"><span>📋 複製報價</span></button>
+          <button type="button" class="hero-btn-cart" onclick="addItemToCart()"><span>＋ 加入清單</span></button>
+        </div>
+      </div>
+
+      <!-- 內部成本明細框（預設隱藏，無多餘提示文字） -->
+      <section class="internal-cost-card" aria-label="內部計算明細">
+        <div class="internal-header">
+          <div class="internal-title"><span>🔒 內部成本與用料明細</span></div>
+          <button type="button" class="privacy-toggle-btn" id="privacy-toggle-btn" onclick="togglePrivacyBox()">👁️‍🗨️ 顯示明細</button>
+        </div>
+        <div class="internal-body masked" id="internal-body">
+          <div class="internal-metrics-grid">
+            <div class="metric-tile"><div class="metric-label" id="m1-label">材料 / 加工</div><div class="metric-val" id="m1-val">$0 + $0</div></div>
+            <div class="metric-tile"><div class="metric-label" id="m2-label">原料單價</div><div class="metric-val peri" id="m2-val">$0 /kg</div></div>
+            <div class="metric-tile"><div class="metric-label" id="m3-label">合計用料</div><div class="metric-val ivory" id="m3-val">0 kg</div></div>
+          </div>
+          <div class="internal-formula-line" id="internal-formula-line">計算式：尚未選擇規格</div>
+        </div>
+      </section>
+    </section>
   </main>
 </div>
 
@@ -915,25 +1004,25 @@
 
 <div id="imageModal" class="modal-overlay" onclick="closeImageModal()" style="align-items:center; padding:16px;">
   <div class="modal-sheet" style="border-radius:26px; padding:14px;" onclick="event.stopPropagation()">
-    <div style="text-align:right; margin-bottom:6px;"><button class="modal-close" onclick="closeImageModal()">&times;</button></div>
-    <img id="modal-full-img" src="" style="width:100%; max-height:70vh; object-fit:contain; background:#fff; border-radius:14px;">
+    <div style="text-align:right; margin-bottom:6px;"><button type="button" class="modal-close" onclick="closeImageModal()">&times;</button></div>
+    <img id="modal-full-img" src="" alt="放大圖紙" style="width:100%; max-height:70vh; object-fit:contain; background:#fff; border-radius:14px;">
   </div>
 </div>
 
 <div id="cartModal" class="modal-overlay" onclick="closeCartModal()">
   <div class="modal-sheet" onclick="event.stopPropagation()">
-    <div class="modal-header"><span>📋 報價清單 (<span id="cart-modal-count">0</span>)</span><button class="modal-close" onclick="closeCartModal()">&times;</button></div>
+    <div class="modal-header"><span>📋 報價清單 (<span id="cart-modal-count">0</span>)</span><button type="button" class="modal-close" onclick="closeCartModal()">&times;</button></div>
     <div class="modal-body" id="cart-item-list"></div>
     <div class="modal-footer">
       <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:700;"><span>未稅：$<span id="cart-total-raw">0</span></span><span style="color:var(--c-amber)">含稅(5%)：$<span id="cart-total-tax">0</span></span></div>
-      <div style="display:flex; gap:10px;"><button class="danger-pill-btn" onclick="clearCart()">清空</button><button class="primary-pill-submit" style="flex:1;" onclick="copyFullCart()">📋 複製整份報價單</button></div>
+      <div style="display:flex; gap:10px;"><button type="button" class="danger-pill-btn" onclick="clearCart()">清空</button><button type="button" class="primary-pill-submit" style="flex:1;" onclick="copyFullCart()">📋 複製整份報價單</button></div>
     </div>
   </div>
 </div>
 
 <div id="settingsModal" class="modal-overlay" onclick="closeSettingsModal()">
   <div class="modal-sheet" onclick="event.stopPropagation()">
-    <div class="modal-header"><span>⚙️ 參數預設值 (雲端同步)</span><button class="modal-close" onclick="closeSettingsModal()">&times;</button></div>
+    <div class="modal-header"><span>⚙️ 參數預設值 (雲端同步)</span><button type="button" class="modal-close" onclick="closeSettingsModal()">&times;</button></div>
     <div class="modal-body">
       <div style="margin-bottom:16px;">
         <div style="font-weight:700; color:#E3ACB3; margin-bottom:8px;">1. 鋁支架</div>
@@ -980,7 +1069,7 @@
       </div>
     </div>
     <div class="modal-footer">
-      <div style="display:flex; gap:10px;"><button class="danger-pill-btn" onclick="restoreDefaultSettings()">↺ 恢復預設</button><button class="primary-pill-submit" style="flex:1;" onclick="saveSettings()" id="save-setting-btn">💾 儲存並同步</button></div>
+      <div style="display:flex; gap:10px;"><button type="button" class="danger-pill-btn" onclick="restoreDefaultSettings()">↺ 恢復預設</button><button type="button" class="primary-pill-submit" style="flex:1;" onclick="saveSettings()" id="save-setting-btn">💾 儲存並同步</button></div>
     </div>
   </div>
 </div>
@@ -1356,7 +1445,7 @@
     let rawTotal = 0;
     listEl.innerHTML = cartItems.map((item, idx) => {
       rawTotal += item.price * item.qty;
-      return `<div class="cart-item"><div class="cart-item-top"><div style="font-weight:700; font-size:13px;">${idx + 1}. ${item.name}</div><button class="danger-pill-btn" style="padding:2px 10px;" onclick="removeCartItem(${item.id})">&times;</button></div><div class="cart-item-bottom"><span style="font-size:12px; color:var(--c-oat);">單價 $${item.price}</span><div style="display:flex; align-items:center; gap:8px;"><input type="number" min="1" value="${item.qty}" inputmode="numeric" style="width:58px; height:32px; text-align:center; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:rgba(0,0,0,0.3); color:#EFE0CC;" onchange="updateCartItemQty(${item.id}, this.value)"><span style="font-weight:700; min-width:64px; text-align:right; color:#F1D49D;">$${(item.price * item.qty).toLocaleString()}</span></div></div></div>`;
+      return `<div class="cart-item"><div class="cart-item-top"><div style="font-weight:700; font-size:13px;">${idx + 1}. ${item.name}</div><button type="button" class="danger-pill-btn" style="padding:2px 10px;" onclick="removeCartItem(${item.id})">&times;</button></div><div class="cart-item-bottom"><span style="font-size:12px; color:var(--c-oat);">單價 $${item.price}</span><div style="display:flex; align-items:center; gap:8px;"><input type="number" min="1" value="${item.qty}" inputmode="numeric" style="width:58px; height:32px; text-align:center; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:rgba(0,0,0,0.3); color:#EFE0CC;" onchange="updateCartItemQty(${item.id}, this.value)"><span style="font-weight:700; min-width:64px; text-align:right; color:#F1D49D;">$${(item.price * item.qty).toLocaleString()}</span></div></div></div>`;
     }).join('');
     const tax = Math.round(rawTotal * 0.05);
     document.getElementById('cart-total-raw').innerText = rawTotal.toLocaleString();
@@ -1364,7 +1453,7 @@
   }
   function updateCartItemQty(id, qty) { const i = cartItems.find(x => x.id === id); if (i) { i.qty = Math.max(1, parseInt(qty) || 1); updateCartUI(); } }
   function removeCartItem(id) { cartItems = cartItems.filter(x => x.id !== id); updateCartUI(); }
-  function clearCart() { if (confirm('確定清空清單？')) { cartItems = []; updateCartUI(); } }
+  function clearCart() { cartItems = []; updateCartUI(); showToast('🗑️ 已清空報價清單'); }
   function copyFullCart() {
     if (!cartItems.length) return showToast('清單為空');
     let rawTotal = 0, text = `【採購報價清單】\n日期：${new Date().toLocaleDateString('zh-TW')}\n------------------------\n`;
@@ -1395,7 +1484,7 @@
     document.getElementById('set_custom_title').value = (userConfig.branding && userConfig.branding.title) || "查價系統";
   }
   function closeSettingsModal() { document.getElementById('settingsModal').style.display = 'none'; }
-  function restoreDefaultSettings() { if (confirm('確定恢復原廠預設值？')) { userConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG)); openSettingsModal(); } }
+  function restoreDefaultSettings() { userConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG)); openSettingsModal(); showToast('↺ 已恢復原廠預設值'); }
 
   async function saveSettings() {
     userConfig.bracket = { raw: parseFloat(document.getElementById('set_bracket_raw').value)||0, process: parseFloat(document.getElementById('set_bracket_process').value)||0, anodize: parseFloat(document.getElementById('set_bracket_anodize').value)||0, coeff: parseFloat(document.getElementById('set_bracket_coeff').value)||1, cutting: parseFloat(document.getElementById('set_bracket_cutting').value)||0, drilling: parseFloat(document.getElementById('set_bracket_drilling').value)||0 };
@@ -1449,9 +1538,10 @@
     badge.innerText = '雲端同步中...';
     try {
       const c = JSON.parse(localStorage.getItem('price_calc_config') || 'null');
-      if (c) userConfig = { bracket: { ...DEFAULT_CONFIG.bracket, ...c.bracket }, trunking: { ...DEFAULT_CONFIG.trunking, ...c.trunking }, plate: { ...DEFAULT_CONFIG.plate, ...c.plate } };
+      if (c) userConfig = { bracket: { ...DEFAULT_CONFIG.bracket, ...c.bracket }, trunking: { ...DEFAULT_CONFIG.trunking, ...c.trunking }, plate: { ...DEFAULT_CONFIG.plate, ...c.plate }, branding: { ...DEFAULT_CONFIG.branding, ...(c.branding || {}) } };
       const db = JSON.parse(localStorage.getItem('price_calc_db') || 'null');
       if (db) { bracketDB = db.bracket || []; trunkingDB = db.trunking || []; plateTrunkingDB = db.plate || []; hardwareDB = db.hardware || []; }
+      applyCustomBranding();
       applySettingsToInputs(); if (bracketDB.length) selectBracket(bracketDB[0].name);
     } catch (e) {}
 
@@ -1470,6 +1560,7 @@
       localStorage.setItem('price_calc_db', JSON.stringify({ bracket: bracketDB, trunking: trunkingDB, plate: plateTrunkingDB, hardware: hardwareDB }));
       statusRow.classList.remove('offline');
       badge.innerText = `雲端已同步 (${bracketDB.length + trunkingDB.length + plateTrunkingDB.length + hardwareDB.length}筆)`;
+      applyCustomBranding();
       applySettingsToInputs(); if (bracketDB.length) selectBracket(bracketDB[0].name);
     } catch (e) {
       statusRow.classList.add('offline');
