@@ -1,17 +1,16 @@
 {
-  "name": "五金材料查價系統",
-  "short_name": "五金查價",
-  "start_url": "./index.html?v=7",
-  "display": "standalone",
-  "background_color": "#181617",
-  "theme_color": "#172937",
-  "orientation": "portrait",
-  "icons": [
-    {
-      "src": "./icon.svg?v=7",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
+"name": "查價系統",
+"short_name": "查價系統",
+"start_url": "./index.html",
+"display": "standalone",
+"background_color": "#15191c",
+"theme_color": "#334057",
+"icons": [
+{
+"src": "./icon.png?v=8",
+"sizes": "512x512",
+"type": "image/png",
+"purpose": "any maskable"
+}
+]
 }
