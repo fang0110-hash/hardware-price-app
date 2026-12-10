@@ -121,7 +121,7 @@
       background-attachment: fixed;
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: calc(96px + var(--safe-bottom));
+      padding-bottom: calc(32px + var(--safe-bottom));
       -webkit-font-smoothing: antialiased;
     }
 
@@ -133,7 +133,7 @@
     /* ============================================================
        1. 頂部標題列與玻璃選單
        ============================================================ */
-    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; position: relative; z-index: 60; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; position: relative; z-index: 95; }
     .brand-left { display: flex; flex-direction: column; gap: 4px; }
     .brand-title-row { display: flex; align-items: center; gap: 10px; }
     .brand-icon-box { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; }
@@ -216,12 +216,15 @@
     .danger-pill-btn:hover { background: #8C3D51; border-color: #F3DBDF; color: #ffffff; }
     .danger-pill-btn:active { transform: scale(0.94); }
 
-    .grouped-card { background: var(--surface-card); border: 1px solid var(--border-card); border-radius: 22px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22); overflow: visible; margin-bottom: 14px; }
+    /* 確保表單與下拉選單永遠疊在報價結果卡片上方 */
+    .category-form { position: relative; z-index: 40; }
+    .grouped-card { position: relative; z-index: 35; background: var(--surface-card); border: 1px solid var(--border-card); border-radius: 22px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22); overflow: visible; margin-bottom: 14px; }
     .g-row { position: relative; padding: 13px 16px; border-bottom: 1px solid var(--border-hairline); }
     .g-row:last-child { border-bottom: none; }
 
-    /* 醒目品名輸入區塊樣式：讓使用者一眼就看到要輸入品名的地方 */
+    /* 醒目品名輸入區塊樣式：提高 z-index 讓下拉選單不被任何卡片蓋住 */
     .g-row.name-highlight-row {
+      z-index: 50;
       background: var(--name-highlight-bg);
       border: 1.5px solid var(--name-highlight-border);
       border-radius: 18px;
@@ -269,55 +272,18 @@
     .name-highlight-row .chevron-right { color: var(--active-accent); font-size: 18px; font-weight: 800; }
 
     .g-split-2 { display: grid; grid-template-columns: 1fr 1fr; padding: 0; }
-    .g-split-cell { padding: 12px 16px; }
+    .g-split-cell { padding: 9px 14px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .g-split-cell:first-child { border-right: 1px solid var(--border-hairline); }
-    /* 鋁支架／線槽：米重與長度標籤、輸入值緊湊並排 */
-    .g-compact-fields .g-split-cell { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 10px 12px; }
-    .g-compact-fields .g-label-sm { margin: 0; white-space: nowrap; flex-shrink: 0; }
-    .g-compact-fields .g-val-unit-row { flex: 1; min-width: 0; margin: 0; gap: 4px; }
-    .g-compact-fields .g-big-num-input { font-size: 18px; }
-    /* 切工與打孔改為同一列雙欄 */
-    .g-inline-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0; }
-    .g-inline-pair .g-inline-kv { min-width: 0; padding: 11px 12px; cursor: pointer; }
-    .g-inline-pair .g-inline-kv:first-child { border-right: 1px solid var(--border-hairline); }
-    .g-inline-pair .g-kv-title { font-size: 13px; }
-    .g-inline-pair .g-kv-right { gap: 4px; min-width: 0; }
-    .g-inline-pair .g-kv-input { width: 100%; min-width: 0; }
-    .g-val-unit-row { display: flex; align-items: baseline; gap: 6px; margin-top: 2px; }
-    .g-big-num-input { width: 100%; min-width: 0; background: transparent; border: none; color: var(--text-main); font-size: 20px; font-weight: 700; font-family: var(--font-base); outline: none; font-variant-numeric: tabular-nums; }
-    .g-unit-tag { font-size: 13px; color: var(--text-secondary); flex-shrink: 0; }
+    .g-split-cell .g-label-sm { margin-bottom: 0; white-space: nowrap; flex-shrink: 0; }
+    .g-val-unit-row { display: flex; align-items: baseline; justify-content: flex-end; gap: 4px; flex: 1; min-width: 0; }
+    .g-big-num-input { width: 100%; min-width: 0; text-align: right; background: transparent; border: none; color: var(--text-main); font-size: 16px; font-weight: 700; font-family: var(--font-base); outline: none; font-variant-numeric: tabular-nums; }
+    .g-unit-tag { font-size: 11.5px; color: var(--text-secondary); flex-shrink: 0; }
 
-    /* 快速長度選擇膠囊按鈕 */
-    .g-chips-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 11px 14px; }
-    .g-chips-label { font-size: 12px; color: var(--text-secondary); white-space: nowrap; flex-shrink: 0; }
-    .g-chips-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-    .len-pill {
-      height: 30px; padding: 0 11px; border-radius: 999px;
-      background: var(--btn-pill-bg);
-      border: var(--btn-pill-border);
-      color: var(--text-secondary);
-      font-size: 12px; font-weight: 700; font-family: var(--font-base); cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .len-pill:hover { border-color: rgba(241, 212, 157, 0.52); color: var(--text-main); }
-    .len-pill:active { transform: scale(0.92); }
-    .len-pill.active {
-      background: linear-gradient(135deg, rgba(241, 212, 157, 0.28) 0%, rgba(231, 194, 179, 0.16) 100%);
-      border-color: #F1D49D;
-      color: var(--active-accent);
-      box-shadow: 0 2px 10px rgba(241, 212, 157, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-    }
-    [data-theme="light"] .len-pill.active {
-      background: var(--btn-primary-grad);
-      color: #212B2C;
-      border-color: #9C8B54;
-    }
-
-    .g-kv-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 16px; cursor: pointer; }
-    .g-kv-title { font-size: 14px; font-weight: 500; color: var(--text-main); display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .g-kv-right { display: flex; align-items: center; gap: 6px; flex: 1; justify-content: flex-end; }
-    .g-kv-prefix { font-size: 16px; font-weight: 700; color: var(--text-main); }
-    .g-kv-input { width: 84px; text-align: right; background: transparent; border: none; color: var(--text-main); font-size: 17px; font-weight: 700; font-family: var(--font-base); outline: none; font-variant-numeric: tabular-nums; }
+    .g-kv-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; cursor: pointer; }
+    .g-kv-title { font-size: 13px; font-weight: 500; color: var(--text-main); display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .g-kv-right { display: flex; align-items: center; gap: 4px; flex: 1; justify-content: flex-end; }
+    .g-kv-prefix { font-size: 13.5px; font-weight: 700; color: var(--text-secondary); }
+    .g-kv-input { width: 64px; text-align: right; background: transparent; border: none; color: var(--text-main); font-size: 16px; font-weight: 700; font-family: var(--font-base); outline: none; font-variant-numeric: tabular-nums; }
 
     .raw-drawer { display: none; padding: 12px 16px 14px; background: rgba(24, 22, 23, 0.25); border-top: 1px solid var(--border-hairline); border-radius: 0 0 22px 22px; }
     .raw-drawer.open { display: block; }
@@ -328,9 +294,9 @@
 
     .suggestions-list {
       position: absolute; top: calc(100% + 6px); left: 0; right: 0;
-      background: var(--glass-dock-bg); backdrop-filter: var(--glass-dock-blur); -webkit-backdrop-filter: var(--glass-dock-blur);
-      border: var(--glass-dock-border); box-shadow: var(--glass-dock-shadow); border-radius: 24px;
-      max-height: 250px; overflow-y: auto; z-index: 85; display: none; padding: 4px 0;
+      background: rgba(24, 31, 33, 0.98); backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px);
+      border: 1.5px solid rgba(241, 212, 157, 0.38); box-shadow: 0 22px 48px rgba(0, 0, 0, 0.85); border-radius: 22px;
+      max-height: 260px; overflow-y: auto; z-index: 999; display: none; padding: 4px 0;
     }
     .suggestions-list div { padding: 13px 16px; font-size: 14px; color: var(--c-ivory); border-bottom: 1px solid rgba(255, 255, 255, 0.08); display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; }
     .suggestions-list div:last-child { border-bottom: none; }
@@ -354,9 +320,9 @@
     .route-calc-btn:active { transform: scale(0.96); }
 
     /* ============================================================
-       3. 報價結果主卡片與雙行動按鈕（位於表單下方）
+       3. 報價結果主卡片與雙行動按鈕（位於表單下方，降低層級避免遮擋選單）
        ============================================================ */
-    .quote-result-section { margin-top: 6px; }
+    .quote-result-section { position: relative; z-index: 1; margin-top: 6px; }
     .hero-quote-card {
       position: relative; border-radius: 26px; padding: 18px 20px;
       background: linear-gradient(150deg, #334057 0%, #483A50 52%, #212B2C 100%);
@@ -433,21 +399,25 @@
     .internal-formula-line { margin-top: 8px; padding: 6px 10px; border-radius: 10px; background: rgba(24, 22, 23, 0.5); font-size: 11px; font-family: var(--font-mono); color: var(--c-sand); line-height: 1.45; word-break: break-all; }
 
     /* ============================================================
-       4. 液態玻璃懸浮導航列（純圖示珠光球體）
+       4. 液態玻璃懸浮導航列（已移至上方標題列下方並縮小尺寸）
        ============================================================ */
-    .floating-glass-dock {
-      position: fixed;
-      bottom: calc(16px + var(--safe-bottom));
-      left: 50%;
-      transform: translateX(-50%);
+    .top-dock-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+      position: relative;
       z-index: 75;
+    }
+
+    .floating-glass-dock {
+      position: relative;
       background: var(--glass-dock-bg);
       backdrop-filter: var(--glass-dock-blur);
       -webkit-backdrop-filter: var(--glass-dock-blur);
       border: var(--glass-dock-border);
       box-shadow: var(--glass-dock-shadow);
       border-radius: 999px;
-      padding: 8px 15px 10px;
+      padding: 6px 12px 7px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -486,16 +456,16 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      padding-bottom: 8px;
+      gap: 9px;
+      padding-bottom: 6px;
     }
 
     .dock-sliding-indicator {
       position: absolute;
       bottom: 0;
       left: 0;
-      width: 18px;
-      height: 3.5px;
+      width: 14px;
+      height: 3px;
       border-radius: 99px;
       background: linear-gradient(90deg, var(--dock-neon), #ffffff, var(--dock-neon));
       box-shadow: 0 0 12px var(--dock-neon-glow), 0 0 5px #ffffff;
@@ -533,9 +503,9 @@
 
     .round-nav-btn {
       position: relative;
-      width: 46px;
-      height: 46px;
-      flex: 0 0 46px;
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
       border-radius: 50%;
       border: 1.5px solid rgba(255, 255, 255, 0.45);
       color: var(--c-graphite);
@@ -547,9 +517,9 @@
       user-select: none;
       opacity: 0.90;
       box-shadow:
-        0 5px 12px rgba(0, 0, 0, 0.38),
-        inset 0 2px 3px rgba(255, 255, 255, 0.88),
-        inset 0 -3px 6px rgba(24, 22, 23, 0.26);
+        0 4px 10px rgba(0, 0, 0, 0.38),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.88),
+        inset 0 -2px 5px rgba(24, 22, 23, 0.26);
       transition:
         transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
         filter 0.25s ease,
@@ -561,10 +531,10 @@
     .round-nav-btn::after {
       content: "";
       position: absolute;
-      top: 3px;
-      left: 8px;
-      right: 8px;
-      height: 14px;
+      top: 2px;
+      left: 6px;
+      right: 6px;
+      height: 11px;
       border-radius: 50%;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.0) 100%);
       pointer-events: none;
@@ -572,16 +542,16 @@
     }
 
     @media (max-width: 340px) {
-      .floating-glass-dock { padding: 7px 11px 9px; }
-      .dock-spheres-row { gap: 9px; }
-      .round-nav-btn { width: 42px; height: 42px; flex: 0 0 42px; }
+      .floating-glass-dock { padding: 5px 10px 6px; }
+      .dock-spheres-row { gap: 7px; }
+      .round-nav-btn { width: 33px; height: 33px; flex: 0 0 33px; }
     }
 
     @media (min-width: 640px) {
-      .floating-glass-dock { padding: 9px 18px 11px; }
-      .dock-spheres-row { gap: 14px; padding-bottom: 9px; }
-      .dock-sliding-indicator { width: 22px; }
-      .round-nav-btn { width: 52px; height: 52px; flex: 0 0 52px; }
+      .floating-glass-dock { padding: 7px 14px 8px; }
+      .dock-spheres-row { gap: 11px; padding-bottom: 7px; }
+      .dock-sliding-indicator { width: 16px; }
+      .round-nav-btn { width: 40px; height: 40px; flex: 0 0 40px; }
     }
 
     .orb-surface-clip { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; pointer-events: none; }
@@ -597,22 +567,22 @@
       box-shadow: 0 0 20px var(--orb-ripple-color); pointer-events: none; animation: neonRippleWave 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .orb-svg {
-      position: relative; z-index: 2; width: 20px; height: 20px; stroke: var(--c-graphite); flex-shrink: 0;
+      position: relative; z-index: 2; width: 16px; height: 16px; stroke: var(--c-graphite); flex-shrink: 0;
       filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.55));
       transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    @media (min-width: 640px) { .orb-svg { width: 23px; height: 23px; } }
+    @media (min-width: 640px) { .orb-svg { width: 18px; height: 18px; } }
 
     .orb-tooltip {
-      position: absolute; bottom: calc(100% + 14px); left: 50%; transform: translateX(-50%) translateY(6px) scale(0.95);
-      background: rgba(33, 43, 44, 0.94); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      position: absolute; top: calc(100% + 12px); left: 50%; transform: translateX(-50%) translateY(-6px) scale(0.95);
+      background: rgba(33, 43, 44, 0.96); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(243, 219, 223, 0.22); box-shadow: 0 12px 28px rgba(0,0,0,0.52);
       color: var(--c-ivory); font-size: 11.5px; font-weight: 700; padding: 6px 13px; border-radius: 999px;
       white-space: nowrap; pointer-events: none; opacity: 0; z-index: 95; transition: opacity 0.2s ease, transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .orb-tooltip::after { content: ""; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border-width: 5px; border-style: solid; border-color: rgba(33, 43, 44, 0.94) transparent transparent transparent; }
+    .orb-tooltip::after { content: ""; position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); border-width: 5px; border-style: solid; border-color: transparent transparent rgba(33, 43, 44, 0.96) transparent; }
     @media (hover: hover) {
-      .round-nav-btn:hover { opacity: 1; transform: translateY(-5px) scale(1.06); filter: brightness(1.05); }
+      .round-nav-btn:hover { opacity: 1; transform: translateY(-4px) scale(1.06); filter: brightness(1.05); }
       .round-nav-btn:hover .orb-tooltip { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
     }
 
@@ -691,7 +661,42 @@
     </div>
   </header>
 
-  <!-- 1. 品名輸入與規格表單區（已提前至上方，品名欄位加強醒目色塊） -->
+  <!-- 純圖示珠光球體導航（已移至上方標題列下方） -->
+  <div class="top-dock-wrapper">
+    <nav class="floating-glass-dock" id="floating-glass-dock" aria-label="功能分類導覽">
+      <div class="dock-top-neon" id="dock-top-neon"></div>
+      <div class="dock-spheres-row" id="dock-spheres-row">
+        <button type="button" class="round-nav-btn active" data-tab="bracket" data-key="1" aria-label="鋁支架" onclick="handleSphereClick('bracket', this)">
+          <span class="orb-tooltip">支架</span>
+          <span class="orb-surface-clip"><span class="orb-cursor-glint"></span></span>
+          <svg class="orb-svg" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v14a2 2 0 0 0 2 2h13v-4H9V4H5z"/><path d="M9 11l5 5"/><circle cx="7" cy="7.5" r="0.8" fill="currentColor" stroke="none"/><circle cx="16.5" cy="18" r="0.8" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button type="button" class="round-nav-btn" data-tab="trunking" data-key="2" aria-label="線槽" onclick="handleSphereClick('trunking', this)">
+          <span class="orb-tooltip">線槽</span>
+          <span class="orb-surface-clip"><span class="orb-cursor-glint"></span></span>
+          <svg class="orb-svg" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l6-4v9l8-5V5l2 1.3V15l-10 6-6-3.8V9z"/><path d="M10 14l10-6"/><path d="M4 9l6 3.8"/></svg>
+        </button>
+        <button type="button" class="round-nav-btn" data-tab="shipping" data-key="3" aria-label="運費" onclick="handleSphereClick('shipping', this)">
+          <span class="orb-tooltip">運費</span>
+          <span class="orb-surface-clip"><span class="orb-cursor-glint"></span></span>
+          <svg class="orb-svg" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2z"/><path d="M14 9h4.5l3.5 3.5V16h-8V9z"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg>
+        </button>
+        <button type="button" class="round-nav-btn" data-tab="plate" data-key="4" aria-label="鋁鈑" onclick="handleSphereClick('plate', this)">
+          <span class="orb-tooltip">鋁鈑</span>
+          <span class="orb-surface-clip"><span class="orb-cursor-glint"></span></span>
+          <svg class="orb-svg" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="6.5" cy="7.5" r="0.8" fill="currentColor" stroke="none"/><circle cx="17.5" cy="7.5" r="0.8" fill="currentColor" stroke="none"/><circle cx="6.5" cy="16.5" r="0.8" fill="currentColor" stroke="none"/><circle cx="17.5" cy="16.5" r="0.8" fill="currentColor" stroke="none"/><path d="M9.5 15l5-6"/><path d="M13 15.5l2.5-3"/></svg>
+        </button>
+        <button type="button" class="round-nav-btn" data-tab="hardware" data-key="5" aria-label="五金" onclick="handleSphereClick('hardware', this)">
+          <span class="orb-tooltip">五金</span>
+          <span class="orb-surface-clip"><span class="orb-cursor-glint"></span></span>
+          <svg class="orb-svg" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5"/><circle cx="12" cy="12" r="3.6"/></svg>
+        </button>
+        <div class="dock-sliding-indicator" id="dock-sliding-indicator"></div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- 1. 品名輸入與規格表單區 -->
   <main>
     <!-- 1. 鋁支架 -->
     <div id="bracket-form" class="category-form">
@@ -718,24 +723,24 @@
           </div>
           <div class="g-select-line"><input type="text" id="bracket-manual-name" class="g-seamless-input name-highlight-input" placeholder="請輸入自訂品名..." oninput="calculateBracket()"></div>
         </div>
-        <div class="g-row g-split-2 g-compact-fields">
+        <div class="g-row g-split-2">
           <div class="g-split-cell" onclick="document.getElementById('bracket-weight').focus()">
-            <span class="g-label-sm">米重 <i class="info-i">i</i></span>
+            <div class="g-label-sm">米重</div>
             <div class="g-val-unit-row"><input type="number" id="bracket-weight" step="0.001" inputmode="decimal" class="g-big-num-input" placeholder="0.000" oninput="calculateBracket()"><span class="g-unit-tag">kg/m</span></div>
           </div>
           <div class="g-split-cell" onclick="document.getElementById('bracket-length').focus()">
-            <span class="g-label-sm">長度 <i class="info-i">i</i></span>
-            <div class="g-val-unit-row"><input type="number" id="bracket-length" value="3000" inputmode="numeric" class="g-big-num-input" oninput="calculateBracket(); syncLenPills('bracket', this.value)"><span class="g-unit-tag">mm</span></div>
+            <div class="g-label-sm">長度</div>
+            <div class="g-val-unit-row"><input type="number" id="bracket-length" value="3000" inputmode="numeric" class="g-big-num-input" oninput="calculateBracket()"><span class="g-unit-tag">mm</span></div>
           </div>
         </div>
-        <div class="g-row g-inline-pair">
-          <div class="g-kv-row g-inline-kv" onclick="document.getElementById('bracket-cutting').focus()">
-            <span class="g-kv-title">切工</span>
-            <div class="g-kv-right"><span class="g-kv-prefix">$</span><input type="number" id="bracket-cutting" value="0" inputmode="decimal" class="g-kv-input" oninput="calculateBracket()"></div>
+        <div class="g-row g-split-2">
+          <div class="g-split-cell" onclick="document.getElementById('bracket-cutting').focus()">
+            <div class="g-label-sm">切工</div>
+            <div class="g-val-unit-row"><span class="g-kv-prefix">$</span><input type="number" id="bracket-cutting" value="0" inputmode="decimal" class="g-big-num-input" oninput="calculateBracket()"></div>
           </div>
-          <div class="g-kv-row g-inline-kv" onclick="document.getElementById('bracket-drilling').focus()">
-            <span class="g-kv-title">打孔</span>
-            <div class="g-kv-right"><span class="g-kv-prefix">$</span><input type="number" id="bracket-drilling" value="0" inputmode="decimal" class="g-kv-input" oninput="calculateBracket()"></div>
+          <div class="g-split-cell" onclick="document.getElementById('bracket-drilling').focus()">
+            <div class="g-label-sm">打孔</div>
+            <div class="g-val-unit-row"><span class="g-kv-prefix">$</span><input type="number" id="bracket-drilling" value="0" inputmode="decimal" class="g-big-num-input" oninput="calculateBracket()"></div>
           </div>
         </div>
         <div class="g-row g-kv-row privacy-sensitive" onclick="toggleRawDrawer('bracket')">
@@ -778,24 +783,24 @@
           </div>
           <div class="g-select-line"><input type="text" id="trunking-manual-name" class="g-seamless-input name-highlight-input" placeholder="請輸入線槽品名..." oninput="calculateTrunking()"></div>
         </div>
-        <div class="g-row g-split-2 g-compact-fields">
+        <div class="g-row g-split-2">
           <div class="g-split-cell" onclick="document.getElementById('trunking-weight').focus()">
-            <span class="g-label-sm">米重 <i class="info-i">i</i></span>
+            <div class="g-label-sm">米重</div>
             <div class="g-val-unit-row"><input type="number" id="trunking-weight" step="0.001" inputmode="decimal" class="g-big-num-input" placeholder="0.000" oninput="calculateTrunking()"><span class="g-unit-tag">kg/m</span></div>
           </div>
           <div class="g-split-cell" onclick="document.getElementById('trunking-length').focus()">
-            <span class="g-label-sm">長度 <i class="info-i">i</i></span>
-            <div class="g-val-unit-row"><input type="number" id="trunking-length" value="3000" inputmode="numeric" class="g-big-num-input" oninput="calculateTrunking(); syncLenPills('trunking', this.value)"><span class="g-unit-tag">mm</span></div>
+            <div class="g-label-sm">長度</div>
+            <div class="g-val-unit-row"><input type="number" id="trunking-length" value="3000" inputmode="numeric" class="g-big-num-input" oninput="calculateTrunking()"><span class="g-unit-tag">mm</span></div>
           </div>
         </div>
-        <div class="g-row g-inline-pair">
-          <div class="g-kv-row g-inline-kv" onclick="document.getElementById('trunking-cutting').focus()">
-            <span class="g-kv-title">切工</span>
-            <div class="g-kv-right"><span class="g-kv-prefix">$</span><input type="number" id="trunking-cutting" value="0" inputmode="decimal" class="g-kv-input" oninput="calculateTrunking()"></div>
+        <div class="g-row g-split-2">
+          <div class="g-split-cell" onclick="document.getElementById('trunking-cutting').focus()">
+            <div class="g-label-sm">切工</div>
+            <div class="g-val-unit-row"><span class="g-kv-prefix">$</span><input type="number" id="trunking-cutting" value="0" inputmode="decimal" class="g-big-num-input" oninput="calculateTrunking()"></div>
           </div>
-          <div class="g-kv-row g-inline-kv" onclick="document.getElementById('trunking-drilling').focus()">
-            <span class="g-kv-title">打孔</span>
-            <div class="g-kv-right"><span class="g-kv-prefix">$</span><input type="number" id="trunking-drilling" value="0" inputmode="decimal" class="g-kv-input" oninput="calculateTrunking()"></div>
+          <div class="g-split-cell" onclick="document.getElementById('trunking-drilling').focus()">
+            <div class="g-label-sm">打孔</div>
+            <div class="g-val-unit-row"><span class="g-kv-prefix">$</span><input type="number" id="trunking-drilling" value="0" inputmode="decimal" class="g-big-num-input" oninput="calculateTrunking()"></div>
           </div>
         </div>
         <div class="g-row g-kv-row privacy-sensitive" onclick="toggleRawDrawer('trunking')">
@@ -819,13 +824,13 @@
         <div class="section-title-group"><span class="step-num-circle">3.</span><span class="section-heading-text">運費路線計算</span></div>
       </div>
       <div class="grouped-card">
-        <div class="g-row"><div class="g-label-sm">出發地 (A點)</div><input type="text" id="shipping-origin" class="g-seamless-input" value="台南市南區新義路19號"></div>
+        <div class="g-row"><div class="g-label-sm">出發地 (A點)</div><input type="text" id="shipping-origin" class="g-seamless-input" value="台南市南區新義路19號" onkeydown="handleShippingEnter(event)"></div>
         <div class="g-row name-highlight-row">
           <div class="name-highlight-label-row">
             <span class="g-label-sm" style="margin-bottom:0; color:var(--active-accent); font-weight:700;">送達目的地 (B點)</span>
-            <span class="name-focus-badge">✦ 輸入地點</span>
+            <span class="name-focus-badge">✦ 輸入地點（按 Enter 計算）</span>
           </div>
-          <input type="text" id="shipping-destination" class="g-seamless-input name-highlight-input" placeholder="點此輸入園區或客戶地址..." oninput="calculateShipping()">
+          <input type="text" id="shipping-destination" class="g-seamless-input name-highlight-input" placeholder="點此貼上或輸入地址，按 Enter 計算..." oninput="calculateShipping()" onkeydown="handleShippingEnter(event)">
         </div>
         <div class="g-row"><button type="button" class="route-calc-btn" onclick="fetchDistance()" id="calc-dist-btn">自動規劃 Google Maps 里程</button></div>
         <div class="g-row g-split-2">
@@ -966,39 +971,6 @@
     </section>
   </main>
 </div>
-
-<!-- 4. 純圖示珠光球體懸浮導航 -->
-<nav class="floating-glass-dock" id="floating-glass-dock" aria-label="功能分類導覽">
-  <div class="dock-top-neon" id="dock-top-neon"></div>
-  <div class="dock-spheres-row" id="dock-spheres-row">
-    <button type="button" class="round-nav-btn active" data-tab="bracket" data-key="1" aria-label="鋁支架" onclick="handleSphereClick('bracket', this)">
-      <span class="orb-tooltip">支架</span>
-      <span class="orb-surface-clip"><span class="orb-cursor-glint"></span></span>
-      <svg class="orb-svg" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v14a2 2 0 0 0 2 2h13v-4H9V4H5z"/><path d="M9 11l5 5"/><circle cx="7" cy="7.5" r="0.8" fill="currentColor" stroke="none"/><circle cx="16.5" cy="18" r="0.8" fill="currentColor" stroke="none"/></svg>
-    </button>
-    <button type="button" class="round-nav-btn" data-tab="trunking" data-key="2" aria-label="線槽" onclick="handleSphereClick('trunking', this)">
-      <span class="orb-tooltip">線槽</span>
-      <span class="orb-surface-clip"><span class="orb-cursor-glint"></span></span>
-      <svg class="orb-svg" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l6-4v9l8-5V5l2 1.3V15l-10 6-6-3.8V9z"/><path d="M10 14l10-6"/><path d="M4 9l6 3.8"/></svg>
-    </button>
-    <button type="button" class="round-nav-btn" data-tab="shipping" data-key="3" aria-label="運費" onclick="handleSphereClick('shipping', this)">
-      <span class="orb-tooltip">運費</span>
-      <span class="orb-surface-clip"><span class="orb-cursor-glint"></span></span>
-      <svg class="orb-svg" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2z"/><path d="M14 9h4.5l3.5 3.5V16h-8V9z"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg>
-    </button>
-    <button type="button" class="round-nav-btn" data-tab="plate" data-key="4" aria-label="鋁鈑" onclick="handleSphereClick('plate', this)">
-      <span class="orb-tooltip">鋁鈑</span>
-      <span class="orb-surface-clip"><span class="orb-cursor-glint"></span></span>
-      <svg class="orb-svg" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="6.5" cy="7.5" r="0.8" fill="currentColor" stroke="none"/><circle cx="17.5" cy="7.5" r="0.8" fill="currentColor" stroke="none"/><circle cx="6.5" cy="16.5" r="0.8" fill="currentColor" stroke="none"/><circle cx="17.5" cy="16.5" r="0.8" fill="currentColor" stroke="none"/><path d="M9.5 15l5-6"/><path d="M13 15.5l2.5-3"/></svg>
-    </button>
-    <button type="button" class="round-nav-btn" data-tab="hardware" data-key="5" aria-label="五金" onclick="handleSphereClick('hardware', this)">
-      <span class="orb-tooltip">五金</span>
-      <span class="orb-surface-clip"><span class="orb-cursor-glint"></span></span>
-      <svg class="orb-svg" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5"/><circle cx="12" cy="12" r="3.6"/></svg>
-    </button>
-    <div class="dock-sliding-indicator" id="dock-sliding-indicator"></div>
-  </div>
-</nav>
 
 <div id="toast" class="toast-msg">✅ 已複製！</div>
 
@@ -1340,7 +1312,7 @@
       document.getElementById('bracket-weight').value = item.weight || '';
       document.getElementById('bracket-cutting').value = (item.cutting !== undefined && item.cutting !== "") ? item.cutting : userConfig.bracket.cutting;
       document.getElementById('bracket-drilling').value = (item.drilling !== undefined && item.drilling !== "") ? item.drilling : userConfig.bracket.drilling;
-      document.getElementById('bracket-length').value = len; syncLenPills('bracket', len);
+      document.getElementById('bracket-length').value = len;
       document.getElementById('bracket_raw_material').value = (item.custom_raw !== undefined && item.custom_raw !== "") ? item.custom_raw : userConfig.bracket.raw;
       document.getElementById('bracket_anodizing').value = (item.custom_anodize !== undefined && item.custom_anodize !== "") ? item.custom_anodize : userConfig.bracket.anodize;
       document.getElementById('bracket_processing').value = (item.custom_process !== undefined && item.custom_process !== "") ? item.custom_process : userConfig.bracket.process;
@@ -1356,7 +1328,7 @@
       document.getElementById('trunking-weight').value = item.weight || '';
       document.getElementById('trunking-cutting').value = (item.cutting !== undefined && item.cutting !== "") ? item.cutting : userConfig.trunking.cutting;
       document.getElementById('trunking-drilling').value = (item.drilling !== undefined && item.drilling !== "") ? item.drilling : userConfig.trunking.drilling;
-      document.getElementById('trunking-length').value = len; syncLenPills('trunking', len);
+      document.getElementById('trunking-length').value = len;
       document.getElementById('trunking_coefficient').value = item.coefficient || userConfig.trunking.coeff;
       document.getElementById('trunking_raw_material').value = (item.custom_raw !== undefined && item.custom_raw !== "") ? item.custom_raw : userConfig.trunking.raw;
       document.getElementById('trunking_anodizing').value = (item.custom_anodize !== undefined && item.custom_anodize !== "") ? item.custom_anodize : userConfig.trunking.anodize;
@@ -1533,54 +1505,9 @@
     btn.innerText = '自動規劃 Google Maps 里程'; btn.disabled = false;
   }
 
-  async function loadInitialData() {
-    const statusRow = document.getElementById('cloud-status-row'), badge = document.getElementById('cloud-status-badge');
-    badge.innerText = '雲端同步中...';
-    try {
-      const c = JSON.parse(localStorage.getItem('price_calc_config') || 'null');
-      if (c) userConfig = { bracket: { ...DEFAULT_CONFIG.bracket, ...c.bracket }, trunking: { ...DEFAULT_CONFIG.trunking, ...c.trunking }, plate: { ...DEFAULT_CONFIG.plate, ...c.plate }, branding: { ...DEFAULT_CONFIG.branding, ...(c.branding || {}) } };
-      const db = JSON.parse(localStorage.getItem('price_calc_db') || 'null');
-      if (db) { bracketDB = db.bracket || []; trunkingDB = db.trunking || []; plateTrunkingDB = db.plate || []; hardwareDB = db.hardware || []; }
-      applyCustomBranding();
-      applySettingsToInputs(); if (bracketDB.length) selectBracket(bracketDB[0].name);
-    } catch (e) {}
-
-    try {
-      const res = await fetch(`${GAS_API_URL}?action=getAppData`);
-      const data = await res.json();
-      if (data.config) {
-        userConfig.bracket = { ...DEFAULT_CONFIG.bracket, ...data.config.bracket };
-        userConfig.trunking = { ...DEFAULT_CONFIG.trunking, ...data.config.trunking };
-        userConfig.plate = { ...DEFAULT_CONFIG.plate, ...data.config.plate };
-        cleanseUserConfig();
-      }
-      const db = data.db || {};
-      bracketDB = db.bracket || []; trunkingDB = db.trunking || []; plateTrunkingDB = db.plate || []; hardwareDB = db.hardware || [];
-      localStorage.setItem('price_calc_config', JSON.stringify(userConfig));
-      localStorage.setItem('price_calc_db', JSON.stringify({ bracket: bracketDB, trunking: trunkingDB, plate: plateTrunkingDB, hardware: hardwareDB }));
-      statusRow.classList.remove('offline');
-      badge.innerText = `雲端已同步 (${bracketDB.length + trunkingDB.length + plateTrunkingDB.length + hardwareDB.length}筆)`;
-      applyCustomBranding();
-      applySettingsToInputs(); if (bracketDB.length) selectBracket(bracketDB[0].name);
-    } catch (e) {
-      statusRow.classList.add('offline');
-      badge.innerText = bracketDB.length ? '離線快取模式' : '未連線 (請確認API網址)';
+  function handleShippingEnter(e) {
+    if (e.key === 'Enter' && !e.isComposing) {
+      e.preventDefault();
+      fetchDistance();
     }
   }
-
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-  }
-  document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('theme-icon').innerText = document.documentElement.getAttribute('data-theme') === 'dark' ? '🌙' : '☀️';
-    try {
-      const c = JSON.parse(localStorage.getItem('price_calc_config') || 'null');
-      if (c && c.branding) userConfig.branding = { ...DEFAULT_CONFIG.branding, ...c.branding };
-    } catch(e) {}
-    applyCustomBranding();
-    initSphereMicroInteractions();
-    loadInitialData();
-  });
-</script>
-</body>
-</html>
