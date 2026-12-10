@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>查價系統</title>
   <link rel="manifest" href="./manifest.json">
-  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=7">
-  <link rel="apple-touch-icon" href="./icon.svg?v=7">
+  <link rel="icon" id="dynamic-favicon" href="./icon.png">
+  <link rel="apple-touch-icon" id="dynamic-apple-icon" href="./icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -639,7 +639,9 @@
   <header class="top-bar">
     <div class="brand-left">
       <div class="brand-title-row">
-        <div class="brand-icon-box"><img src="./icon.svg?v=7" alt="icon" onerror="this.style.display='none'"></div>
+        <div class="brand-icon-box" style="width:38px; height:38px; border-radius:11px; overflow:hidden; border:1.5px solid rgba(241, 212, 157, 0.55); box-shadow:0 4px 12px rgba(0,0,0,0.35); cursor:pointer; flex-shrink:0;" onclick="triggerIconUpload()" title="點擊更換專屬圖示">
+          <img id="brand-logo-img" src="./icon.png" alt="專屬圖示" onerror="this.onerror=null; this.src='./icon.svg';" style="width:100%; height:100%; object-fit:cover; display:block;">
+        </div>
         <h1 class="brand-title-text" id="brand-header-title">查價系統</h1>
       </div>
       <div class="cloud-status-row" id="cloud-status-row">
@@ -655,9 +657,11 @@
       <div class="more-popover" id="more-popover" onclick="event.stopPropagation()">
         <button type="button" class="popover-item" onclick="closeMoreMenu(); openCartModal();"><span>📋 報價清單</span><span class="popover-pill" id="cart-count-badge">0</span></button>
         <button type="button" class="popover-item" onclick="closeMoreMenu(); openSettingsModal();"><span>⚙️ 參數預設值</span></button>
+        <button type="button" class="popover-item" onclick="closeMoreMenu(); triggerIconUpload();"><span>🖼️ 更換專屬圖示</span></button>
         <button type="button" class="popover-item" onclick="closeMoreMenu(); toggleTheme();"><span>🌓 切換深淺主題</span><span id="theme-icon" style="font-size:12px;">🌙</span></button>
         <button type="button" class="popover-item" onclick="closeMoreMenu(); loadInitialData();"><span>🔄 重新同步雲端</span></button>
       </div>
+      <input type="file" id="custom-icon-input" accept="image/*" style="display:none;" onchange="handleIconUpload(event)">
     </div>
   </header>
 
@@ -1076,6 +1080,55 @@
     const headerEl = document.getElementById('brand-header-title');
     if (headerEl) headerEl.innerText = title;
   }
+
+  // 觸發選擇本機圖片作為專屬圖示
+  function triggerIconUpload() {
+    const input = document.getElementById('custom-icon-input');
+    if (input) input.click();
+  }
+
+  // 讀取圖片並自動裁切縮放儲存至本機
+  function handleIconUpload(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        const size = 256;
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const minSide = Math.min(img.width, img.height);
+        const sx = (img.width - minSide) / 2;
+        const sy = (img.height - minSide) / 2;
+        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+        const dataUrl = canvas.toDataURL('image/png', 0.92);
+        try {
+          localStorage.setItem('price_calc_custom_icon', dataUrl);
+          applyCustomIcon(dataUrl);
+          showToast('🖼️ 已更新您的專屬圖示！');
+        } catch (err) {
+          showToast('⚠️ 圖片過大，請換一張較小的圖片');
+        }
+      };
+      img.src = evt.target.result;
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  }
+
+  function applyCustomIcon(url) {
+    if (!url) return;
+    const logoImg = document.getElementById('brand-logo-img');
+    const fav = document.getElementById('dynamic-favicon');
+    const apple = document.getElementById('dynamic-apple-icon');
+    if (logoImg) logoImg.src = url;
+    if (fav) fav.href = url;
+    if (apple) apple.href = url;
+  }
+
   function cleanseUserConfig() {
     if (userConfig.plate) {
       if (userConfig.plate.coeff == 1.2) userConfig.plate.coeff = 1.22;
@@ -1466,48 +1519,165 @@
     userConfig.branding = { title: newTitle };
     cleanseUserConfig();
     applyCustomBranding();
-    localStorage.setItem('price_calc_config', JSON.stringify(userConfig));
-    const btn = document.getElementById('save-setting-btn');
-    btn.innerText = '⏳ 同步中...'; btn.disabled = true;
     try {
-      const res = await fetch(GAS_API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'saveConfig', config: userConfig }) });
+      localStorage.setItem('price_calc_config', JSON.stringify(userConfig));
+    } catch (e) {}
+
+    const btn = document.getElementById('save-setting-btn');
+    btn.innerText = '⏳ 同步中...';
+    btn.disabled = true;
+    try {
+      const res = await fetch(GAS_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'saveConfig', config: userConfig })
+      });
       const json = await res.json();
       showToast(json.result === 'success' ? '☁️ 已同步至雲端' : '⚠️ 已存本機');
-    } catch (e) { showToast('⚠️ 離線模式：已存至本機'); }
-    btn.innerText = '💾 儲存並同步'; btn.disabled = false;
-    closeSettingsModal(); applySettingsToInputs();
+    } catch (e) {
+      showToast('⚠️ 離線模式：已存至本機');
+    }
+    btn.innerText = '💾 儲存並同步';
+    btn.disabled = false;
+    closeSettingsModal();
+    applySettingsToInputs();
   }
 
   function applySettingsToInputs() {
     cleanseUserConfig();
-    document.getElementById('bracket_raw_material').value = userConfig.bracket.raw; document.getElementById('bracket_processing').value = userConfig.bracket.process;
-    document.getElementById('bracket_anodizing').value = userConfig.bracket.anodize; document.getElementById('bracket_coefficient').value = userConfig.bracket.coeff;
-    document.getElementById('trunking_raw_material').value = userConfig.trunking.raw; document.getElementById('trunking_processing').value = userConfig.trunking.process;
-    document.getElementById('trunking_anodizing').value = userConfig.trunking.anodize; document.getElementById('trunking_coefficient').value = userConfig.trunking.coeff;
-    document.getElementById('plate_thickness').value = userConfig.plate.thickness; document.getElementById('plate_raw_price').value = userConfig.plate.price;
-    document.getElementById('plate_anodizing_price').value = userConfig.plate.anodize; document.getElementById('plate_coefficient_new').value = userConfig.plate.coeff;
-    calculateBracket(); calculateTrunking(); calculatePlateCostPerMM(); calculateShipping();
+    document.getElementById('bracket_raw_material').value = userConfig.bracket.raw;
+    document.getElementById('bracket_processing').value = userConfig.bracket.process;
+    document.getElementById('bracket_anodizing').value = userConfig.bracket.anodize;
+    document.getElementById('bracket_coefficient').value = userConfig.bracket.coeff;
+    document.getElementById('trunking_raw_material').value = userConfig.trunking.raw;
+    document.getElementById('trunking_processing').value = userConfig.trunking.process;
+    document.getElementById('trunking_anodizing').value = userConfig.trunking.anodize;
+    document.getElementById('trunking_coefficient').value = userConfig.trunking.coeff;
+    document.getElementById('plate_thickness').value = userConfig.plate.thickness;
+    document.getElementById('plate_raw_price').value = userConfig.plate.price;
+    document.getElementById('plate_anodizing_price').value = userConfig.plate.anodize;
+    document.getElementById('plate_coefficient_new').value = userConfig.plate.coeff;
+    calculateBracket();
+    calculateTrunking();
+    calculatePlateCostPerMM();
+    calculateShipping();
   }
 
-  async function fetchDistance() {
-    const origin = document.getElementById('shipping-origin').value, dest = document.getElementById('shipping-destination').value;
-    if (!dest) return showToast('⚠️ 請輸入目的地');
-    const btn = document.getElementById('calc-dist-btn');
-    btn.innerText = '⏳ 路線規劃中...'; btn.disabled = true;
-    try {
-      const res = await fetch(`${GAS_API_URL}?action=getDistance&origin=${encodeURIComponent(origin)}&dest=${encodeURIComponent(dest)}`);
-      const data = await res.json();
-      if (data.km > 0) {
-        document.getElementById('shipping-km').value = (Math.round(data.km * 10) / 10).toFixed(1);
-        calculateShipping(); showToast(`📍 約 ${(Math.round(data.km * 10) / 10).toFixed(1)} km`);
-      } else showToast('❌ 查無路線，請手動輸入');
-    } catch (e) { showToast('⚠️ 無法連線，請手動輸入公里數'); }
-    btn.innerText = '自動規劃 Google Maps 里程'; btn.disabled = false;
-  }
-
+  // 運費地址輸入框按 Enter 自動觸發路線規劃
   function handleShippingEnter(e) {
     if (e.key === 'Enter' && !e.isComposing) {
       e.preventDefault();
       fetchDistance();
     }
   }
+
+  async function fetchDistance() {
+    const origin = document.getElementById('shipping-origin').value;
+    const dest = document.getElementById('shipping-destination').value;
+    if (!dest) return showToast('⚠️ 請輸入目的地');
+    const btn = document.getElementById('calc-dist-btn');
+    btn.innerText = '⏳ 路線規劃中...';
+    btn.disabled = true;
+    try {
+      const res = await fetch(`${GAS_API_URL}?action=getDistance&origin=${encodeURIComponent(origin)}&dest=${encodeURIComponent(dest)}`);
+      const data = await res.json();
+      if (data.km > 0) {
+        document.getElementById('shipping-km').value = (Math.round(data.km * 10) / 10).toFixed(1);
+        calculateShipping();
+        showToast(`📍 約 ${(Math.round(data.km * 10) / 10).toFixed(1)} km`);
+      } else {
+        showToast('❌ 查無路線，請手動輸入');
+      }
+    } catch (e) {
+      showToast('⚠️ 無法連線，請手動輸入公里數');
+    }
+    btn.innerText = '自動規劃 Google Maps 里程';
+    btn.disabled = false;
+  }
+
+  async function loadInitialData() {
+    const statusRow = document.getElementById('cloud-status-row');
+    const badge = document.getElementById('cloud-status-badge');
+    badge.innerText = '雲端同步中...';
+    try {
+      const c = JSON.parse(localStorage.getItem('price_calc_config') || 'null');
+      if (c) {
+        userConfig = {
+          bracket: { ...DEFAULT_CONFIG.bracket, ...c.bracket },
+          trunking: { ...DEFAULT_CONFIG.trunking, ...c.trunking },
+          plate: { ...DEFAULT_CONFIG.plate, ...c.plate },
+          branding: { ...DEFAULT_CONFIG.branding, ...(c.branding || {}) }
+        };
+      }
+      const db = JSON.parse(localStorage.getItem('price_calc_db') || 'null');
+      if (db) {
+        bracketDB = db.bracket || [];
+        trunkingDB = db.trunking || [];
+        plateTrunkingDB = db.plate || [];
+        hardwareDB = db.hardware || [];
+      }
+      applySettingsToInputs();
+      if (bracketDB.length) selectBracket(bracketDB[0].name);
+    } catch (e) {}
+
+    try {
+      const res = await fetch(`${GAS_API_URL}?action=getAppData`);
+      const data = await res.json();
+      if (data.config) {
+        userConfig.bracket = { ...DEFAULT_CONFIG.bracket, ...data.config.bracket };
+        userConfig.trunking = { ...DEFAULT_CONFIG.trunking, ...data.config.trunking };
+        userConfig.plate = { ...DEFAULT_CONFIG.plate, ...data.config.plate };
+        if (data.config.branding) {
+          userConfig.branding = { ...DEFAULT_CONFIG.branding, ...data.config.branding };
+        }
+        cleanseUserConfig();
+        applyCustomBranding();
+      }
+      const db = data.db || {};
+      bracketDB = db.bracket || [];
+      trunkingDB = db.trunking || [];
+      plateTrunkingDB = db.plate || [];
+      hardwareDB = db.hardware || [];
+      try {
+        localStorage.setItem('price_calc_config', JSON.stringify(userConfig));
+        localStorage.setItem('price_calc_db', JSON.stringify({
+          bracket: bracketDB,
+          trunking: trunkingDB,
+          plate: plateTrunkingDB,
+          hardware: hardwareDB
+        }));
+      } catch (e) {}
+      statusRow.classList.remove('offline');
+      badge.innerText = `雲端已同步 (${bracketDB.length + trunkingDB.length + plateTrunkingDB.length + hardwareDB.length}筆)`;
+      applySettingsToInputs();
+      if (bracketDB.length) selectBracket(bracketDB[0].name);
+    } catch (e) {
+      statusRow.classList.add('offline');
+      badge.innerText = bracketDB.length ? '離線快取模式' : '未連線 (請確認API網址)';
+    }
+  }
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const themeIcon = document.getElementById('theme-icon');
+    if (themeIcon) {
+      themeIcon.innerText = document.documentElement.getAttribute('data-theme') === 'dark' ? '🌙' : '☀️';
+    }
+    try {
+      const c = JSON.parse(localStorage.getItem('price_calc_config') || 'null');
+      if (c && c.branding) userConfig.branding = { ...DEFAULT_CONFIG.branding, ...c.branding };
+    } catch (e) {}
+    applyCustomBranding();
+    try {
+      const savedIcon = localStorage.getItem('price_calc_custom_icon');
+      if (savedIcon) applyCustomIcon(savedIcon);
+    } catch (e) {}
+    initSphereMicroInteractions();
+    loadInitialData();
+  });
+</script>
+</body>
+</html>
